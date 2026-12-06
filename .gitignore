@@ -1,0 +1,7 @@
+# Local dev & internal files (not needed on GitHub Pages)
+server.js
+verify.js
+AGENTS.md
+docs/
+.DS_Store
+Thumbs.db

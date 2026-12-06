@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>USTH ICT1.001 — Gia Sư 1-1 Tương Tác (Lectures 6–9: LaTeX &amp; Python)</title>
+  <meta name="description" content="Website Gia sư 1-1 tương tác ôn thi USTH ICT1.001 (Bài 6–9: LaTeX, Python Cơ bản, Logic &amp; List, Hàm, NumPy &amp; Matplotlib) — Chuẩn phân hóa mục tiêu 8.0+ trên Windows, Android &amp; iOS." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231e40af'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='26' fill='%23ffffff'%3E8%2B%3C/text%3E%3C/svg%3E" />
+
+  <!-- KaTeX CDN with non-blocking load & graceful offline fallback -->
+  <link
+    id="katex-css"
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css"
+    media="print"
+    onload="this.media='all'"
+    onerror="this.disabled=true"
+    crossorigin="anonymous"
+  />
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"
+    onerror="window.__katexFailed=true"
+    crossorigin="anonymous"
+  ></script>
+  <script
+    defer
+    src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="if (window.__onKatexReady) window.__onKatexReady();"
+    onerror="window.__katexFailed=true"
+    crossorigin="anonymous"
+  ></script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Sticky Academic Header -->
+  <header id="app-header" class="app-header">
+    <div class="header-inner">
+      <button id="brand-home-btn" type="button" class="brand-block" title="Về trang Kiến thức ICT1.001">
+        <span class="brand-emblem" aria-hidden="true">ICT</span>
+        <span class="brand-copy">
+          <span class="brand-course">USTH • ICT1.001 GIA SƯ 1-1</span>
+          <span class="brand-subtitle">Lectures 6–9 • Chinh phục mốc 8.0+</span>
+        </span>
+      </button>
+
+      <nav class="main-tabs" role="tablist" aria-label="Điều hướng chính">
+        <button
+          id="nav-tab-learn"
+          type="button"
+          role="tab"
+          aria-selected="true"
+          aria-controls="view-learn"
+          data-tab="learn"
+          class="nav-tab is-active"
+        >
+          <span class="nav-tab-icon" aria-hidden="true">📘</span>
+          <span class="nav-tab-text">
+            <span class="nav-tab-title">Kiến thức</span>
+            <span class="nav-tab-sub">Học 1-1 Chi tiết</span>
+          </span>
+          <span id="badge-learn-progress" class="nav-badge">0/0</span>
+        </button>
+
+        <button
+          id="nav-tab-exam"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="view-exam"
+          data-tab="exam"
+          class="nav-tab"
+        >
+          <span class="nav-tab-icon" aria-hidden="true">📝</span>
+          <span class="nav-tab-text">
+            <span class="nav-tab-title">Kiểm tra</span>
+            <span class="nav-tab-sub">20 TN + 5 Tự luận</span>
+          </span>
+          <span id="badge-exam-status" class="nav-badge nav-badge-accent">Mốc 8.0đ</span>
+        </button>
+
+        <button
+          id="nav-tab-eval"
+          type="button"
+          role="tab"
+          aria-selected="false"
+          aria-controls="view-eval"
+          data-tab="eval"
+          class="nav-tab"
+        >
+          <span class="nav-tab-icon" aria-hidden="true">📊</span>
+          <span class="nav-tab-text">
+            <span class="nav-tab-title">Đánh giá</span>
+            <span class="nav-tab-sub">Báo cáo &amp; Lộ trình</span>
+          </span>
+          <span id="badge-eval-score" class="nav-badge">--/10</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button id="btn-open-devices" type="button" class="btn btn-outline btn-devices-trigger" title="Mở trang web trên trình duyệt Điện thoại (Safari / Chrome) &amp; Đồng bộ tiến độ">
+          <span aria-hidden="true">📱</span>
+          <span class="devices-btn-text">Mở trên Điện thoại / Đồng bộ</span>
+          <span class="devices-btn-short">Đồng bộ</span>
+        </button>
+
+        <button id="btn-open-tutor" type="button" class="btn btn-tutor-trigger" title="Mở Trợ lý Gia sư 1-1 (Phím tắt: Ctrl + K)">
+          <span aria-hidden="true">🎓</span>
+          <span class="hide-xs">Gia Sư 1-1</span>
+          <kbd class="kbd-hint">Ctrl+K</kbd>
+        </button>
+
+        <button id="btn-theme-toggle" type="button" class="btn btn-icon-toggle" aria-label="Chuyển đổi giao diện Sáng / Tối" title="Đổi giao diện Sáng / Tối">
+          <span id="theme-toggle-icon" aria-hidden="true">🌙</span>
+          <span id="theme-toggle-label" class="hide-sm">Tối</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Defensive Data Status Banner -->
+  <div id="data-warning-banner" class="data-warning-banner" hidden></div>
+
+  <!-- Main Workspace -->
+  <main class="app-main">
+    <!-- ==========================================
+         TAB 1: KIẾN THỨC (HỌC 1-1 CHI TIẾT)
+         ========================================== -->
+    <section id="view-learn" role="tabpanel" aria-labelledby="nav-tab-learn" class="tab-view is-active">
+      <!-- Lecture Switcher Cards -->
+      <div id="lecture-switcher" class="lecture-switcher" aria-label="Chọn bài giảng"></div>
+
+      <div class="learn-layout">
+        <!-- Left Sidebar: Search, Topic Jump-list, Quick Revision Checklist -->
+        <aside id="learn-sidebar" class="learn-sidebar">
+          <div class="sidebar-card">
+            <label for="learn-search-input" class="sidebar-heading">
+              <span>🔎 Tìm nhanh kiến thức &amp; bẫy thi</span>
+            </label>
+            <div class="search-input-wrap">
+              <input
+                id="learn-search-input"
+                type="search"
+                class="input-control"
+                placeholder="VD: emph, slice, append, subplot..."
+                autocomplete="off"
+              />
+              <button id="learn-search-clear" type="button" class="search-clear-btn" title="Xóa từ khóa" hidden>×</button>
+            </div>
+            <p class="sidebar-hint">Tra cứu xuyên suốt 4 bài giảng, mẹo gia sư &amp; lỗi sai thường gặp.</p>
+
+            <div id="topic-filter-bar" class="filter-pills-row" role="group" aria-label="Lọc chuyên đề">
+              <button type="button" class="pill-btn is-active" data-topic-filter="all">Tất cả</button>
+              <button type="button" class="pill-btn" data-topic-filter="unmastered">Chưa vững</button>
+              <button type="button" class="pill-btn" data-topic-filter="mastered">Đã vững ✓</button>
+            </div>
+
+            <div class="sidebar-subheading">Danh mục chuyên đề</div>
+            <nav id="topic-nav-list" class="topic-nav-list" aria-label="Danh sách chuyên đề"></nav>
+          </div>
+
+          <!-- Interactive Quick Revision Checklist per Lecture -->
+          <div id="lecture-checklist-card" class="sidebar-card checklist-card">
+            <div class="checklist-card-header">
+              <div>
+                <h3 class="sidebar-heading">✅ Checklist Ôn Nhanh</h3>
+                <span id="checklist-progress-text" class="checklist-progress-text">0/0 mục đã kiểm</span>
+              </div>
+              <button id="btn-reset-checklist" type="button" class="btn-link-subtle" title="Đặt lại checklist bài này">Đặt lại</button>
+            </div>
+            <div id="lecture-checklist-items" class="checklist-items"></div>
+          </div>
+        </aside>
+
+        <!-- Right Main Content: Lecture Hero + Structured Topic Cards -->
+        <div id="learn-content-area" class="learn-content-area">
+          <div id="lecture-hero" class="lecture-hero-card"></div>
+          <div id="learn-search-summary" class="search-summary-bar" hidden></div>
+          <div id="topics-container" class="topics-container"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 2: KIỂM TRA (20 TRẮC NGHIỆM + 5 TỰ LUẬN)
+         ========================================== -->
+    <section id="view-exam" role="tabpanel" aria-labelledby="nav-tab-exam" class="tab-view" hidden>
+      <!-- Exam Control Header -->
+      <div id="exam-header-card" class="exam-header-card">
+        <div class="exam-header-top">
+          <div class="exam-title-group">
+            <div class="exam-eyebrow">
+              <span class="pill-tag pill-tag-brand">ĐỀ LUYỆN THI CHUẨN USTH</span>
+              <span class="pill-tag pill-tag-gold">🎯 Mục tiêu phân hóa: 8.0 / 10.0 điểm</span>
+            </div>
+            <h1 id="exam-meta-title" class="exam-main-title">Đề Kiểm Tra Tổng Hợp ICT1.001 (Lectures 6–9)</h1>
+            <p id="exam-meta-subtitle" class="exam-subtitle">20 câu Trắc nghiệm (6.0đ) + 5 câu Tự luận (4.0đ) • Chuẩn phân hóa mục tiêu 8.0+</p>
+          </div>
+
+          <!-- Mode Selector -->
+          <div class="exam-mode-box">
+            <div class="mode-switch-label">Chế độ làm bài:</div>
+            <div class="mode-segmented" role="group" aria-label="Chọn chế độ kiểm tra">
+              <button id="btn-mode-coaching" type="button" class="mode-btn is-active" data-mode="coaching">
+                <span>🧑‍🏫 Gia sư Kèm 1-1</span>
+              </button>
+              <button id="btn-mode-timed" type="button" class="mode-btn" data-mode="timed">
+                <span>⏱️ Thi thử Chuẩn 60 phút</span>
+              </button>
+            </div>
+            <p id="exam-mode-desc" class="mode-desc">Mở gợi ý từng bước, chấm thử từng câu &amp; xem phân tích bẫy ngay lập tức.</p>
+          </div>
+        </div>
+
+        <div class="exam-toolbar">
+          <div class="exam-status-cluster">
+            <div id="exam-timer-box" class="exam-timer-box">
+              <span class="timer-icon" aria-hidden="true">⏳</span>
+              <span id="exam-timer-display" class="timer-digits">60:00</span>
+              <button id="btn-timer-toggle" type="button" class="btn btn-xs btn-outline">Bắt đầu đếm</button>
+            </div>
+            <div id="exam-answered-summary" class="exam-answered-pill">Đã làm: 0 / 25 câu</div>
+          </div>
+
+          <div class="exam-actions-cluster">
+            <button id="btn-retry-wrong" type="button" class="btn btn-secondary" title="Giữ các câu đã đúng điểm tối đa, chỉ xóa để làm lại các câu sai hoặc thiếu điểm">
+              🔁 Làm lại riêng các câu sai
+            </button>
+            <button id="btn-reset-exam" type="button" class="btn btn-outline">
+              🔄 Làm lại từ đầu
+            </button>
+            <button id="btn-submit-exam" type="button" class="btn btn-primary btn-lg">
+              ✅ Nộp bài &amp; Chấm điểm toàn đề
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Submitted Score Summary Banner -->
+      <div id="exam-result-banner" class="exam-result-banner" hidden></div>
+
+      <div class="exam-layout">
+        <!-- Left Question Navigator -->
+        <aside id="exam-sidebar" class="exam-sidebar">
+          <div class="sidebar-card">
+            <h3 class="sidebar-heading">🧭 Bảng Điều Hướng Câu Hỏi</h3>
+
+            <div id="exam-filter-bar" class="filter-pills-row exam-filter-pills" role="group" aria-label="Bộ lọc câu hỏi">
+              <button type="button" class="pill-btn is-active" data-exam-filter="all">Tất cả</button>
+              <button type="button" class="pill-btn" data-exam-filter="wrong">Câu sai</button>
+              <button type="button" class="pill-btn" data-exam-filter="target8plus">Câu phân hóa 8đ+</button>
+              <button type="button" class="pill-btn" data-exam-filter="flagged">Đánh dấu 🚩</button>
+            </div>
+
+            <div class="nav-section-block">
+              <div class="nav-section-header">
+                <span>Phần I: Trắc nghiệm (1–20)</span>
+                <span class="nav-pts-label">6.0đ</span>
+              </div>
+              <div id="exam-nav-mcq" class="q-nav-grid"></div>
+            </div>
+
+            <div class="nav-section-block">
+              <div class="nav-section-header">
+                <span>Phần II: Tự luận / Code (21–25)</span>
+                <span class="nav-pts-label">4.0đ</span>
+              </div>
+              <div id="exam-nav-essay" class="q-nav-grid q-nav-grid-essay"></div>
+            </div>
+
+            <div class="q-legend">
+              <span class="legend-item"><i class="dot dot-answered"></i> Đã trả lời</span>
+              <span class="legend-item"><i class="dot dot-flagged"></i> Xem lại 🚩</span>
+              <span class="legend-item"><i class="dot dot-correct"></i> Đúng đủ điểm</span>
+              <span class="legend-item"><i class="dot dot-partial"></i> Đúng một phần</span>
+              <span class="legend-item"><i class="dot dot-wrong"></i> Cần sửa / Sai</span>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Questions Feed -->
+        <div id="exam-questions-container" class="exam-questions-container"></div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         TAB 3: ĐÁNH GIÁ (BÁO CÁO & LỘ TRÌNH 1-1)
+         ========================================== -->
+    <section id="view-eval" role="tabpanel" aria-labelledby="nav-tab-eval" class="tab-view" hidden>
+      <!-- Hero Competency Overview -->
+      <div id="eval-hero-grid" class="eval-hero-grid">
+        <div id="eval-score-card" class="eval-card eval-hero-score-card"></div>
+        <div id="eval-mastery-card" class="eval-card eval-kpi-card"></div>
+        <div id="eval-mini-card" class="eval-card eval-kpi-card"></div>
+        <div id="eval-attempts-stat-card" class="eval-card eval-kpi-card"></div>
+      </div>
+
+      <!-- Multi-Dimensional Breakdown -->
+      <div class="eval-analytics-grid">
+        <!-- 1) 4 Lectures -->
+        <div class="eval-card">
+          <div class="section-card-head">
+            <h2>📚 Phân tích theo 4 Bài giảng (Lectures 6–9)</h2>
+            <p>Kết hợp kết quả đề kiểm tra, tiến độ nắm vững chuyên đề &amp; bài tập vận dụng.</p>
+          </div>
+          <div id="eval-breakdown-lectures" class="breakdown-list"></div>
+        </div>
+
+        <!-- 2) Skill Groups + Radar SVG -->
+        <div class="eval-card">
+          <div class="section-card-head">
+            <h2>🧠 Hồ sơ Nhóm Kỹ năng Cốt lõi</h2>
+            <p>Lý thuyết • Trace Code • Bẫy cú pháp • Viết Code / LaTeX</p>
+          </div>
+          <div id="eval-skill-radar" class="skill-radar-wrap"></div>
+          <div id="eval-breakdown-skills" class="breakdown-list"></div>
+        </div>
+
+        <!-- 3) Difficulty / Differentiation Tiers -->
+        <div class="eval-card eval-card-wide">
+          <div class="section-card-head">
+            <h2>🎯 Thang Phân Hóa Mục Tiêu 8.0 Điểm</h2>
+            <p>Đo lường khả năng giữ điểm nền tảng, vượt bẫy phân hóa mốc 8.0đ và bứt phá 9–10đ.</p>
+          </div>
+          <div id="eval-breakdown-difficulty" class="difficulty-tiers-grid"></div>
+        </div>
+      </div>
+
+      <!-- Personalized 1-on-1 Tutor Diagnosis & Study Roadmap -->
+      <div class="eval-card eval-diagnosis-section">
+        <div class="section-card-head section-card-head-row">
+          <div>
+            <h2>🧑‍🏫 Chẩn đoán &amp; Lộ trình Gia Sư 1-1 Cá Nhân Hóa</h2>
+            <p>Tự động phát hiện bài giảng yếu, các bẫy phòng thi vừa mắc phải và chuyên đề cần ôn lại ngay.</p>
+          </div>
+          <button id="btn-eval-start-exam" type="button" class="btn btn-primary">
+            📝 Vào làm Đề Kiểm Tra
+          </button>
+        </div>
+        <div id="eval-recommendations" class="recommendations-grid"></div>
+      </div>
+
+      <!-- Exam Attempt History Table -->
+      <div class="eval-card">
+        <div class="section-card-head section-card-head-row">
+          <div>
+            <h2>🕒 Lịch Sử Các Lần Nộp Bài Kiểm Tra</h2>
+            <p>Lưu tự động trên trình duyệt (cập nhật tức thì khi bạn điều chỉnh chấm điểm Rubric tự luận).</p>
+          </div>
+          <button id="btn-clear-history" type="button" class="btn btn-outline btn-sm">Xóa lịch sử thi</button>
+        </div>
+        <div id="eval-history-container" class="history-table-wrap"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Quick Helper Button -->
+  <button id="tutor-fab" type="button" class="tutor-fab" title="Hỏi nhanh Gia Sư 1-1 (Ctrl+K)">
+    <span class="tutor-fab-icon" aria-hidden="true">🎓</span>
+    <span class="tutor-fab-label">Hỏi Gia Sư 1-1</span>
+  </button>
+
+  <!-- Slide-over "Gia Sư 1-1" Quick Helper Drawer -->
+  <div id="tutor-drawer-backdrop" class="drawer-backdrop" hidden></div>
+  <aside id="tutor-drawer" class="tutor-drawer" aria-label="Trợ lý Gia sư 1-1 tra cứu nhanh" hidden>
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-badge">TRỢ LÝ PHẢN HỒI TỨC THÌ</div>
+        <h2 class="drawer-title">🎓 Hỏi Đáp Gia Sư 1-1 ICT1.001</h2>
+      </div>
+      <button id="btn-close-tutor" type="button" class="btn-close-drawer" aria-label="Đóng cửa sổ Gia sư">×</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="drawer-search-box">
+        <label for="tutor-query-input" class="drawer-label">Nhập câu hỏi, cú pháp hoặc bẫy dễ nhầm:</label>
+        <div class="search-input-wrap">
+          <input
+            id="tutor-query-input"
+            type="search"
+            class="input-control input-lg"
+            placeholder="VD: slice, append vs extend, subplot, align, int vs round..."
+            autocomplete="off"
+          />
+          <button id="tutor-query-clear" type="button" class="search-clear-btn" title="Xóa" hidden>×</button>
+        </div>
+        <div id="tutor-quick-chips" class="quick-chips-wrap" aria-label="Từ khóa gợi ý nhanh">
+          <button type="button" class="chip-btn" data-tutor-chip="slice">slice</button>
+          <button type="button" class="chip-btn" data-tutor-chip="append vs extend">append vs extend</button>
+          <button type="button" class="chip-btn" data-tutor-chip="subplot">subplot</button>
+          <button type="button" class="chip-btn" data-tutor-chip="align">align</button>
+          <button type="button" class="chip-btn" data-tutor-chip="int vs round">int vs round</button>
+          <button type="button" class="chip-btn" data-tutor-chip="emph">emph</button>
+          <button type="button" class="chip-btn" data-tutor-chip="label caption">label &amp; caption</button>
+          <button type="button" class="chip-btn" data-tutor-chip="concatenate stack">concatenate vs stack</button>
+          <button type="button" class="chip-btn" data-tutor-chip="break else">break &amp; else</button>
+          <button type="button" class="chip-btn" data-tutor-chip="return print">return vs print</button>
+        </div>
+      </div>
+
+      <!-- 5-Step Trace Cheat Sheet -->
+      <div id="tutor-trace-cheatsheet" class="trace-cheatsheet-card">
+        <button id="btn-toggle-cheatsheet" type="button" class="cheatsheet-toggle-btn" aria-expanded="true">
+          <span>🧭 Quy trình 5 bước Trace Code không bao giờ sai</span>
+          <span class="cheatsheet-chevron" aria-hidden="true">▾</span>
+        </button>
+        <div id="tutor-cheatsheet-body" class="cheatsheet-body">
+          <ol class="trace-steps-list">
+            <li>
+              <strong>Bước 1 — Lập bảng biến &amp; kiểu dữ liệu:</strong>
+              Ghi rõ giá trị khởi tạo (<code>int</code>, <code>float</code>, <code>str</code>, <code>list</code>). Cẩn thận bẫy gán tham chiếu <code>b = a</code> (cùng trỏ 1 list, sửa <code>b</code> làm đổi cả <code>a</code>!).
+            </li>
+            <li>
+              <strong>Bước 2 — Kiểm tra biên <code>stop</code> luôn bị loại trừ:</strong>
+              Trong <code>range(start, stop, step)</code>, <code>s[start:stop]</code> và <code>randrange(a, b)</code>, phần tử tại <code>stop</code> <em>không bao giờ</em> được lấy. Chú ý index âm (<code>-1</code> là phần tử cuối).
+            </li>
+            <li>
+              <strong>Bước 3 — Vết từng vòng lặp, vị trí <code>continue</code> &amp; <code>break</code>:</strong>
+              Kiểm tra biến đếm tăng trước hay sau <code>continue</code>. Nhớ khối <code>else</code> của <code>for</code>/<code>while</code> <strong>chỉ chạy</strong> khi vòng lặp kết thúc tự nhiên (bị bỏ qua nếu gặp <code>break</code>!).
+            </li>
+            <li>
+              <strong>Bước 4 — Soi kỹ toán tử &amp; kiểu trả về của hàm:</strong>
+              Phép <code>/</code> luôn trả về <code>float</code> (<code>6/2 → 3.0</code>); <code>int(2.8) → 2</code> cắt phần thập phân khác <code>round(2.8) → 3</code>; <code>math.sqrt(9) → 3.0</code>; hàm chỉ có <code>print()</code> mà không có <code>return</code> trả về <code>None</code>.
+            </li>
+            <li>
+              <strong>Bước 5 — Đối chiếu chính xác từng ký tự Output:</strong>
+              Kiểm tra dấu cách do <code>print(a, b)</code> tạo ra, ngoặc vuông <code>[...]</code> của list vs ndarray NumPy (không có dấu phẩy giữa các phần tử khi <code>print</code>!), và thứ tự index <code>plt.subplot(rows, cols, index)</code> bắt đầu từ <code>1</code>.
+            </li>
+          </ol>
+        </div>
+      </div>
+
+      <!-- Instant Search Results -->
+      <div id="tutor-results-container" class="tutor-results-container"></div>
+    </div>
+  </aside>
+
+  <!-- "📱 Mở trên Điện thoại / Đồng bộ" Pure Web Modal -->
+  <div id="device-modal-backdrop" class="drawer-backdrop" hidden></div>
+  <div id="device-modal" class="device-modal" role="dialog" aria-modal="true" aria-labelledby="device-modal-title" hidden>
+    <div class="device-modal-card">
+      <div class="drawer-header">
+        <div>
+          <div class="drawer-badge">TRÌNH DUYỆT WEB • WINDOWS • ANDROID (CHROME) • iOS (SAFARI)</div>
+          <h2 id="device-modal-title" class="drawer-title">📱 Mở trên Điện thoại &amp; Đồng bộ Trình duyệt</h2>
+        </div>
+        <button id="btn-close-devices" type="button" class="btn-close-drawer" aria-label="Đóng cửa sổ">×</button>
+      </div>
+
+      <div class="device-modal-body">
+        <!-- 1) Open directly in Mobile Safari / Chrome via Wi-Fi LAN or Static Host -->
+        <section class="device-section">
+          <h3 class="device-section-title">1. 📶 Mở trực tiếp trên trình duyệt Điện thoại (Safari / Chrome)</h3>
+          <p class="device-section-desc">Kết nối điện thoại vào <strong>cùng mạng Wi-Fi</strong> với máy tính đang chạy <code>node server.js</code>, sau đó dùng Camera quét mã QR hoặc nhập đường dẫn bên dưới để học ngay trên trình duyệt web:</p>
+          <div class="lan-connect-grid">
+            <div class="qr-card">
+              <div id="lan-qr-box" class="qr-svg-wrap" aria-label="Mã QR mở trang web trên điện thoại"></div>
+              <div id="lan-qr-caption" class="qr-caption">Đang tải địa chỉ mạng...</div>
+            </div>
+            <div class="lan-details-col">
+              <div id="lan-urls-list" class="lan-urls-list"></div>
+              <div class="firewall-tip-box">
+                <div><strong>💡 Nếu điện thoại chưa vào được cổng 4173 (Wi-Fi công cộng):</strong> Chạy lệnh PowerShell (Admin) này 1 lần trên Windows để mở cổng mạng nội bộ:</div>
+                <div class="firewall-cmd-row">
+                  <code class="firewall-code">New-NetFirewallRule -DisplayName "ICT1001 Tutor" -Direction Inbound -LocalPort 4173 -Protocol TCP -Action Allow</code>
+                  <button id="btn-copy-firewall" type="button" class="btn btn-xs btn-outline">Copy lệnh</button>
+                </div>
+                <div class="cloud-tip-line">🌐 <strong>Mở qua 4G/5G mọi nơi:</strong> Tải thư mục tĩnh này lên <em>GitHub Pages</em>, <em>Netlify</em> hoặc <em>Vercel</em> để có đường link web mở trực tiếp trên mọi trình duyệt!</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2) Cross-Browser Study Progress Sync -->
+        <section class="device-section">
+          <h3 class="device-section-title">2. 🔄 Đồng bộ Tiến độ giữa các Trình duyệt</h3>
+          <p class="device-section-desc">Xuất hoặc nhập toàn bộ chuyên đề đã nắm vững, checklist, bài tập nhỏ &amp; lịch sử điểm thi giữa trình duyệt máy tính và trình duyệt điện thoại:</p>
+          <div class="ex-actions-row">
+            <button id="btn-export-file" type="button" class="btn btn-secondary">📤 Tải tệp tiến độ (.json)</button>
+            <button id="btn-export-copy" type="button" class="btn btn-outline">📋 Copy mã tiến độ</button>
+            <button id="btn-import-file-trigger" type="button" class="btn btn-outline">📥 Chọn tệp .json để nhập</button>
+            <input id="import-file-input" type="file" accept=".json,application/json" hidden />
+          </div>
+          <div class="sync-paste-box">
+            <textarea id="sync-code-textarea" class="sync-code-textarea" rows="3" placeholder="Hoặc dán mã JSON tiến độ đã copy từ trình duyệt khác vào đây rồi nhấn 'Nhập tiến độ'..."></textarea>
+            <button id="btn-import-paste" type="button" class="btn btn-sm btn-primary">📥 Nhập tiến độ từ mã đã dán</button>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Sticky Bottom Navigation Bar (<= 768px) -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav" aria-label="Điều hướng di động">
+    <button id="mnav-learn" type="button" class="mnav-btn is-active" data-tab="learn">
+      <span class="mnav-icon" aria-hidden="true">📘</span>
+      <span class="mnav-label">Kiến thức</span>
+    </button>
+    <button id="mnav-exam" type="button" class="mnav-btn" data-tab="exam">
+      <span class="mnav-icon" aria-hidden="true">📝</span>
+      <span class="mnav-label">Kiểm tra</span>
+    </button>
+    <button id="mnav-eval" type="button" class="mnav-btn" data-tab="eval">
+      <span class="mnav-icon" aria-hidden="true">📊</span>
+      <span class="mnav-label">Đánh giá</span>
+    </button>
+    <button id="mnav-tutor" type="button" class="mnav-btn">
+      <span class="mnav-icon" aria-hidden="true">🎓</span>
+      <span class="mnav-label">Gia sư 1-1</span>
+    </button>
+  </nav>
+
+  <!-- Non-intrusive Toast Notifications -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Required Data Contract & App Scripts -->
+  <script src="./data/lectures-6-7.js"></script>
+  <script src="./data/lectures-8-9.js"></script>
+  <script src="./data/exam-bank.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
