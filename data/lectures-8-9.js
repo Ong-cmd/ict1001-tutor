@@ -2,1841 +2,1520 @@ window.TUTOR_DATA = window.TUTOR_DATA || {};
 
 window.TUTOR_DATA.lectures89 = [
   {
-    id: "lec8",
-    number: 8,
-    title: "Lecture 8: Booleans, Operators, Lists, Conditions, and Loops",
-    viTitle: "Bài 8: Boolean, Toán tử, List, Rẽ nhánh & Vòng lặp",
-    summary: "Làm chủ tư duy logic trong Python: giá trị đúng/sai (Truthy/Falsy), 7 nhóm toán tử, thao tác danh sách (list) chuyên sâu, cấu trúc rẽ nhánh if/elif/else và kỹ năng lập bảng vết (trace) vòng lặp while/for.",
-    examWeight: "25%",
-    checklist: [
-      "Đánh giá chính xác bool(x) cho mọi giá trị rỗng (Falsy) và khác rỗng (Truthy, kể cả chuỗi 'False' hay số âm).",
-      "Phân biệt rõ /, //, %, ** và thứ tự ưu tiên logic: not -> and -> or.",
-      "Không nhầm lẫn giữa = (gán), == (so sánh giá trị) và is (so sánh định danh đối tượng trong bộ nhớ).",
-      "So sánh 4 kiểu tập hợp (list, tuple, set, dict) về thứ tự, khả năng thay đổi và phần tử trùng lặp.",
-      "Thành thạo truy cập, cắt lát (slicing), gán theo slice, append vs extend, sort vs reverse và sao chép độc lập (copy) trên list.",
-      "Lập bảng trace chính xác luồng chạy của if/elif/else, while, for cùng break, continue, pass và mệnh đề else của vòng lặp."
+    "id": "lec8",
+    "number": 8,
+    "title": "Lecture 8: Booleans, Operators, Lists, Conditions, and Loops",
+    "viTitle": "Bài 8: Boolean, Toán tử, List, Rẽ nhánh & Vòng lặp",
+    "summary": "Nắm chắc Truthy/Falsy, 7 nhóm toán tử, thao tác list, cấu trúc if/elif/else và trace vòng lặp while/for.",
+    "examWeight": "25%",
+    "checklist": [
+      "Đánh giá đúng bool(x) cho giá trị Falsy và Truthy (kể cả \"False\", -3, [0]).",
+      "Phân biệt /, //, %, ** và thứ tự ưu tiên logic: not -> and -> or.",
+      "Phân biệt = (gán), == (giá trị) và is (cùng đối tượng trong bộ nhớ).",
+      "So sánh 4 kiểu collection: list, tuple, set, dict.",
+      "Phân biệt append vs extend, sort vs reverse, và b = a vs a.copy().",
+      "Trace chính xác if/elif/else, while/for, break, continue, pass và loop else."
     ],
-    topics: [
+    "topics": [
       {
-        id: "lec8-t1",
-        title: "1. Giá trị Boolean & Kiểm tra tính đúng/sai (bool(), Truthy & Falsy)",
-        theoryHtml: `
-          <h4>1.1. Kiểu dữ liệu <code>bool</code></h4>
-          <p>Trong Python, kiểu logic (<code>bool</code>) chỉ có đúng <strong>hai giá trị</strong> viết hoa chữ cái đầu: <code>True</code> và <code>False</code>. Mọi phép so sánh như <code>10 &gt; 9</code> hoặc <code>10 == 9</code> đều trả về một giá trị <code>bool</code> để câu lệnh <code>if</code> hoặc <code>while</code> quyết định nhánh code nào được chạy.</p>
-          <h4>1.2. Hàm <code>bool()</code> và quy tắc Truthy / Falsy</h4>
-          <p>Hàm tích hợp <code>bool(value)</code> cho phép kiểm tra giá trị logic của <em>bất kỳ đối tượng nào</em> trong Python. Quy tắc cốt lõi cần nhớ là: <strong>hầu hết mọi giá trị có nội dung đều là <code>True</code> (Truthy); chỉ các giá trị rỗng, số 0, <code>None</code> và <code>False</code> mới là <code>False</code> (Falsy)</strong>.</p>
-          <table>
-            <thead>
-              <tr>
-                <th>Nhóm kết quả</th>
-                <th>Các giá trị tiêu biểu</th>
-                <th>Giải thích bản chất</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Falsy (<code>False</code>)</strong></td>
-                <td><code>False</code>, <code>None</code>, <code>0</code>, <code>0.0</code>, <code>0j</code>, <code>""</code>, <code>()</code>, <code>[]</code>, <code>{}</code>, <code>set()</code>, <code>range(0)</code></td>
-                <td>Không có dữ liệu, rỗng hoặc bằng không.</td>
-              </tr>
-              <tr>
-                <td><strong>Truthy (<code>True</code>)</strong></td>
-                <td><code>"ICT"</code>, <code>" "</code>, <code>"False"</code>, <code>"0"</code>, <code>5</code>, <code>-3</code>, <code>[0]</code>, <code>(1, 2)</code>, <code>{"a": 1}</code></td>
-                <td>Chuỗi có ít nhất 1 ký tự, số khác 0 (kể cả số âm), tập hợp có ít nhất 1 phần tử.</td>
-              </tr>
-            </tbody>
-          </table>
-          <h4>1.3. Dùng biến trực tiếp làm điều kiện</h4>
-          <p>Trong điều kiện <code>if username:</code>, Python tự động xét tính Truthy/Falsy của <code>username</code> mà không bắt buộc viết <code>if len(username) &gt; 0:</code> hay <code>if is_logged_in == True:</code>.</p>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Khi gặp câu hỏi bool(x), đừng đọc nội dung chữ bên trong chuỗi! Hãy đếm độ dài: chuỗi \"False\" dài 5 ký tự (khác rỗng) nên bool(\"False\") là True; danh sách [0] có 1 phần tử nên bool([0]) cũng là True!",
-        examples: [
+        "id": "lec8-t1",
+        "title": "1. Giá trị Boolean & Truthy / Falsy (bool())",
+        "theoryHtml": "<p>Kiểu <code>bool</code> chỉ có 2 giá trị viết hoa: <code>True</code> và <code>False</code>. Hàm <code>bool(x)</code> kiểm tra tính đúng/sai của mọi đối tượng:</p>\n<table><thead><tr><th>Kết quả</th><th>Giá trị tiêu biểu</th><th>Quy tắc</th></tr></thead><tbody>\n<tr><td><strong>Falsy (<code>False</code>)</strong></td><td><code>False</code>, <code>None</code>, <code>0</code>, <code>0.0</code>, <code>\"\"</code>, <code>()</code>, <code>[]</code>, <code>{}</code>, <code>set()</code></td><td>Rỗng hoặc bằng 0.</td></tr>\n<tr><td><strong>Truthy (<code>True</code>)</strong></td><td><code>\"ICT\"</code>, <code>\"False\"</code>, <code>\"0\"</code>, <code>-3</code>, <code>[0]</code>, <code>{\"a\": 1}</code></td><td>Khác 0 hoặc có ít nhất 1 ký tự/phần tử.</td></tr>\n</tbody></table>\n<ul><li>Có thể dùng trực tiếp biến trong điều kiện: <code>if cart:</code> (tương đương kiểm tra Truthy).</li></ul>",
+        "tutorTip": "Chuỗi \"False\" có 5 ký tự (không rỗng) nên bool(\"False\") là True; chỉ chuỗi rỗng \"\" mới là False.",
+        "examples": [
           {
-            title: "So sánh trực tiếp và hàm bool() trên nhiều kiểu dữ liệu",
-            language: "python",
-            code: `print(10 > 9)\nprint(bool("False"))\nprint(bool(""))\nprint(bool(-3))\nprint(bool([]))`,
-            predictionPrompt: "Hãy dự đoán 5 dòng kết quả True/False trước khi bấm xem lời giải (chú ý dòng 2 và dòng 4!).",
-            expectedOutput: `True\nTrue\nFalse\nTrue\nFalse`,
-            stepByStep: [
-              "Bước 1: 10 > 9 là phép so sánh đúng -> in ra True.",
-              "Bước 2: \"False\" là chuỗi có 5 ký tự (không rỗng), nên bool(\"False\") -> True.",
-              "Bước 3: \"\" là chuỗi rỗng (0 ký tự) -> False.",
-              "Bước 4: -3 là số nguyên khác 0 (chỉ số 0 mới Falsy, số âm vẫn Truthy) -> True.",
-              "Bước 5: [] là danh sách rỗng -> False."
-            ]
-          },
-          {
-            title: "Kiểm tra đăng nhập ngắn gọn bằng Truthy/Falsy",
-            language: "python",
-            code: `username = "Tobias"\npassword = ""\nis_verified = True\n\nif username and password and is_verified:\n    print("Login successful")\nelse:\n    print("Login failed")`,
-            predictionPrompt: "Chương trình sẽ in ra thông báo nào và tại sao?",
-            expectedOutput: `Login failed`,
-            stepByStep: [
-              "Bước 1: username = \"Tobias\" khác rỗng -> Truthy (True).",
-              "Bước 2: password = \"\" là chuỗi rỗng -> Falsy (False).",
-              "Bước 3: Toán tử and yêu cầu TẤT CẢ điều kiện đều True; vì password Falsy nên biểu thức chung False.",
-              "Bước 4: Python bỏ qua khối if và chạy khối else -> in ra Login failed."
+            "title": "Đánh giá bool() trên nhiều kiểu dữ liệu",
+            "language": "python",
+            "code": "print(10 > 9)\nprint(bool(\"False\"))\nprint(bool(\"\"))\nprint(bool(-3))\nprint(bool([]))",
+            "predictionPrompt": "Dự đoán 5 dòng True/False (chú ý \"False\" và -3).",
+            "expectedOutput": "True\nTrue\nFalse\nTrue\nFalse",
+            "stepByStep": [
+              "10 > 9 đúng -> True.",
+              "\"False\" không rỗng -> True; \"\" rỗng -> False.",
+              "-3 khác 0 -> True; [] rỗng -> False."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Viết thường true / false như C++/Java/JavaScript",
-            wrongCode: `passed = true\nif passed:\n    print("OK")`,
-            rightCode: `passed = True\nif passed:\n    print("OK")`,
-            why: "Python phân biệt chữ hoa chữ thường (case-sensitive). Viết thường true sẽ gây lỗi NameError vì Python tưởng đó là tên biến chưa khai báo."
+            "mistake": "Viết thường true / false",
+            "wrongCode": "passed = true",
+            "rightCode": "passed = True",
+            "why": "Python phân biệt hoa-thường nên viết thường gây NameError."
           },
           {
-            mistake: "Tưởng chuỗi \"False\" hoặc \"0\" mang giá trị False",
-            wrongCode: `# Nghĩ rằng lệnh dưới không in gì:\nif "False":\n    print("Chạy!")`,
-            rightCode: `text = ""\nif text:\n    print("Chỉ chạy khi chuỗi không rỗng")`,
-            why: "Mọi chuỗi str có độ dài >= 1 (kể cả \"False\", \"0\", hoặc một dấu cách \" \") đều là Truthy (True). Chỉ duy nhất chuỗi rỗng \"\" mới là False."
-          },
-          {
-            mistake: "Tưởng số âm hoặc list chứa số 0 ([0]) là False",
-            wrongCode: `# Nghĩ rằng bool(-5) == False và bool([0]) == False`,
-            rightCode: `print(bool(-5))   # True (vì -5 != 0)\nprint(bool([0]))  # True (vì list có 1 phần tử)`,
-            why: "Với số, chỉ 0 / 0.0 / 0j mới False. Với tập hợp (list, tuple, set, dict), chỉ tập hợp rỗng không có phần tử nào mới False."
+            "mistake": "Tưởng \"False\" hoặc [0] là Falsy",
+            "wrongCode": "bool(\"False\")  # Nghĩ là False",
+            "rightCode": "bool(\"False\")  # True\nbool(\"\")       # False",
+            "why": "Mọi chuỗi hay danh sách khác rỗng đều trả về True."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec8-t1-ex1",
-            type: "mcq",
-            question: "Biểu thức nào dưới đây trả về giá trị False trong Python?",
-            code: "",
-            options: [
-              "bool(\"0\")",
-              "bool([False])",
-              "bool(())",
-              "bool(-1)"
+            "id": "lec8-t1-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Viết đoạn code tạo biến `empty_tuple = ()` và `text_flag = \"False\"`, sau đó dùng `print()` kết hợp `bool()` để in giá trị logic của từng biến.",
+            "code": "",
+            "starterCode": "# Tạo empty_tuple = () và text_flag = \"False\", rồi in bool() của từng biến\nempty_tuple = ()\n",
+            "checks": [
+              {
+                "label": "Khởi tạo đúng `empty_tuple = ()` và `text_flag = \"False\"`",
+                "mustMatchAny": [
+                  "empty_tuple\\s*=\\s*\\(\\s*\\)[\\s\\S]*text_flag\\s*=\\s*['\"]False['\"]",
+                  "text_flag\\s*=\\s*['\"]False['\"][\\s\\S]*empty_tuple\\s*=\\s*\\(\\s*\\)"
+                ]
+              },
+              {
+                "label": "Gọi `bool(empty_tuple)` và `bool(text_flag)` bên trong `print()`",
+                "mustMatchAny": [
+                  "print\\s*\\([\\s\\S]*bool\\s*\\(\\s*empty_tuple\\s*\\)[\\s\\S]*bool\\s*\\(\\s*text_flag\\s*\\)"
+                ]
+              }
             ],
-            correctIndex: 2,
-            hints: [
-              "Gợi ý 1: Hãy kiểm tra đối tượng bên trong bool(...) có thực sự rỗng hay bằng 0 không.",
-              "Gợi ý 2: \"0\" là chuỗi 1 ký tự, [False] là list 1 phần tử, -1 khác 0, còn () là một tuple rỗng."
+            "sampleSolution": "empty_tuple = ()\ntext_flag = \"False\"\nprint(bool(empty_tuple))\nprint(bool(text_flag))",
+            "hints": [
+              "Gợi ý 1: Chuỗi `\"False\"` có 5 ký tự (khác rỗng) nên thuộc nhóm Truthy, còn `()` là tuple rỗng nên thuộc nhóm Falsy.",
+              "Gợi ý 2: Gọi `print(bool(empty_tuple))` và `print(bool(text_flag))` để đối chiếu `False` và `True`."
             ],
-            explanation: "() là một tuple rỗng nên bool(()) trả về False. Ngược lại, \"0\" (chuỗi khác rỗng), [False] (list có 1 phần tử) và -1 (số khác 0) đều trả về True."
+            "explanation": "`()` là tuple rỗng nên `bool(empty_tuple)` in `False`; còn `\"False\"` là chuỗi không rỗng (dài 5 ký tự) nên `bool(text_flag)` in `True`."
           },
           {
-            id: "lec8-t1-ex2",
-            type: "fill",
-            question: "Đoạn code sau in ra giá trị gì?",
-            code: `items = []\nprint(bool(items))`,
-            acceptedAnswers: ["False"],
-            hints: [
-              "Gợi ý 1: items là một danh sách rỗng không chứa phần tử nào.",
-              "Gợi ý 2: Giá trị Boolean trong Python phải viết hoa chữ cái đầu."
+            "id": "lec8-t1-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Cho sẵn `cart = [\"book\"]`. Hãy viết câu lệnh `if cart:` (kiểm tra trực tiếp tính Truthy của danh sách, không dùng `len()` hay `==`) để in `\"Checkout ready\"`, ngược lại (`else:`) in `\"Empty cart\"`.",
+            "code": "cart = [\"book\"]",
+            "starterCode": "cart = [\"book\"]\n# Viết cấu trúc if / else kiểm tra trực tiếp biến cart\n",
+            "checks": [
+              {
+                "label": "Dùng trực tiếp `if cart:` làm điều kiện kiểm tra Truthy/Falsy",
+                "mustMatchAny": [
+                  "^\\s*if\\s+cart\\s*:"
+                ]
+              },
+              {
+                "label": "Có đầy đủ nhánh `else:` và in đúng `\"Checkout ready\"` / `\"Empty cart\"`",
+                "mustMatchAny": [
+                  "print\\s*\\(\\s*['\"]Checkout ready['\"]\\s*\\)[\\s\\S]*^\\s*else\\s*:[\\s\\S]*print\\s*\\(\\s*['\"]Empty cart['\"]\\s*\\)"
+                ]
+              }
             ],
-            explanation: "Danh sách rỗng [] thuộc nhóm Falsy nên bool(items) in ra chính xác chữ False (viết hoa chữ F)."
+            "sampleSolution": "cart = [\"book\"]\nif cart:\n    print(\"Checkout ready\")\nelse:\n    print(\"Empty cart\")",
+            "hints": [
+              "Gợi ý 1: Trong Python, danh sách khác rỗng tự động mang giá trị `True` khi đặt ngay sau từ khóa `if`.",
+              "Gợi ý 2: Thụt lề 4 dấu cách cho lệnh `print(...)` bên dưới `if cart:` và `else:`."
+            ],
+            "explanation": "Danh sách `cart` có 1 phần tử nên là Truthy; viết `if cart:` gọn và chuẩn Pythonic hơn `if len(cart) > 0:`, kết quả in ra `Checkout ready`."
           }
         ]
       },
       {
-        id: "lec8-t2",
-        title: "2. Hệ thống Toán tử Python (Số học, Gán, So sánh, Logic, Membership & Identity)",
-        theoryHtml: `
-          <h4>2.1. Toán tử Số học (Arithmetic Operators) — Bẫy phép chia</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Toán tử</th>
-                <th>Ý nghĩa</th>
-                <th>Ví dụ (<code>x = 15, y = 4</code>)</th>
-                <th>Kết quả &amp; Kiểu</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><code>+</code>, <code>-</code>, <code>*</code></td><td>Cộng, Trừ, Nhân</td><td><code>x + y</code>, <code>x - y</code>, <code>x * y</code></td><td><code>19</code>, <code>11</code>, <code>60</code></td></tr>
-              <tr><td><code>/</code></td><td><strong>True division</strong> (chia thực)</td><td><code>15 / 4</code> (hoặc <code>8 / 2</code>)</td><td><code>3.75</code> (luôn trả về <code>float</code>, kể cả <code>4.0</code>!)</td></tr>
-              <tr><td><code>//</code></td><td><strong>Floor division</strong> (chia lấy nguyên dưới)</td><td><code>15 // 4</code></td><td><code>3</code> (làm tròn XUỐNG số nguyên gần nhất)</td></tr>
-              <tr><td><code>%</code></td><td><strong>Modulus</strong> (chia lấy số dư)</td><td><code>15 % 4</code></td><td><code>3</code> (vì <code>15 = 4 * 3 + 3</code>)</td></tr>
-              <tr><td><code>**</code></td><td><strong>Exponentiation</strong> (lũy thừa)</td><td><code>x ** 2</code></td><td><code>225</code></td></tr>
-            </tbody>
-          </table>
-          <h4>2.2. Toán tử Gán (Assignment) &amp; So sánh (Comparison)</h4>
-          <ul>
-            <li><strong>Gán rút gọn</strong>: <code>x += 3</code> tương đương <code>x = x + 3</code>; tương tự cho <code>-=</code>, <code>*=</code>, <code>/=</code> (biến <code>x</code> thành <code>float</code>!), <code>//=</code>, <code>%=</code>, <code>**=</code>. Python còn có toán tử walrus <code>:=</code> vừa gán vừa trả về giá trị (ví dụ <code>print(x := 3)</code>).</li>
-            <li><strong>So sánh</strong>: <code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>&gt;=</code>, <code>&lt;=</code>. Python hỗ trợ <strong>so sánh chuỗi nối tiếp (chained comparison)</strong>: <code>0 &lt; score &lt;= 10</code> tương đương <code>0 &lt; score and score &lt;= 10</code>.</li>
-          </ul>
-          <h4>2.3. Toán tử Logic &amp; Thứ tự ưu tiên</h4>
-          <p>Ba toán tử logic là <code>not</code> (đảo ngược), <code>and</code> (đúng khi cả hai đều đúng), <code>or</code> (đúng khi ít nhất một vế đúng). <strong>Thứ tự ưu tiên khi không có ngoặc: <code>not</code> &rarr; <code>and</code> &rarr; <code>or</code></strong>. Luôn khuyên dùng dấu ngoặc tròn <code>()</code> để làm rõ ý đồ.</p>
-          <h4>2.4. Membership (<code>in</code>, <code>not in</code>) &amp; Identity (<code>is</code> vs <code>==</code>)</h4>
-          <ul>
-            <li><code>in</code> / <code>not in</code>: kiểm tra sự tồn tại phần tử trong <code>list</code>, <code>tuple</code>, <code>set</code>, <code>range</code> hoặc chuỗi con trong <code>str</code> (có phân biệt hoa-thường!).</li>
-            <li><strong>Phân biệt 3 dấu cực dễ nhầm</strong>: <code>=</code> dùng để <strong>gán</strong>; <code>==</code> so sánh <strong>giá trị bằng nhau</strong>; <code>is</code> kiểm tra hai biến có trỏ tới <strong>cùng một đối tượng trong bộ nhớ</strong> hay không.</li>
-          </ul>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Nhớ câu thần chú thứ tự ưu tiên logic: 'NOT trước, AND giữa, OR cuối' (giống dấu âm -> phép nhân -> phép cộng trong đại số). Và nhớ: hai list a = [1, 2], b = [1, 2] có cùng nội dung nên a == b là True, nhưng là 2 hộp riêng biệt nên a is b là False!",
-        examples: [
+        "id": "lec8-t2",
+        "title": "2. Toán tử Python (/, //, %, Logic, in & is)",
+        "theoryHtml": "<p>Các nhóm toán tử trọng tâm trong đề thi ICT1.001:</p>\n<table><thead><tr><th>Nhóm</th><th>Toán tử &amp; Quy tắc cốt lõi</th></tr></thead><tbody>\n<tr><td><strong>Số học</strong></td><td><code>/</code> luôn trả về <code>float</code> (<code>15/4=3.75</code>, <code>8/2=4.0</code>); <code>//</code> chia lấy nguyên dưới (<code>15//4=3</code>); <code>%</code> lấy dư (<code>15%4=3</code>); <code>**</code> lũy thừa.</td></tr>\n<tr><td><strong>Gán &amp; So sánh</strong></td><td><code>+=, -=, *=, /=, //=, %=</code>, walrus <code>:=</code>; so sánh chuỗi nối tiếp <code>0 &lt; x &lt;= 10</code>.</td></tr>\n<tr><td><strong>Logic</strong></td><td>Thứ tự ưu tiên: <strong><code>not</code> &rarr; <code>and</code> &rarr; <code>or</code></strong>. Dùng <code>()</code> để tránh nhầm lẫn.</td></tr>\n<tr><td><strong><code>in</code> &amp; <code>is</code></strong></td><td><code>in</code> / <code>not in</code> kiểm tra phần tử hoặc chuỗi con (phân biệt hoa-thường). <code>==</code> so sánh <strong>giá trị</strong>; <code>is</code> so sánh <strong>cùng đối tượng trong bộ nhớ</strong>.</td></tr>\n</tbody></table>",
+        "tutorTip": "Nhớ thứ tự ưu tiên logic \"NOT trước, AND giữa, OR cuối\", và hai list [1,2] riêng biệt có == là True nhưng is là False.",
+        "examples": [
           {
-            title: "Phân biệt /, //, % và thứ tự ưu tiên not - and - or",
-            language: "python",
-            code: `x = 15\ny = 4\nprint(x / y, x // y, x % y)\n\nage = 25\nis_student = False\nhas_code = True\nprint((age < 18 or age > 65) and not is_student or has_code)`,
-            predictionPrompt: "Dự đoán 2 dòng output (hãy tính biểu thức logic theo đúng thứ tự ngoặc -> not -> and -> or).",
-            expectedOutput: `3.75 3 3\nTrue`,
-            stepByStep: [
-              "Bước 1: 15 / 4 = 3.75 (float); 15 // 4 = 3 (thương nguyên); 15 % 4 = 3 (số dư). Dòng 1 in: 3.75 3 3.",
-              "Bước 2: Tính ngoặc (25 < 18 or 25 > 65) -> (False or False) -> False.",
-              "Bước 3: Tính not is_student -> not False -> True.",
-              "Bước 4: Tính phép and trước or: False and True -> False.",
-              "Bước 5: Tính phép or cuối cùng: False or has_code -> False or True -> True."
-            ]
-          },
-          {
-            title: "So sánh giá trị (==) khác với định danh đối tượng (is)",
-            language: "python",
-            code: `a = [1, 2]\nb = [1, 2]\nc = a\nprint(a == b)\nprint(a is b)\nprint(a is c)`,
-            predictionPrompt: "Ba lệnh print lần lượt in ra True hay False?",
-            expectedOutput: `True\nFalse\nTrue`,
-            stepByStep: [
-              "Bước 1: a và b là hai đối tượng list được tạo độc lập nhưng chứa cùng giá trị [1, 2].",
-              "Bước 2: a == b so sánh nội dung bên trong -> True.",
-              "Bước 3: a is b kiểm tra có cùng vùng nhớ không -> False (hai đối tượng khác nhau).",
-              "Bước 4: c = a gán tham chiếu cùng đối tượng, nên a is c -> True."
+            "title": "Phép chia, ưu tiên logic và == vs is",
+            "language": "python",
+            "code": "print(15 / 4, 15 // 4, 15 % 4)\nprint(not True or False and True)\na, b = [1, 2], [1, 2]\nprint(a == b, a is b)",
+            "predictionPrompt": "Dự đoán 3 dòng kết quả (chú ý ưu tiên not -> and -> or).",
+            "expectedOutput": "3.75 3 3\nFalse\nTrue False",
+            "stepByStep": [
+              "15/4=3.75 (float), 15//4=3, 15%4=3.",
+              "not True -> False; False and True -> False; False or False -> False.",
+              "a và b cùng giá trị (== True) nhưng khác đối tượng (is False)."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Quên rằng phép chia / luôn trả về số thực (float) kể cả khi chia hết",
-            wrongCode: `# Tưởng print(10 / 2) sẽ in ra 5`,
-            rightCode: `print(10 / 2)   # 5.0 (float)\nprint(10 // 2)  # 5 (int)`,
-            why: "Trong Python 3, toán tử / là true division nên luôn tạo kiểu float (5.0). Muốn nhận thương nguyên int khi chia hết, phải dùng //."
+            "mistake": "Tưởng 10 / 2 trả về int 5",
+            "wrongCode": "print(10 / 2)   # Nghĩ ra 5",
+            "rightCode": "print(10 / 2)   # 5.0 (float)\nprint(10 // 2)  # 5 (int)",
+            "why": "Toán tử / trong Python 3 luôn trả về float kể cả khi chia hết."
           },
           {
-            mistake: "Dùng dấu = thay vì == trong câu lệnh điều kiện if",
-            wrongCode: `if x = 5:\n    print("Equal")`,
-            rightCode: `if x == 5:\n    print("Equal")`,
-            why: "Một dấu = là phép gán biến, không phải phép so sánh nên gây lỗi SyntaxError ngay lập tức."
-          },
-          {
-            mistake: "Viết sai biểu thức kiểm tra nhiều giá trị với or",
-            wrongCode: `day = "Mon"\nif day == "Sat" or "Sun":\n    print("Weekend!") # Chạy SAI vì \"Sun\" luôn Truthy!`,
-            rightCode: `day = "Mon"\nif day == "Sat" or day == "Sun": # Hoặc: if day in ["Sat", "Sun"]:\n    print("Weekend!")`,
-            why: "Python hiểu day == \"Sat\" or \"Sun\" là (day == \"Sat\") or bool(\"Sun\"). Vì \"Sun\" khác rỗng nên luôn True, khiến điều kiện lúc nào cũng đúng!"
+            "mistake": "Viết if day == \"Sat\" or \"Sun\":",
+            "wrongCode": "if day == \"Sat\" or \"Sun\":",
+            "rightCode": "if day == \"Sat\" or day == \"Sun\":",
+            "why": "Chuỗi \"Sun\" luôn Truthy nên điều kiện sai lúc nào cũng thành True."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec8-t2-ex1",
-            type: "mcq",
-            question: "Kết quả của biểu thức `not True or False and True` trong Python là gì?",
-            code: "",
-            options: [
-              "True",
-              "False",
-              "None",
-              "SyntaxError"
+            "id": "lec8-t2-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Cho `x = 17` và `y = 5`. Hãy viết code tính và in ra kết quả của 3 phép toán: chia thực (`/`), chia lấy thương nguyên dưới (`//`), và chia lấy số dư (`%`) của `x` cho `y`.",
+            "code": "",
+            "starterCode": "x = 17\ny = 5\n# In kết quả của x / y, x // y và x % y\n",
+            "checks": [
+              {
+                "label": "Tính phép chia thực `x / y` và chia lấy nguyên `x // y`",
+                "mustMatchAny": [
+                  "x\\s*/\\s*y[\\s\\S]*x\\s*//\\s*y",
+                  "x\\s*//\\s*y[\\s\\S]*x\\s*/\\s*y"
+                ]
+              },
+              {
+                "label": "Tính phép chia lấy số dư `x % y` và in ra bằng `print()`",
+                "mustMatchAny": [
+                  "print\\s*\\([\\s\\S]*x\\s*%\\s*y"
+                ]
+              }
             ],
-            correctIndex: 1,
-            hints: [
-              "Gợi ý 1: Áp dụng đúng thứ tự ưu tiên: `not` trước, rồi đến `and`, cuối cùng mới tính `or`.",
-              "Gợi ý 2: `not True` thành `False`; `False and True` thành `False`; cuối cùng lấy hai kết quả `or` với nhau."
+            "sampleSolution": "x = 17\ny = 5\nprint(x / y)\nprint(x // y)\nprint(x % y)",
+            "hints": [
+              "Gợi ý 1: Toán tử `/` luôn trả về `float` (`3.4`), còn `//` làm tròn xuống số nguyên (`3`).",
+              "Gợi ý 2: Toán tử `%` lấy phần dư của phép chia (`17 = 5 * 3 + 2` nên dư `2`)."
             ],
-            explanation: "Theo thứ tự ưu tiên: (1) `not True` -> `False`; (2) `False and True` -> `False`; (3) `False or False` -> `False`."
+            "explanation": "Với `x = 17, y = 5`: `x / y` ra `3.4` (`float`), `x // y` ra `3` (`int`), và `x % y` ra `2`."
           },
           {
-            id: "lec8-t2-ex2",
-            type: "mcq",
-            question: "Cho `text = \"Hello World\"`. Dòng lệnh `print(\"hello\" in text, 17 // 5, 17 % 5)` in ra kết quả nào?",
-            code: "",
-            options: [
-              "True 3.4 2",
-              "False 3 2",
-              "True 3 2",
-              "False 3 3"
+            "id": "lec8-t2-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Cho `score = 82`, `banned_users = [\"guest\", \"bot\"]` và `user = \"student\"`. Hãy viết biểu thức gán `is_valid` bằng `True` khi `score` nằm trong đoạn `0` đến `100` **và** `user` **không nằm trong** `banned_users` (`not in`), sau đó `print(is_valid)`.",
+            "code": "",
+            "starterCode": "score = 82\nbanned_users = [\"guest\", \"bot\"]\nuser = \"student\"\n# Gán biểu thức logic cho is_valid rồi print(is_valid)\n",
+            "checks": [
+              {
+                "label": "Kiểm tra `score` thuộc đoạn `[0, 100]` bằng so sánh chuỗi hoặc `and`",
+                "mustMatchAny": [
+                  "0\\s*<=\\s*score\\s*<=\\s*100",
+                  "score\\s*>=\\s*0\\s+and\\s+score\\s*<=\\s*100"
+                ]
+              },
+              {
+                "label": "Kết hợp `and` với `user not in banned_users` và `print(is_valid)`",
+                "mustMatchAny": [
+                  "is_valid\\s*=[\\s\\S]*user\\s+not\\s+in\\s+banned_users[\\s\\S]*print\\s*\\(\\s*is_valid\\s*\\)",
+                  "is_valid\\s*=[\\s\\S]*not\\s*\\(\\s*user\\s+in\\s+banned_users\\s*\\)[\\s\\S]*print\\s*\\(\\s*is_valid\\s*\\)"
+                ]
+              }
             ],
-            correctIndex: 1,
-            hints: [
-              "Gợi ý 1: Toán tử `in` trên chuỗi có phân biệt chữ hoa và chữ thường (`'h'` vs `'H'`).",
-              "Gợi ý 2: `17 = 5 * 3 + 2`, vậy thương nguyên `//` là 3 và số dư `%` là 2."
+            "sampleSolution": "score = 82\nbanned_users = [\"guest\", \"bot\"]\nuser = \"student\"\nis_valid = (0 <= score <= 100) and (user not in banned_users)\nprint(is_valid)",
+            "hints": [
+              "Gợi ý 1: Bạn có thể dùng so sánh chuỗi gọn của Python: `0 <= score <= 100`.",
+              "Gợi ý 2: Nối với điều kiện thứ hai bằng `and (user not in banned_users)`."
             ],
-            explanation: "`\"hello\"` chữ thường không nằm trong `\"Hello World\"` (chữ H hoa) -> `False`. `17 // 5` bằng `3`, `17 % 5` dư `2`. Kết quả: `False 3 2`."
+            "explanation": "`0 <= score <= 100` là `True` (`82` hợp lệ) và `\"student\" not in [\"guest\", \"bot\"]` là `True`, nên `is_valid` nhận `True`."
           }
         ]
       },
       {
-        id: "lec8-t3",
-        title: "3. Bốn Kiểu Tập hợp (Collections) & Truy cập, Cắt lát Danh sách (List Indexing & Slicing)",
-        theoryHtml: `
-          <h4>3.1. Bảng đối chiếu 4 kiểu Collection cốt lõi trong đề thi</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Kiểu</th>
-                <th>Có thứ tự (Ordered)?</th>
-                <th>Thay đổi được (Changeable)?</th>
-                <th>Cho phép trùng (Duplicates)?</th>
-                <th>Cú pháp nhận diện</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><code>list</code></td><td>Có (đánh index từ 0)</td><td><strong>Có</strong> (thêm/sửa/xóa)</td><td>Có</td><td>Ngoặc vuông: <code>[1, 2, 2]</code></td></tr>
-              <tr><td><code>tuple</code></td><td>Có (đánh index từ 0)</td><td><strong>Không</strong> (immutable)</td><td>Có</td><td>Ngoặc tròn: <code>(1, 2, 2)</code></td></tr>
-              <tr><td><code>set</code></td><td>Không thứ tự cố định / không index</td><td>Không sửa phần tử, nhưng thêm/xóa được</td><td><strong>Không</strong> (tự gộp trùng)</td><td>Ngoặc nhọn: <code>{1, 2, 3}</code></td></tr>
-              <tr><td><code>dict</code></td><td>Có (theo thứ tự chèn)</td><td>Có</td><td><strong>Key không trùng</strong></td><td>Cặp <code>key: value</code>: <code>{"name": "Mai", "age": 19}</code></td></tr>
-            </tbody>
-          </table>
-          <p><strong>Lưu ý hàm tạo <code>list()</code></strong>: Khi chuyển một tuple sang list bằng constructor, nhớ có <strong>hai lớp ngoặc tròn</strong>: <code>thislist = list(("apple", "banana"))</code>, và <code>type(thislist)</code> trả về <code>&lt;class 'list'&gt;</code>.</p>
-          <h4>3.2. Indexing &amp; Slicing trên <code>list</code></h4>
-          <ul>
-            <li><strong>Chỉ số dương</strong> bắt đầu từ <code>0</code> (phần tử đầu tiên) đến <code>len(lst) - 1</code>.</li>
-            <li><strong>Chỉ số âm</strong> đếm ngược từ cuối: <code>-1</code> là phần tử cuối cùng, <code>-2</code> là kế cuối.</li>
-            <li><strong>Cắt lát <code>lst[start:stop]</code></strong>: trả về một <strong>list mới</strong> gồm các phần tử từ vị trí <code>start</code> (<strong>lấy</strong>) đến trước <code>stop</code> (<strong>không lấy</strong>). Bỏ trống <code>start</code> (<code>lst[:4]</code>) tính từ đầu; bỏ trống <code>stop</code> (<code>lst[2:]</code>) lấy tới hết danh sách.</li>
-          </ul>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Quy tắc vàng của mọi phép cắt [start:stop] (cả trên str, list lẫn range): 'Đầu lấy - Đuôi bỏ', và số phần tử thu được khi cùng dấu luôn bằng (stop - start). Ví dụ items[1:3] lấy đúng 3 - 1 = 2 phần tử ở index 1 và 2!",
-        examples: [
+        "id": "lec8-t3",
+        "title": "3. Bốn Kiểu Collection & Indexing / Slicing trên List",
+        "theoryHtml": "<p>So sánh 4 kiểu tập hợp cơ bản trong Python:</p>\n<table><thead><tr><th>Kiểu</th><th>Thứ tự</th><th>Đổi được</th><th>Trùng lặp</th><th>Cú pháp</th></tr></thead><tbody>\n<tr><td><code>list</code></td><td>Có</td><td><strong>Có</strong></td><td>Có</td><td><code>[1, 2, 2]</code></td></tr>\n<tr><td><code>tuple</code></td><td>Có</td><td><strong>Không</strong></td><td>Có</td><td><code>(1, 2, 2)</code></td></tr>\n<tr><td><code>set</code></td><td>Không</td><td>Thêm/xóa</td><td><strong>Không</strong></td><td><code>{1, 2, 3}</code></td></tr>\n<tr><td><code>dict</code></td><td>Có</td><td>Có</td><td>Key duy nhất</td><td><code>{\"a\": 1}</code></td></tr>\n</tbody></table>\n<ul>\n<li><strong>Index</strong>: từ <code>0</code> đầu list; <code>-1</code> là phần tử cuối. Constructor: <code>list((\"a\", \"b\"))</code>.</li>\n<li><strong>Slice <code>lst[start:stop]</code></strong>: <strong>lấy <code>start</code>, bỏ <code>stop</code></strong>, trả về list mới. Bỏ <code>start</code> (<code>[:4]</code>) tính từ đầu; bỏ <code>stop</code> (<code>[2:]</code>) tới hết.</li>\n</ul>",
+        "tutorTip": "Mọi lát cắt [start:stop] đều theo quy tắc \"Đầu lấy - Đuôi bỏ\" và độ dài bằng stop - start khi cùng dấu.",
+        "examples": [
           {
-            title: "Cắt lát với chỉ số dương và chỉ số âm",
-            language: "python",
-            code: `fruits = ["apple", "banana", "cherry", "orange", "kiwi", "melon", "mango"]\nprint(fruits[0], fruits[-1])\nprint(fruits[2:5])\nprint(fruits[-4:-1])`,
-            predictionPrompt: "Xác định chính xác từng phần tử nằm trong lát cắt [2:5] và [-4:-1].",
-            expectedOutput: `apple mango\n['cherry', 'orange', 'kiwi']\n['orange', 'kiwi', 'melon']`,
-            stepByStep: [
-              "Bước 1: fruits có 7 phần tử (index dương 0..6, index âm -7..-1). fruits[0] = 'apple', fruits[-1] = 'mango'.",
-              "Bước 2: fruits[2:5] lấy index 2, 3, 4 (dừng trước 5) -> ['cherry', 'orange', 'kiwi'].",
-              "Bước 3: Đếm ngược từ cuối: -1 là 'mango', -2 là 'melon', -3 là 'kiwi', -4 là 'orange'.",
-              "Bước 4: fruits[-4:-1] bắt đầu từ -4 ('orange') và dừng TRƯỚC -1 ('mango') -> ['orange', 'kiwi', 'melon']."
-            ]
-          },
-          {
-            title: "Sự tự động loại bỏ trùng lặp của set so với list và tuple",
-            language: "python",
-            code: `marks_list = [8, 7, 9, 7]\nmarks_set = {8, 7, 9, 7}\nprint(len(marks_list))\nprint(len(marks_set))`,
-            predictionPrompt: "Độ dài len() của hai tập hợp trên khác nhau thế nào?",
-            expectedOutput: `4\n3`,
-            stepByStep: [
-              "Bước 1: list cho phép phần tử trùng lặp nên [8, 7, 9, 7] giữ nguyên 4 phần tử -> len = 4.",
-              "Bước 2: set không chứa phần tử trùng nên giá trị 7 bị lặp tự động gộp lại còn {8, 7, 9} -> len = 3."
+            "title": "Indexing âm và Slicing trên list",
+            "language": "python",
+            "code": "fruits = [\"apple\", \"banana\", \"cherry\", \"orange\", \"kiwi\", \"melon\", \"mango\"]\nprint(fruits[0], fruits[-1])\nprint(fruits[2:5])\nprint(fruits[-4:-1])",
+            "predictionPrompt": "Xác định các phần tử của [2:5] và [-4:-1].",
+            "expectedOutput": "apple mango\n['cherry', 'orange', 'kiwi']\n['orange', 'kiwi', 'melon']",
+            "stepByStep": [
+              "Index 0 là apple, index -1 là mango.",
+              "fruits[2:5] lấy index 2, 3, 4 (bỏ 5).",
+              "fruits[-4:-1] lấy từ -4 (orange) đến trước -1 (mango)."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Đếm vị trí phần tử bắt đầu từ 1 thay vì 0 hoặc lấy nhầm cả vị trí stop",
-            wrongCode: `items = ["pen", "book", "ruler", "bag"]\n# Muốn lấy phần tử thứ 2 (\"book\") lại viết items[2]`,
-            rightCode: `items = ["pen", "book", "ruler", "bag"]\nprint(items[1])    # \"book\"\nprint(items[1:3])  # [\"book\", \"ruler\"] (không lấy index 3)`,
-            why: "Index đầu tiên luôn là 0 nên phần tử thứ 2 nằm ở index 1; và trong slice [1:3], index 3 ('bag') bị loại trừ."
+            "mistake": "Lấy cả phần tử tại vị trí stop khi slicing",
+            "wrongCode": "items = [\"a\", \"b\", \"c\", \"d\"]\nitems[1:3]  # Tưởng gồm cả \"d\"",
+            "rightCode": "items[1:3]  # [\"b\", \"c\"] (dừng trước index 3)",
+            "why": "Chỉ số stop luôn bị loại trừ trong mọi phép cắt lát."
           },
           {
-            mistake: "Truy cập phần tử của set bằng chỉ số vuông s[0] hoặc tạo set rỗng bằng {}",
-            wrongCode: `empty_set = {}      # Đây là dict rỗng, KHÔNG phải set!\ns = {10, 20}\nprint(s[0])         # Lỗi TypeError!`,
-            rightCode: `empty_set = set()\ns = {10, 20}\nprint(10 in s)      # Dùng toán tử in với set`,
-            why: "Cặp ngoặc nhọn rỗng {} tạo ra một dict rỗng; còn set không có thứ tự chỉ số nên không thể truy cập bằng s[0]."
-          },
-          {
-            mistake: "Quên ngoặc kép khi gọi constructor list() từ nhiều giá trị",
-            wrongCode: `mylist = list("apple", "banana") # TypeError: list expected at most 1 argument`,
-            rightCode: `mylist = list(("apple", "banana")) # Truyền 1 tuple vào list()`,
-            why: "Hàm list() chỉ nhận tối đa 1 đối tượng khả lặp (iterable), do đó phải bọc các giá trị thành một tuple bên trong."
+            "mistake": "Tạo set rỗng bằng {} hoặc truy cập s[0]",
+            "wrongCode": "s = {}  # Đây là dict rỗng!",
+            "rightCode": "s = set()",
+            "why": "{} tạo dict rỗng, và set không có chỉ số nên không dùng s[0]."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec8-t3-ex1",
-            type: "mcq",
-            question: "Kiểu tập hợp nào trong Python vừa CÓ THỨ TỰ (ordered), vừa KHÔNG THỂ THAY ĐỔI (unchangeable) sau khi tạo và cho phép phần tử trùng lặp?",
-            code: "",
-            options: [
-              "list",
-              "tuple",
-              "set",
-              "dict"
+            "id": "lec8-t3-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Cho danh sách có phần tử trùng `raw_marks = [8, 7, 9, 7]`. Hãy chuyển nó sang một `tuple` tên `marks_tuple` và một `set` tên `unique_marks`, rồi in độ dài `len()` của cả hai để thấy sự khác biệt.",
+            "code": "",
+            "starterCode": "raw_marks = [8, 7, 9, 7]\n# Tạo marks_tuple, unique_marks và in len() của từng tập hợp\n",
+            "checks": [
+              {
+                "label": "Tạo đúng `marks_tuple` kiểu `tuple`",
+                "mustMatchAny": [
+                  "marks_tuple\\s*=\\s*tuple\\s*\\(\\s*raw_marks\\s*\\)",
+                  "marks_tuple\\s*=\\s*\\(\\s*8\\s*,\\s*7\\s*,\\s*9\\s*,\\s*7\\s*\\)"
+                ]
+              },
+              {
+                "label": "Tạo `unique_marks` kiểu `set` và gọi `len()` cho cả hai",
+                "mustMatchAny": [
+                  "unique_marks\\s*=\\s*(set\\s*\\(\\s*raw_marks\\s*\\)|\\{[0-9,\\s]+\\})[\\s\\S]*len\\s*\\(\\s*marks_tuple\\s*\\)[\\s\\S]*len\\s*\\(\\s*unique_marks\\s*\\)"
+                ]
+              }
             ],
-            correctIndex: 1,
-            hints: [
-              "Gợi ý 1: Loại bỏ `list` và `dict` vì cả hai đều thay đổi được (changeable).",
-              "Gợi ý 2: Giữa `tuple` và `set`, kiểu nào giữ nguyên thứ tự và cho phép trùng lặp như `(1, 2, 2)`?"
+            "sampleSolution": "raw_marks = [8, 7, 9, 7]\nmarks_tuple = tuple(raw_marks)\nunique_marks = set(raw_marks)\nprint(len(marks_tuple), len(unique_marks))",
+            "hints": [
+              "Gợi ý 1: Dùng hàm tạo `tuple(raw_marks)` và `set(raw_marks)`.",
+              "Gợi ý 2: `tuple` giữ nguyên phần tử trùng (độ dài `4`), còn `set` tự động gộp trùng còn `{8, 7, 9}` (độ dài `3`)."
             ],
-            explanation: "`tuple` (nhận diện bằng ngoặc tròn) có thứ tự, cho phép phần tử trùng lặp nhưng bất biến (unchangeable / immutable)."
+            "explanation": "`tuple` có thứ tự, bất biến và giữ phần tử trùng (`len = 4`), trong khi `set` tự động loại bỏ giá trị `7` bị lặp (`len = 3`)."
           },
           {
-            id: "lec8-t3-ex2",
-            type: "mcq",
-            question: "Cho `items = [\"pen\", \"book\", \"ruler\", \"bag\", \"map\"]`. Kết quả của `items[-4:-2]` là gì?",
-            code: "",
-            options: [
-              "[\"book\", \"ruler\"]",
-              "[\"book\", \"ruler\", \"bag\"]",
-              "[\"ruler\", \"bag\"]",
-              "[\"pen\", \"book\"]"
+            "id": "lec8-t3-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Cho `items = [\"pen\", \"book\", \"ruler\", \"bag\", \"map\"]`. Hãy viết lệnh in ra phần tử cuối cùng bằng chỉ số âm (`-1`) và in lát cắt lấy đúng `[\"book\", \"ruler\"]` bằng cặp chỉ số âm `[-4:-2]`.",
+            "code": "",
+            "starterCode": "items = [\"pen\", \"book\", \"ruler\", \"bag\", \"map\"]\n# In phần tử cuối bằng index -1 và lát cắt [-4:-2]\n",
+            "checks": [
+              {
+                "label": "Truy cập phần tử cuối bằng chỉ số âm `items[-1]`",
+                "mustMatchAny": [
+                  "items\\s*\\[\\s*-1\\s*\\]"
+                ]
+              },
+              {
+                "label": "Cắt lát lấy `[\"book\", \"ruler\"]` bằng `items[-4:-2]`",
+                "mustMatchAny": [
+                  "items\\s*\\[\\s*-4\\s*:\\s*-2\\s*\\]"
+                ]
+              }
             ],
-            correctIndex: 0,
-            hints: [
-              "Gợi ý 1: Đánh chỉ số âm từ cuối lên: `map`(-1), `bag`(-2), `ruler`(-3), `book`(-4), `pen`(-5).",
-              "Gợi ý 2: Lát cắt `[-4:-2]` lấy vị trí `-4` và `-3`, dừng trước `-2`."
+            "sampleSolution": "items = [\"pen\", \"book\", \"ruler\", \"bag\", \"map\"]\nprint(items[-1])\nprint(items[-4:-2])",
+            "hints": [
+              "Gợi ý 1: Đếm ngược từ cuối danh sách: `\"map\"` là `-1`, `\"bag\"` là `-2`, `\"ruler\"` là `-3`, `\"book\"` là `-4`.",
+              "Gợi ý 2: Quy tắc `[start:stop]` lấy `start` (`-4`) và dừng trước `stop` (`-2`)."
             ],
-            explanation: "Vị trí `-4` là `\"book\"`, `-3` là `\"ruler\"`, còn `-2` (`\"bag\"`) là điểm dừng bị loại trừ. Kết quả trả về `[\"book\", \"ruler\"]`."
+            "explanation": "`items[-1]` trả về `\"map\"`, còn `items[-4:-2]` lấy các vị trí `-4` và `-3` là `[\"book\", \"ruler\"]`."
           }
         ]
       },
       {
-        id: "lec8-t4",
-        title: "4. Thay đổi Phần tử, Gán theo Slice & Các Phương thức Thêm / Xóa trên List",
-        theoryHtml: `
-          <h4>4.1. Sửa theo Index &amp; Gán theo Slice (Thay đổi độ dài danh sách!)</h4>
-          <ul>
-            <li><strong>Sửa 1 phần tử</strong>: <code>items[1] = "notebook"</code> ghi đè giá trị tại vị trí <code>1</code>.</li>
-            <li><strong>Gán theo khoảng chỉ số (Slice assignment)</strong>: Nếu số phần tử chèn vào <em>nhiều hơn</em> hoặc <em>ít hơn</em> đoạn bị thay thế, độ dài <code>list</code> sẽ tự động co giãn và dồn các phần tử phía sau:
-              <pre><code>a = ["apple", "banana", "cherry"]
-a[1:2] = ["blackcurrant", "watermelon"]  # Thay 1 phần tử bằng 2 -> len tăng lên 4!
-# Kết quả: ['apple', 'blackcurrant', 'watermelon', 'cherry']</code></pre>
-            </li>
-          </ul>
-          <h4>4.2. Phân biệt các lệnh Thêm &amp; Xóa phần tử (Trọng tâm đề thi!)</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Thao tác</th>
-                <th>Ví dụ cú pháp</th>
-                <th>Hành vi chính xác</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><code>append(x)</code></td><td><code>lst.append([3, 4])</code></td><td>Thêm <code>x</code> như <strong>một phần tử duy nhất</strong> vào cuối list (tạo list lồng <code>[..., [3, 4]]</code>).</td></tr>
-              <tr><td><code>extend(iterable)</code></td><td><code>lst.extend([3, 4])</code></td><td>Tách từng phần tử của iterable (list, tuple, set...) nối nối tiếp vào cuối list (<code>[..., 3, 4]</code>).</td></tr>
-              <tr><td><code>insert(i, x)</code></td><td><code>lst.insert(1, "map")</code></td><td>Chèn <code>x</code> vào vị trí <code>i</code>, đẩy các phần tử từ <code>i</code> trở đi sang phải (không xóa ai).</td></tr>
-              <tr><td><code>remove(x)</code></td><td><code>lst.remove("banana")</code></td><td>Xóa <strong>lần xuất hiện ĐẦU TIÊN</strong> có giá trị bằng <code>x</code> (lỗi nếu không có).</td></tr>
-              <tr><td><code>pop(i)</code> / <code>pop()</code></td><td><code>v = lst.pop(1)</code></td><td>Xóa <strong>và trả về</strong> phần tử tại <code>i</code> (nếu bỏ trống <code>i</code> thì xóa phần tử <strong>cuối cùng</strong>).</td></tr>
-              <tr><td><code>del lst[i]</code> vs <code>del lst</code></td><td><code>del lst[0]</code></td><td><code>del lst[0]</code> xóa theo index; còn <code>del lst</code> xóa sổ hoàn toàn biến <code>lst</code> khỏi bộ nhớ!</td></tr>
-              <tr><td><code>clear()</code></td><td><code>lst.clear()</code></td><td>Làm rỗng toàn bộ phần tử nhưng vẫn giữ lại đối tượng danh sách rỗng <code>[]</code>.</td></tr>
-            </tbody>
-          </table>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Bẫy kinh điển nhất trong đề thi ICT1.001 là append([\"d\", \"e\"]) so với extend([\"d\", \"e\"]). Hãy hình dung append nhét nguyên cả chiếc hộp con vào cuối danh sách (tăng len đúng 1 đơn vị!), còn extend dốc từng món đồ trong hộp ra bỏ vào danh sách!",
-        examples: [
+        "id": "lec8-t4",
+        "title": "4. Sửa, Gán theo Slice & Thêm / Xóa phần tử List",
+        "theoryHtml": "<p>Các thao tác thay đổi trực tiếp danh sách (<code>list</code> là kiểu mutable):</p>\n<table><thead><tr><th>Thao tác</th><th>Cú pháp</th><th>Hành vi</th></tr></thead><tbody>\n<tr><td><strong>Sửa / Slice</strong></td><td><code>a[1] = \"x\"</code> / <code>a[1:2] = [\"x\", \"y\"]</code></td><td>Gán slice có thể làm tăng hoặc giảm độ dài list.</td></tr>\n<tr><td><code>append(x)</code></td><td><code>a.append([3, 4])</code></td><td>Thêm <code>x</code> như <strong>1 phần tử duy nhất</strong> (tạo list lồng).</td></tr>\n<tr><td><code>extend(it)</code></td><td><code>a.extend([3, 4])</code></td><td>Nối <strong>từng phần tử</strong> của iterable (list, tuple...) vào cuối.</td></tr>\n<tr><td><code>insert(i, x)</code></td><td><code>a.insert(1, \"m\")</code></td><td>Chèn <code>x</code> tại index <code>i</code>, đẩy phần sau sang phải.</td></tr>\n<tr><td><code>remove(x)</code></td><td><code>a.remove(\"b\")</code></td><td>Xóa <strong>lần xuất hiện ĐẦU TIÊN</strong> có giá trị <code>x</code>.</td></tr>\n<tr><td><code>pop(i)</code> / <code>pop()</code></td><td><code>v = a.pop()</code></td><td>Xóa <strong>và trả về</strong> phần tử tại <code>i</code> (mặc định cuối list).</td></tr>\n<tr><td><code>del</code> / <code>clear()</code></td><td><code>del a[0]</code> / <code>a.clear()</code></td><td><code>del a</code> xóa luôn biến; <code>clear()</code> giữ lại <code>[]</code>.</td></tr>\n</tbody></table>",
+        "tutorTip": "append([3, 4]) nhét nguyên cả list con thành 1 phần tử (len tăng 1), còn extend([3, 4]) nối rời số 3 và số 4 (len tăng 2).",
+        "examples": [
           {
-            title: "Đối chiếu trực tiếp append() và extend() (Câu 15 Đề mẫu)",
-            language: "python",
-            code: `a = [1, 2]\na.append([3, 4])\n\nb = [1, 2]\nb.extend((3, 4))\n\nprint(a, len(a))\nprint(b, len(b))`,
-            predictionPrompt: "So sánh cấu trúc và độ dài len() của a và b sau khi thực thi.",
-            expectedOutput: `[1, 2, [3, 4]] 3\n[1, 2, 3, 4] 4`,
-            stepByStep: [
-              "Bước 1: a.append([3, 4]) coi cả danh sách [3, 4] là 1 phần tử mới ở index 2 -> a thành [1, 2, [3, 4]], độ dài là 3.",
-              "Bước 2: b.extend((3, 4)) nhận một tuple (iterable bất kỳ) và nối từng phần tử 3 rồi 4 vào cuối -> b thành [1, 2, 3, 4], độ dài là 4."
-            ]
-          },
-          {
-            title: "Trace chuỗi thao tác hỗn hợp trên List (Trang 18 Study Guide)",
-            language: "python",
-            code: `items = ["pen", "book"]\nitems.append("ruler")\nitems.insert(1, "map")\nitems[0] = "pencil"\nitems.remove("book")\nlast_item = items.pop()\nprint(items)\nprint(last_item)`,
-            predictionPrompt: "Hãy viết nháp trạng thái của items sau từng dòng lệnh trước khi mở đáp án!",
-            expectedOutput: `['pencil', 'map']\nruler`,
-            stepByStep: [
-              "Bước 1: Khởi tạo items = ['pen', 'book'].",
-              "Bước 2: append('ruler') -> ['pen', 'book', 'ruler'].",
-              "Bước 3: insert(1, 'map') chèn vào index 1 -> ['pen', 'map', 'book', 'ruler'].",
-              "Bước 4: items[0] = 'pencil' -> ['pencil', 'map', 'book', 'ruler'].",
-              "Bước 5: remove('book') xóa giá trị 'book' -> ['pencil', 'map', 'ruler'].",
-              "Bước 6: pop() lấy phần tử cuối 'ruler' gán vào last_item; items còn lại ['pencil', 'map']."
+            "title": "Phân biệt append() vs extend() và chuỗi thao tác list",
+            "language": "python",
+            "code": "a = [1, 2]; a.append([3, 4])\nb = [1, 2]; b.extend((3, 4))\nprint(a, len(a))\nprint(b, len(b))",
+            "predictionPrompt": "So sánh cấu trúc và độ dài của a và b.",
+            "expectedOutput": "[1, 2, [3, 4]] 3\n[1, 2, 3, 4] 4",
+            "stepByStep": [
+              "a.append([3, 4]) thêm 1 phần tử là list [3, 4] -> len(a) = 3.",
+              "b.extend((3, 4)) tách từng phần tử 3, 4 nối vào cuối -> len(b) = 4."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Tưởng remove(x) xóa tất cả các phần tử trùng giá trị x trong list",
-            wrongCode: `nums = [1, 2, 3, 2, 4]\nnums.remove(2)\n# Tưởng kết quả là [1, 3, 4]`,
-            rightCode: `nums = [1, 2, 3, 2, 4]\nnums.remove(2)\nprint(nums) # [1, 3, 2, 4] (chỉ xóa số 2 đầu tiên!)`,
-            why: "Phương thức remove(x) chỉ xóa phần tử đầu tiên khớp giá trị x từ trái sang phải."
+            "mistake": "Tưởng remove(x) xóa hết mọi phần tử bằng x",
+            "wrongCode": "nums = [1, 2, 3, 2]; nums.remove(2) # Tưởng ra [1, 3]",
+            "rightCode": "nums = [1, 2, 3, 2]; nums.remove(2) # Ra [1, 3, 2]",
+            "why": "remove(x) chỉ xóa phần tử khớp giá trị đầu tiên từ trái sang phải."
           },
           {
-            mistake: "Nhầm đối số của pop() (nhận index) với remove() (nhận giá trị)",
-            wrongCode: `items = ["a", "b", "c"]\nitems.pop("b")   # Lỗi TypeError: 'str' object cannot be interpreted as an integer`,
-            rightCode: `items = ["a", "b", "c"]\nitems.pop(1)     # Xóa theo index 1\n# Hoặc: items.remove("b")`,
-            why: "pop(i) nhận chỉ số nguyên i (hoặc không truyền gì để lấy cuối), còn remove(val) nhận giá trị phần tử cần xóa."
-          },
-          {
-            mistake: "Nhầm del thislist với thislist.clear()",
-            wrongCode: `thislist = [1, 2]\ndel thislist\nprint(thislist)  # Lỗi NameError vì biến đã bị xóa hẳn!`,
-            rightCode: `thislist = [1, 2]\nthislist.clear()\nprint(thislist)  # In ra [] an toàn`,
-            why: "clear() giữ lại biến danh sách rỗng [], trong khi del thislist hủy hoàn toàn tên biến khỏi không gian tên."
+            "mistake": "Truyền giá trị thay vì index vào pop()",
+            "wrongCode": "items.pop(\"book\")  # TypeError",
+            "rightCode": "items.pop(1)  # Hoặc items.remove(\"book\")",
+            "why": "pop() nhận chỉ số nguyên, còn remove() nhận giá trị phần tử."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec8-t4-ex1",
-            type: "mcq",
-            question: "Đoạn code sau in ra kết quả nào?",
-            code: `lst = ["apple", "banana", "cherry"]\nlst[1:2] = ["kiwi", "mango"]\nprint(len(lst), lst[2])`,
-            options: [
-              "3 mango",
-              "4 mango",
-              "4 cherry",
-              "3 kiwi"
+            "id": "lec8-t4-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Cho `fruits = [\"apple\", \"banana\", \"cherry\"]`. Hãy dùng phép gán theo slice `fruits[1:2] = ...` để thay `\"banana\"` bằng hai phần tử `\"kiwi\"` và `\"mango\"`, sau đó dùng `.insert()` để chèn `\"orange\"` vào đầu danh sách (index `0`) và `print(fruits)`.",
+            "code": "",
+            "starterCode": "fruits = [\"apple\", \"banana\", \"cherry\"]\n# 1. Gán slice fruits[1:2]  2. insert \"orange\" vào index 0  3. print(fruits)\n",
+            "checks": [
+              {
+                "label": "Gán theo slice `fruits[1:2] = [\"kiwi\", \"mango\"]`",
+                "mustMatchAny": [
+                  "fruits\\s*\\[\\s*1\\s*:\\s*2\\s*\\]\\s*=\\s*\\[\\s*['\"]kiwi['\"]\\s*,\\s*['\"]mango['\"]\\s*\\]"
+                ]
+              },
+              {
+                "label": "Chèn `\"orange\"` vào vị trí `0` bằng `fruits.insert(0, \"orange\")` và `print(fruits)`",
+                "mustMatchAny": [
+                  "fruits\\.insert\\s*\\(\\s*0\\s*,\\s*['\"]orange['\"]\\s*\\)[\\s\\S]*print\\s*\\(\\s*fruits\\s*\\)"
+                ]
+              }
             ],
-            correctIndex: 1,
-            hints: [
-              "Gợi ý 1: Lát cắt `lst[1:2]` chỉ chứa 1 phần tử (`\"banana\"`), nhưng được thay bằng danh sách gồm 2 phần tử.",
-              "Gợi ý 2: Viết danh sách mới ra giấy: `[\"apple\", \"kiwi\", \"mango\", \"cherry\"]` rồi kiểm tra `len` và `lst[2]`."
+            "sampleSolution": "fruits = [\"apple\", \"banana\", \"cherry\"]\nfruits[1:2] = [\"kiwi\", \"mango\"]\nfruits.insert(0, \"orange\")\nprint(fruits)",
+            "hints": [
+              "Gợi ý 1: Thay 1 phần tử ở `fruits[1:2]` bằng danh sách 2 phần tử sẽ làm độ dài list tự động tăng lên 4.",
+              "Gợi ý 2: Cú pháp chèn vào vị trí bất kỳ là `list.insert(index, value)`."
             ],
-            explanation: "Thay lát cắt `[1:2]` (`\"banana\"`) bằng 2 phần tử tạo ra `[\"apple\", \"kiwi\", \"mango\", \"cherry\"]` (độ dài `4`, phần tử ở index `2` là `\"mango\"`)."
+            "explanation": "Sau `fruits[1:2] = [\"kiwi\", \"mango\"]`, danh sách là `[\"apple\", \"kiwi\", \"mango\", \"cherry\"]`; thêm `insert(0, \"orange\")` được `[\"orange\", \"apple\", \"kiwi\", \"mango\", \"cherry\"]`."
           },
           {
-            id: "lec8-t4-ex2",
-            type: "mcq",
-            question: "Sau khi chạy đoạn code dưới đây, `print(nums)` hiển thị gì?",
-            code: `nums = [10, 20, 30, 20]\nnums.remove(20)\nnums.append([40, 50])\nprint(nums)`,
-            options: [
-              "[10, 30, 40, 50]",
-              "[10, 30, [40, 50]]",
-              "[10, 30, 20, [40, 50]]",
-              "[10, 30, 20, 40, 50]"
+            "id": "lec8-t4-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Cho `nums = [10, 20, 30, 20]`. Hãy lần lượt: (1) xóa giá trị `20` đầu tiên bằng `.remove(20)`, (2) nối rời từng phần tử của `[40, 50]` vào cuối bằng `.extend(...)`, (3) lấy phần tử cuối ra gán vào biến `last` bằng `.pop()`, rồi `print(nums, last)`.",
+            "code": "",
+            "starterCode": "nums = [10, 20, 30, 20]\n# Thực hiện remove(20), extend([40, 50]), last = nums.pop() và in kết quả\n",
+            "checks": [
+              {
+                "label": "Gọi `nums.remove(20)` và `nums.extend([40, 50])` (không nhầm với `append`)",
+                "mustMatchAny": [
+                  "nums\\.remove\\s*\\(\\s*20\\s*\\)[\\s\\S]*nums\\.extend\\s*\\(\\s*[\\[(]\\s*40\\s*,\\s*50\\s*[\\])]\\s*\\)"
+                ]
+              },
+              {
+                "label": "Lấy phần tử cuối bằng `last = nums.pop()` và gọi `print()`",
+                "mustMatchAny": [
+                  "last\\s*=\\s*nums\\.pop\\s*\\(\\s*\\)[\\s\\S]*print\\s*\\("
+                ]
+              }
             ],
-            correctIndex: 2,
-            hints: [
-              "Gợi ý 1: `remove(20)` chỉ xóa số `20` đầu tiên ở index 1, số `20` ở cuối vẫn còn!",
-              "Gợi ý 2: `append([40, 50])` thêm cả list con như một phần tử duy nhất."
+            "sampleSolution": "nums = [10, 20, 30, 20]\nnums.remove(20)\nnums.extend([40, 50])\nlast = nums.pop()\nprint(nums, last)",
+            "hints": [
+              "Gợi ý 1: `remove(20)` chỉ xóa số `20` xuất hiện đầu tiên, nên trong list vẫn còn `[10, 30, 20]`.",
+              "Gợi ý 2: `extend([40, 50])` biến list thành `[10, 30, 20, 40, 50]`, sau đó `pop()` lấy `50` ra cho biến `last`."
             ],
-            explanation: "Bước 1: `remove(20)` xóa số `20` đầu tiên -> `[10, 30, 20]`. Bước 2: `append([40, 50])` thêm list con vào cuối -> `[10, 30, 20, [40, 50]]`."
+            "explanation": "Sau `remove(20)` -> `[10, 30, 20]`; sau `extend([40, 50])` -> `[10, 30, 20, 40, 50]`; `pop()` trả về `50` nên `nums` còn `[10, 30, 20, 40]` và `last = 50`."
           }
         ]
       },
       {
-        id: "lec8-t5",
-        title: "5. Sắp xếp, Đảo ngược, Sao chép Độc lập & Nối Danh sách",
-        theoryHtml: `
-          <h4>5.1. Sắp xếp (<code>sort</code>) vs Đảo ngược thứ tự hiện tại (<code>reverse</code>)</h4>
-          <ul>
-            <li><code>lst.sort()</code>: Sắp xếp danh sách <strong>tại chỗ (in-place)</strong> tăng dần (số từ nhỏ đến lớn; chữ theo bảng chữ cái ASCII — lưu ý chữ IN HOA đứng trước chữ thường như <code>"Kiwi"</code>, <code>"Orange"</code> trước <code>"banana"</code>!). Phương thức này làm thay đổi <code>lst</code> và trả về <code>None</code>.</li>
-            <li><code>lst.sort(reverse=True)</code>: Sắp xếp giảm dần tại chỗ.</li>
-            <li><code>lst.reverse()</code>: Chỉ <strong>lật ngược thứ tự hiện tại</strong> của các phần tử từ cuối lên đầu, hoàn toàn <em>không sắp xếp</em> lớn-nhỏ hay A-Z!</li>
-          </ul>
-          <h4>5.2. Bẫy Tham chiếu (Aliasing) vs Sao chép nông (Shallow Copy)</h4>
-          <p>Viết <code>list2 = list1</code> <strong>KHÔNG tạo bản sao mới</strong>! Cả hai tên biến cùng trỏ tới một danh sách duy nhất trong bộ nhớ — sửa qua <code>list2</code> sẽ làm <code>list1</code> bị đổi theo. Để tạo bản sao độc lập (shallow copy), dùng 1 trong 3 cách chuẩn:</p>
-          <ol>
-            <li><code>list2 = list1.copy()</code></li>
-            <li><code>list2 = list(list1)</code></li>
-            <li><code>list2 = list1[:]</code> (dùng toán tử slice toàn phần)</li>
-          </ol>
-          <h4>5.3. Ba cách nối hai danh sách &amp; Các phương thức tra cứu khác</h4>
-          <ul>
-            <li>Nối bằng toán tử <code>+</code>: <code>list3 = list1 + list2</code> (tạo list mới).</li>
-            <li>Dùng vòng lặp <code>for x in list2: list1.append(x)</code> hoặc gọn hơn <code>list1.extend(list2)</code>.</li>
-            <li>Hai phương thức đếm/tìm: <code>lst.count(val)</code> đếm số lần <code>val</code> xuất hiện; <code>lst.index(val)</code> trả về vị trí đầu tiên của <code>val</code>.</li>
-          </ul>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Rất nhiều bạn viết `b = nums.sort()` rồi in `b` và ngỡ ngàng thấy `None`! Hãy nhớ: `.sort()` và `.reverse()` sửa trực tiếp chiếc hộp gốc và trả về `None`, nên luôn gọi `nums.sort()` trên một dòng riêng rồi mới `print(nums)`!",
-        examples: [
+        "id": "lec8-t5",
+        "title": "5. Sắp xếp, Đảo ngược, Sao chép (copy) & Nối List",
+        "theoryHtml": "<p>Các phép toán sắp xếp, sao chép và nối danh sách dễ gặp bẫy trong đề thi:</p>\n<ul>\n<li><strong><code>sort()</code> vs <code>reverse()</code></strong>: <code>lst.sort()</code> sắp xếp tăng dần <strong>tại chỗ</strong> (trả về <code>None</code>; chữ HOA đứng trước chữ thường); <code>lst.sort(reverse=True)</code> sắp xếp giảm dần; còn <code>lst.reverse()</code> chỉ <strong>lật ngược thứ tự hiện tại</strong> chứ không sắp xếp!</li>\n<li><strong>Bẫy tham chiếu (Aliasing)</strong>: <code>b = a</code> <strong>KHÔNG sao chép</strong> — cả hai cùng trỏ một list. Muốn bản sao độc lập (shallow copy), dùng <code>a.copy()</code>, <code>list(a)</code> hoặc <code>a[:]</code>.</li>\n<li><strong>Nối &amp; Tra cứu</strong>: Nối bằng <code>list1 + list2</code> (tạo list mới) hoặc <code>extend()</code>; đếm bằng <code>count(val)</code>, tìm vị trí bằng <code>index(val)</code>.</li>\n</ul>",
+        "tutorTip": "Không bao giờ viết a = a.sort() vì sort() sửa tại chỗ và trả về None làm mất sạch danh sách!",
+        "examples": [
           {
-            title: "Sự khác biệt giữa reverse() và sort(reverse=True)",
-            language: "python",
-            code: `nums = [8, 3, 10, 1]\nnums.reverse()\nprint("After reverse:", nums)\n\nnums.sort(reverse=True)\nprint("After sort desc:", nums)`,
-            predictionPrompt: "Dự đoán kết quả của hai dòng print để thấy rõ reverse() không hề sắp xếp!",
-            expectedOutput: `After reverse: [1, 10, 3, 8]\nAfter sort desc: [10, 8, 3, 1]`,
-            stepByStep: [
-              "Bước 1: Ban đầu nums = [8, 3, 10, 1]. Lệnh nums.reverse() chỉ lật ngược thứ tự đang có -> [1, 10, 3, 8].",
-              "Bước 2: Lệnh nums.sort(reverse=True) mới thực sự sắp xếp giá trị giảm dần -> [10, 8, 3, 1]."
-            ]
-          },
-          {
-            title: "Bẫy tham chiếu b = a so với bản sao c = a.copy()",
-            language: "python",
-            code: `a = [1, 2, 3]\nb = a\nc = a[:]\nb.append(4)\nc.append(99)\nprint("a =", a)\nprint("c =", c)`,
-            predictionPrompt: "Danh sách a có bị dính số 4 hay số 99 không?",
-            expectedOutput: `a = [1, 2, 3, 4]\nc = [1, 2, 3, 99]`,
-            stepByStep: [
-              "Bước 1: b = a chỉ gắn thêm nhãn tên b vào cùng danh sách với a.",
-              "Bước 2: c = a[:] cắt toàn bộ phần tử để tạo một danh sách độc lập mới.",
-              "Bước 3: b.append(4) sửa trực tiếp vào danh sách chung của a và b -> a trở thành [1, 2, 3, 4].",
-              "Bước 4: c.append(99) chỉ tác động lên bản sao c -> c là [1, 2, 3, 99], a không bị ảnh hưởng."
+            "title": "Aliasing b = a so với bản sao độc lập c = a.copy()",
+            "language": "python",
+            "code": "a = [1, 2, 3]\nb = a\nc = a.copy()\nb.append(4)\nc.append(99)\nprint(a, c)",
+            "predictionPrompt": "Danh sách a nhận thêm số nào sau khi chạy?",
+            "expectedOutput": "[1, 2, 3, 4] [1, 2, 3, 99]",
+            "stepByStep": [
+              "b = a cùng trỏ tới danh sách gốc của a; c = a.copy() tạo bản sao riêng.",
+              "b.append(4) làm a đổi thành [1, 2, 3, 4].",
+              "c.append(99) chỉ sửa c -> [1, 2, 3, 99], không ảnh hưởng a."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Gán kết quả của .sort() vào biến: nums = nums.sort()",
-            wrongCode: `nums = [5, 2, 9]\nnums = nums.sort()\nprint(nums)  # In ra None, mất sạch dữ liệu!`,
-            rightCode: `nums = [5, 2, 9]\nnums.sort()\nprint(nums)  # [2, 5, 9]`,
-            why: "nums.sort() sắp xếp tại chỗ (in-place) và trả về giá trị None. Gán ngược lại vào nums sẽ ghi đè danh sách bằng None."
+            "mistake": "Gán lại kết quả của .sort() vào biến",
+            "wrongCode": "nums = nums.sort()  # nums thành None!",
+            "rightCode": "nums.sort()\nprint(nums)",
+            "why": "sort() và reverse() thay đổi list tại chỗ và trả về None."
           },
           {
-            mistake: "Dùng list2 = list1 khi cần sao chép độc lập",
-            wrongCode: `backup = scores\nscores.clear()\n# backup cũng bị xóa trắng thành []!`,
-            rightCode: `backup = scores.copy() # Hoặc list(scores) hoặc scores[:]\nscores.clear()\n# backup vẫn an toàn`,
-            why: "Phép gán = chỉ sao chép tham chiếu tới cùng một đối tượng list trong bộ nhớ."
-          },
-          {
-            mistake: "Tưởng reverse() sắp xếp giảm dần",
-            wrongCode: `data = [4, 9, 2]\ndata.reverse() # Ra [2, 9, 4], KHÔNG phải [9, 4, 2]!`,
-            rightCode: `data = [4, 9, 2]\ndata.sort(reverse=True) # [9, 4, 2]`,
-            why: "reverse() chỉ đảo ngược vị trí đầu-cuối; muốn sắp xếp giảm dần phải dùng sort(reverse=True)."
+            "mistake": "Nhầm reverse() là sắp xếp giảm dần",
+            "wrongCode": "[4, 9, 2].reverse()  # Ra [2, 9, 4]",
+            "rightCode": "nums.sort(reverse=True)  # Ra [9, 4, 2]",
+            "why": "reverse() chỉ đảo vị trí đầu-cuối, muốn xếp giảm dần phải dùng sort(reverse=True)."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec8-t5-ex1",
-            type: "mcq",
-            question: "Đoạn chương trình sau in ra gì?",
-            code: `x = [1, 2]\ny = x\nz = x.copy()\ny.append(3)\nz.append(4)\nprint(len(x), len(z))`,
-            options: [
-              "2 3",
-              "3 3",
-              "4 3",
-              "3 4"
+            "id": "lec8-t5-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Cho `scores = [5, 2, 9]`. Hãy tạo bản sao độc lập tên `backup` (dùng `.copy()`, `list(scores)` hoặc `scores[:]`), sau đó thêm `7` vào cuối `scores` và sắp xếp `scores` **giảm dần** tại chỗ (`.sort(reverse=True)`). Cuối cùng in cả `scores` và `backup`.",
+            "code": "",
+            "starterCode": "scores = [5, 2, 9]\n# Tạo bản sao backup trước, rồi append(7) và sort giảm dần trên scores\n",
+            "checks": [
+              {
+                "label": "Tạo bản sao độc lập `backup` bằng `.copy()`, `list(scores)` hoặc `scores[:]`",
+                "mustMatchAny": [
+                  "backup\\s*=\\s*(scores\\.copy\\s*\\(\\s*\\)|list\\s*\\(\\s*scores\\s*\\)|scores\\s*\\[\\s*:\\s*\\])"
+                ]
+              },
+              {
+                "label": "Gọi `scores.append(7)` và `scores.sort(reverse=True)` trên dòng riêng (không gán `= scores.sort(...)`)",
+                "mustMatchAny": [
+                  "scores\\.append\\s*\\(\\s*7\\s*\\)[\\s\\S]*^\\s*scores\\.sort\\s*\\(\\s*reverse\\s*=\\s*True\\s*\\)"
+                ]
+              },
+              {
+                "label": "In cả hai danh sách `scores` và `backup`",
+                "mustMatchAny": [
+                  "print\\s*\\([\\s\\S]*scores[\\s\\S]*backup"
+                ]
+              }
             ],
-            correctIndex: 1,
-            hints: [
-              "Gợi ý 1: `y = x` cùng trỏ tới một list, còn `z = x.copy()` tạo bản sao riêng tại thời điểm `x` đang là `[1, 2]`.",
-              "Gợi ý 2: `y.append(3)` làm `x` thành `[1, 2, 3]`, còn `z.append(4)` làm `z` thành `[1, 2, 4]`."
+            "sampleSolution": "scores = [5, 2, 9]\nbackup = scores.copy()\nscores.append(7)\nscores.sort(reverse=True)\nprint(scores)\nprint(backup)",
+            "hints": [
+              "Gợi ý 1: Đừng viết `backup = scores` vì cả hai sẽ cùng trỏ vào một list!",
+              "Gợi ý 2: `.sort(reverse=True)` trả về `None` nên tuyệt đối không viết `scores = scores.sort(reverse=True)`."
             ],
-            explanation: "`x` và `y` là cùng một đối tượng nên sau `y.append(3)`, `x` là `[1, 2, 3]` (`len(x) = 3`). `z` là bản sao độc lập `[1, 2]` thêm `4` thành `[1, 2, 4]` (`len(z) = 3`). Kết quả: `3 3`."
+            "explanation": "`scores` sau khi thêm `7` và sắp xếp giảm dần sẽ là `[9, 7, 5, 2]`, trong khi bản sao độc lập `backup` vẫn giữ nguyên `[5, 2, 9]`."
           },
           {
-            id: "lec8-t5-ex2",
-            type: "fill",
-            question: "Cho `a = [3, 1, 4]`. Giá trị được in ra của lệnh `print(a.sort())` là gì?",
-            code: `a = [3, 1, 4]\nprint(a.sort())`,
-            acceptedAnswers: ["None"],
-            hints: [
-              "Gợi ý 1: Hãy cẩn thận! Đề bài in trực tiếp giá trị trả về của lời gọi `a.sort()`, không phải `print(a)` sau khi sort.",
-              "Gợi ý 2: Các phương thức sửa đổi list tại chỗ như `sort()` và `reverse()` luôn trả về đối tượng đặc biệt nào?"
+            "id": "lec8-t5-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Cho `group_a = [\"An\", \"Binh\"]` và `group_b = [\"An\", \"Chi\"]`. Hãy nối hai danh sách thành `all_students` bằng toán tử `+`, rồi in ra số lần `\"An\"` xuất hiện bằng phương thức `.count(...)`.",
+            "code": "",
+            "starterCode": "group_a = [\"An\", \"Binh\"]\ngroup_b = [\"An\", \"Chi\"]\n# Nối thành all_students và in số lần xuất hiện của \"An\"\n",
+            "checks": [
+              {
+                "label": "Nối hai danh sách bằng toán tử `+`: `all_students = group_a + group_b`",
+                "mustMatchAny": [
+                  "all_students\\s*=\\s*group_a\\s*\\+\\s*group_b"
+                ]
+              },
+              {
+                "label": "Đếm và in tần suất xuất hiện bằng `all_students.count(\"An\")`",
+                "mustMatchAny": [
+                  "print\\s*\\([\\s\\S]*all_students\\.count\\s*\\(\\s*['\"]An['\"]\\s*\\)"
+                ]
+              }
             ],
-            explanation: "`a.sort()` sắp xếp danh sách `a` thành `[1, 3, 4]` tại chỗ nhưng bản thân hàm `sort()` trả về `None`. Do đó `print(a.sort())` in ra `None`."
+            "sampleSolution": "group_a = [\"An\", \"Binh\"]\ngroup_b = [\"An\", \"Chi\"]\nall_students = group_a + group_b\nprint(all_students.count(\"An\"))",
+            "hints": [
+              "Gợi ý 1: Toán tử `+` giữa hai `list` tạo ra một danh sách mới chứa toàn bộ phần tử của cả hai.",
+              "Gợi ý 2: Dùng `all_students.count(\"An\")` để đếm số phần tử khớp chính xác `\"An\"`."
+            ],
+            "explanation": "`all_students` là `[\"An\", \"Binh\", \"An\", \"Chi\"]`, do đó `all_students.count(\"An\")` trả về `2`."
           }
         ]
       },
       {
-        id: "lec8-t6",
-        title: "6. Câu lệnh Điều kiện: if, elif, else, Toán tử 3 ngôi & if lồng nhau",
-        theoryHtml: `
-          <h4>6.1. Cơ chế chuỗi <code>if - elif - else</code> (Quy tắc Nhánh Đúng Đầu Tiên)</h4>
-          <p>Python kiểm tra các điều kiện theo thứ tự <strong>từ trên xuống dưới</strong>:</p>
-          <ul>
-            <li>Ngay khi gặp <strong>điều kiện đầu tiên đúng (<code>True</code>)</strong>, Python thực thi khối lệnh thụt lề tương ứng và <strong>bỏ qua toàn bộ các nhánh <code>elif</code> / <code>else</code> phía dưới</strong> (dù các nhánh dưới cũng có điều kiện đúng!).</li>
-            <li><code>else</code> không có điều kiện đi kèm, phải nằm <strong>cuối cùng</strong> (không được viết <code>elif</code> sau <code>else</code>) và đóng vai trò nhánh dự phòng (fallback) khi mọi điều kiện trên đều <code>False</code>.</li>
-            <li>Mọi câu lệnh trong cùng một khối phải có <strong>cùng mức thụt lề (indentation)</strong>.</li>
-          </ul>
-          <h4>6.2. Viết rút gọn trên 1 dòng (Shorthand &amp; Conditional Expression)</h4>
-          <ul>
-            <li><strong>Shorthand <code>if</code></strong>: <code>if a &gt; b: print("a lon hon b")</code> (vẫn bắt buộc có dấu hai chấm <code>:</code>).</li>
-            <li><strong>Biểu thức điều kiện 1 dòng (Ternary operator)</strong>:
-              <pre><code>result = "Pass" if mark &gt;= 50 else "Fail"</code></pre>
-              Cú pháp chuẩn: <code>gia_tri_neu_dung if dieu_kien else gia_tri_neu_sai</code> (không có dấu <code>:</code>!).</li>
-          </ul>
-          <h4>6.3. <code>if</code> lồng nhau (Nested <code>if</code>) vs Toán tử <code>and</code></h4>
-          <p><code>if</code> bên trong chỉ được xét khi <code>if</code> bên ngoài đã <code>True</code>. Khi cả hai điều kiện đơn giản và ngang hàng, có thể rút gọn bằng <code>and</code>; nhưng khi cần thông báo lỗi riêng cho từng tầng kiểm tra (ví dụ kiểm tra <code>age &gt;= 18</code> rồi mới kiểm tra <code>has_license</code> để in thông báo khác nhau), <code>nested if</code> rõ ràng hơn hẳn.</p>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Đề thi rất thích bẫy chuỗi `if ... if ...` so với `if ... elif ...`! Nếu viết 2 chữ `if` rời nhau, CẢ HAI khối đều có thể chạy; còn nếu viết `if ... elif ...`, tối đa CHỈ MỘT nhánh đầu tiên thỏa mãn được chạy!",
-        examples: [
+        "id": "lec8-t6",
+        "title": "6. Câu lệnh Điều kiện (if, elif, else & Ternary)",
+        "theoryHtml": "<p>Cấu trúc rẽ nhánh <code>if - elif - else</code> kiểm tra điều kiện từ trên xuống dưới:</p>\n<ul>\n<li><strong>Nhánh đúng đầu tiên</strong>: Ngay khi gặp điều kiện đầu tiên là <code>True</code>, Python chạy khối lệnh thụt lề tương ứng và <strong>bỏ qua toàn bộ các nhánh <code>elif</code>/<code>else</code> còn lại</strong>.</li>\n<li><strong><code>else:</code></strong> phải đặt cuối cùng và không kèm điều kiện. Các dòng trong cùng khối phải thụt lề thẳng cột.</li>\n<li><strong>Biểu thức 1 dòng (Ternary)</strong>: <code>res = \"Pass\" if mark &gt;= 50 else \"Fail\"</code> (không có dấu <code>:</code>).</li>\n<li><strong>Nested <code>if</code></strong>: <code>if</code> trong chỉ chạy khi <code>if</code> ngoài đúng; dùng khi nhánh trong có logic hoặc thông báo riêng.</li>\n</ul>",
+        "tutorTip": "Hai lệnh if độc lập có thể chạy CẢ HAI, còn if...elif chỉ chạy tối đa MỘT nhánh đúng đầu tiên.",
+        "examples": [
           {
-            title: "So sánh chuỗi if - elif - else với nhiều lệnh if độc lập",
-            language: "python",
-            code: `score = 85\nif score >= 80:\n    print("B")\nelif score >= 70:\n    print("C")\n\nif score >= 80:\n    print("High")\nif score >= 70:\n    print("Pass")`,
-            predictionPrompt: "Đếm chính xác có bao nhiêu dòng được in ra khi score = 85!",
-            expectedOutput: `B\nHigh\nPass`,
-            stepByStep: [
-              "Bước 1: Ở cụm đầu (if/elif): score >= 80 là True -> in 'B', sau đó NHẢY QUA nhánh elif score >= 70.",
-              "Bước 2: Ở cụm hai (2 lệnh if độc lập): lệnh if thứ nhất score >= 80 là True -> in 'High'.",
-              "Bước 3: Lệnh if thứ hai không phải elif nên được xét độc lập: 85 >= 70 cũng True -> in thêm 'Pass'."
-            ]
-          },
-          {
-            title: "Trace Nested if 3 tầng kết hợp else (Trang 22 Lecture 8)",
-            language: "python",
-            code: `score = 92\nextra_credit = 0\n\nif score >= 90:\n    if extra_credit > 0:\n        print("A+ grade")\n    else:\n        print("A grade")\nelif score >= 80:\n    print("B grade")\nelse:\n    print("C grade or below")`,
-            predictionPrompt: "Chú ý mức thụt lề của từng chữ else: chương trình in ra hạng điểm nào?",
-            expectedOutput: `A grade`,
-            stepByStep: [
-              "Bước 1: Xét if ngoài: score >= 90 (92 >= 90) -> True, đi vào bên trong khối if đầu.",
-              "Bước 2: Xét if trong: extra_credit > 0 (0 > 0) -> False.",
-              "Bước 3: Chạy else cùng cột thụt lề với if trong -> in 'A grade'.",
-              "Bước 4: Thoát khỏi toàn bộ cụm if/elif/else ngoài."
+            "title": "Khác biệt giữa if/elif và hai lệnh if độc lập",
+            "language": "python",
+            "code": "score = 85\nif score >= 80:\n    print(\"B\")\nelif score >= 70:\n    print(\"C\")\nif score >= 70:\n    print(\"Pass\")",
+            "predictionPrompt": "Có mấy dòng được in ra khi score = 85?",
+            "expectedOutput": "B\nPass",
+            "stepByStep": [
+              "Cụm đầu: 85 >= 80 đúng -> in \"B\" và bỏ qua elif score >= 70.",
+              "Lệnh if cuối đứng độc lập: 85 >= 70 đúng -> in thêm \"Pass\"."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Sắp xếp thứ tự điều kiện từ dễ đến khó trong chuỗi if - elif",
-            wrongCode: `mark = 85\nif mark >= 50:\n    print("Pass")      # Bị bắt ngay ở đây!\nelif mark >= 80:\n    print("Very good") # Không bao giờ tới lượt chạy!`,
-            rightCode: `mark = 85\nif mark >= 80:\n    print("Very good")\nelif mark >= 50:\n    print("Pass")`,
-            why: "Vì chỉ nhánh đúng đầu tiên chạy, điều kiện chặt hơn (>= 80) phải đặt TRƯỚC điều kiện rộng hơn (>= 50)."
+            "mistake": "Đặt điều kiện rộng (>= 50) trước điều kiện chặt (>= 80)",
+            "wrongCode": "if mark >= 50: print(\"Pass\")\nelif mark >= 80: print(\"Good\")",
+            "rightCode": "if mark >= 80: print(\"Good\")\nelif mark >= 50: print(\"Pass\")",
+            "why": "Với mark = 85, nhánh >= 50 bắt ngay từ đầu khiến nhánh >= 80 không bao giờ chạy."
           },
           {
-            mistake: "Thêm điều kiện sau từ khóa else hoặc đặt elif sau else",
-            wrongCode: `if x > 0:\n    print("Pos")\nelse x <= 0:  # SyntaxError!`,
-            rightCode: `if x > 0:\n    print("Pos")\nelse:\n    print("Non-positive")`,
-            why: "Từ khóa else bắt mọi trường hợp còn lại nên tuyệt đối không đi kèm biểu thức điều kiện; chỉ if và elif mới có điều kiện."
-          },
-          {
-            mistake: "Thụt lề lệch nhau giữa các dòng trong cùng một khối if",
-            wrongCode: `if age >= 18:\n  print("Adult")\n    print("Can vote") # IndentationError!`,
-            rightCode: `if age >= 18:\n    print("Adult")\n    print("Can vote")`,
-            why: "Python cho phép chọn số dấu cách (thường là 4), nhưng mọi câu lệnh trong cùng một khối bắt buộc phải thẳng cột."
+            "mistake": "Viết thêm điều kiện ngay sau từ khóa else",
+            "wrongCode": "else x <= 0:  # SyntaxError",
+            "rightCode": "else:",
+            "why": "Chỉ if và elif mới có biểu thức điều kiện, else luôn đứng một mình."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec8-t6-ex1",
-            type: "mcq",
-            question: "Với `mark = 76`, đoạn code sau in ra gì?",
-            code: `mark = 76\nstatus = "Distinction" if mark >= 80 else "Pass" if mark >= 50 else "Fail"\nprint(status)`,
-            options: [
-              "Distinction",
-              "Pass",
-              "Fail",
-              "SyntaxError"
+            "id": "lec8-t6-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Cho `mark = 76`. Hãy viết chuỗi điều kiện `if - elif - else` theo thứ tự từ chặt đến rộng: nếu `mark >= 80` in `\"Very good\"`, nếu `mark >= 50` in `\"Pass\"`, ngược lại in `\"Try again\"`.",
+            "code": "",
+            "starterCode": "mark = 76\n# Viết chuỗi if / elif / else phân loại kết quả học tập\n",
+            "checks": [
+              {
+                "label": "Kiểm tra `if mark >= 80:` trước rồi mới đến `elif mark >= 50:`",
+                "mustMatchAny": [
+                  "if\\s+mark\\s*>=\\s*80\\s*:[\\s\\S]*elif\\s+mark\\s*>=\\s*50\\s*:"
+                ]
+              },
+              {
+                "label": "Có nhánh dự phòng `else:` cuối cùng in `\"Try again\"`",
+                "mustMatchAny": [
+                  "^\\s*else\\s*:[\\s\\S]*print\\s*\\(\\s*['\"]Try again['\"]\\s*\\)"
+                ]
+              }
             ],
-            correctIndex: 1,
-            hints: [
-              "Gợi ý 1: Đây là biểu thức điều kiện 1 dòng nối tiếp hợp lệ trong Python.",
-              "Gợi ý 2: `mark >= 80` là `False`, nên Python xét phần sau `else` đầu tiên: `\"Pass\" if mark >= 50 else \"Fail\"`."
+            "sampleSolution": "mark = 76\nif mark >= 80:\n    print(\"Very good\")\nelif mark >= 50:\n    print(\"Pass\")\nelse:\n    print(\"Try again\")",
+            "hints": [
+              "Gợi ý 1: Phải kiểm tra mốc cao `>= 80` trước mốc `>= 50`, vì Python dừng ngay ở nhánh `True` đầu tiên.",
+              "Gợi ý 2: Từ khóa `else:` đứng cuối cùng và không có biểu thức điều kiện đi kèm."
             ],
-            explanation: "Do `76 >= 80` là `False`, Python chuyển sang nhánh `else` thứ nhất và kiểm tra `76 >= 50` (`True`), trả về `\"Pass\"`."
+            "explanation": "Với `mark = 76`, `76 >= 80` là `False`, sang nhánh `elif mark >= 50` là `True` nên chương trình in `\"Pass\"` và bỏ qua `else`."
           },
           {
-            id: "lec8-t6-ex2",
-            type: "fill",
-            question: "Đoạn code dưới đây in ra chính xác chuỗi nào?",
-            code: `temp = 25\nif temp > 10:\n    print("Cool")\nelif temp > 20:\n    print("Warm")`,
-            acceptedAnswers: ["Cool"],
-            hints: [
-              "Gợi ý 1: Nhớ quy tắc kiểm tra từ trên xuống dưới của `if - elif`.",
-              "Gợi ý 2: Điều kiện đầu tiên `25 > 10` đã là `True` ngay lập tức!"
+            "id": "lec8-t6-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Cho `age = 20`. Hãy viết **một dòng** biểu thức điều kiện (ternary expression `... if ... else ...`) để gán `ticket_type` bằng `\"Adult\"` nếu `age >= 18`, ngược lại bằng `\"Child\"`, rồi `print(ticket_type)`.",
+            "code": "",
+            "starterCode": "age = 20\n# Gán ticket_type bằng biểu thức điều kiện 1 dòng rồi in kết quả\n",
+            "checks": [
+              {
+                "label": "Sử dụng đúng cú pháp 1 dòng `ticket_type = \"Adult\" if age >= 18 else \"Child\"`",
+                "mustMatchAny": [
+                  "ticket_type\\s*=\\s*['\"]Adult['\"]\\s+if\\s+age\\s*>=\\s*18\\s+else\\s+['\"]Child['\"]"
+                ]
+              },
+              {
+                "label": "In giá trị biến `ticket_type` ra màn hình",
+                "mustMatchAny": [
+                  "print\\s*\\(\\s*ticket_type\\s*\\)"
+                ]
+              }
             ],
-            explanation: "Mặc dù `25 > 20` cũng đúng, nhưng điều kiện đứng trước `temp > 10` đã `True` nên Python in `Cool` và bỏ qua nhánh `elif`."
+            "sampleSolution": "age = 20\nticket_type = \"Adult\" if age >= 18 else \"Child\"\nprint(ticket_type)",
+            "hints": [
+              "Gợi ý 1: Mẫu biểu thức điều kiện 1 dòng là `bien = gia_tri_dung if dieu_kien else gia_tri_sai`.",
+              "Gợi ý 2: Trong biểu thức 1 dòng gán giá trị này KHÔNG có dấu hai chấm `:`."
+            ],
+            "explanation": "Vì `20 >= 18` là `True`, biểu thức điều kiện trả về `\"Adult\"` gán vào `ticket_type`."
           }
         ]
       },
       {
-        id: "lec8-t7",
-        title: "7. Vòng lặp while & Điều khiển luồng (break, continue, while ... else)",
-        theoryHtml: `
-          <h4>7.1. Cấu trúc vòng lặp <code>while</code></h4>
-          <p>Vòng lặp <code>while</code> lặp lại khối lệnh chừng nào điều kiện còn là <code>True</code>. Một vòng <code>while</code> an toàn luôn cần đủ 3 thành phần: (1) <strong>Khởi tạo biến lặp</strong> trước vòng lặp, (2) <strong>Điều kiện dừng</strong>, và (3) <strong>Cập nhật biến lặp</strong> bên trong thân vòng lặp để tránh vòng lặp vô hạn (infinite loop).</p>
-          <h4>7.2. Bộ ba điều khiển <code>break</code>, <code>continue</code> và <code>else</code> trên vòng lặp</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Câu lệnh</th>
-                <th>Tác dụng chính xác</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><code>break</code></td><td>Thoát <strong>ngay lập tức</strong> khỏi vòng lặp gần nhất chứa nó (bất kể điều kiện lặp vẫn còn <code>True</code>).</td></tr>
-              <tr><td><code>continue</code></td><td>Bỏ qua các câu lệnh còn lại của <strong>lượt lặp hiện tại</strong> và quay lên kiểm tra điều kiện cho lượt tiếp theo.</td></tr>
-              <tr><td><code>else:</code> (của vòng lặp)</td><td>Chạy đúng 1 lần khi vòng lặp kết thúc bình thường (điều kiện thành <code>False</code>). <strong>KHÔNG chạy nếu vòng lặp bị dừng bởi <code>break</code>!</strong></td></tr>
-            </tbody>
-          </table>
-          <p><strong>Chú ý vị trí <code>print()</code> so với <code>break</code> / <code>continue</code></strong>: Đặt <code>break</code> trước <code>print(i)</code> sẽ không in giá trị tại điểm dừng; đặt <code>break</code> sau <code>print(i)</code> vẫn in giá trị đó rồi mới thoát.</p>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Khi dùng `continue` trong vòng `while`, biến đếm `n += 1` PHẢI nằm TRƯỚC `if ...: continue`. Nếu đặt `n += 1` ở dưới `continue`, khi gặp `continue` chương trình nhảy vọt lên đầu mà không tăng `n`, gây treo vòng lặp vô hạn ngay!",
-        examples: [
+        "id": "lec8-t7",
+        "title": "7. Vòng lặp while & break, continue, while...else",
+        "theoryHtml": "<p>Vòng lặp <code>while</code> lặp chừng nào điều kiện còn <code>True</code> (nhớ khởi tạo và cập nhật biến đếm để tránh vòng lặp vô hạn).</p>\n<table><thead><tr><th>Lệnh</th><th>Tác dụng chính xác</th></tr></thead><tbody>\n<tr><td><code>break</code></td><td>Thoát <strong>ngay lập tức</strong> khỏi vòng lặp gần nhất.</td></tr>\n<tr><td><code>continue</code></td><td>Bỏ qua phần còn lại của <strong>lượt hiện tại</strong>, nhảy lên kiểm tra điều kiện lượt tiếp theo.</td></tr>\n<tr><td><code>else:</code> (trên vòng lặp)</td><td>Chỉ chạy khi vòng lặp kết thúc bình thường; <strong>BỊ BỎ QUA nếu thoát bằng <code>break</code></strong>.</td></tr>\n</tbody></table>",
+        "tutorTip": "Trong vòng while có continue, lệnh tăng biến đếm (n += 1) PHẢI đặt TRƯỚC continue để tránh treo vô hạn.",
+        "examples": [
           {
-            title: "Trace vòng lặp while có continue (Trang 20 Study Guide)",
-            language: "python",
-            code: `n = 0\nwhile n < 5:\n    n += 1\n    if n == 3:\n        continue\n    print(n)`,
-            predictionPrompt: "Liệt kê các số được in ra và giá trị cuối cùng của n khi vòng lặp dừng.",
-            expectedOutput: `1\n2\n4\n5`,
-            stepByStep: [
-              "Lượt 1: n=0 < 5 -> n tăng lên 1 -> 1 != 3 -> in 1.",
-              "Lượt 2: n=1 < 5 -> n tăng lên 2 -> 2 != 3 -> in 2.",
-              "Lượt 3: n=2 < 5 -> n tăng lên 3 -> n == 3 khớp! continue bỏ qua lệnh print(n) và quay lên đầu.",
-              "Lượt 4: n=3 < 5 -> n tăng lên 4 -> in 4.",
-              "Lượt 5: n=4 < 5 -> n tăng lên 5 -> in 5. Lượt kế: 5 < 5 là False -> kết thúc."
-            ]
-          },
-          {
-            title: "Sự khác biệt khi while gặp break đối với khối else",
-            language: "python",
-            code: `i = 1\nwhile i < 5:\n    if i == 3:\n        break\n    print(i)\n    i += 1\nelse:\n    print("Done")`,
-            predictionPrompt: "Chữ 'Done' có được in ra không?",
-            expectedOutput: `1\n2`,
-            stepByStep: [
-              "Lượt 1: i=1 < 5, 1 != 3 -> in 1, i thành 2.",
-              "Lượt 2: i=2 < 5, 2 != 3 -> in 2, i thành 3.",
-              "Lượt 3: i=3 < 5, gặp i == 3 -> thực thi break, thoát vòng lặp ngay trước lệnh print(3).",
-              "Do vòng lặp bị ngắt bởi break (không kết thúc tự nhiên), khối else bị BỎ QUA hoàn toàn -> không in 'Done'."
+            "title": "Trace while với continue và while...else khi gặp break",
+            "language": "python",
+            "code": "n = 0\nwhile n < 5:\n    n += 1\n    if n == 3:\n        continue\n    print(n, end=\" \")",
+            "predictionPrompt": "Các số nào được in ra trên cùng một dòng?",
+            "expectedOutput": "1 2 4 5",
+            "stepByStep": [
+              "n tăng từ 0 lên 1, 2 -> in 1 2.",
+              "Khi n tăng lên 3 -> gặp continue, bỏ qua print(n).",
+              "n tăng lên 4, 5 -> in 4 5, sau đó 5 < 5 sai nên dừng."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Đặt lệnh tăng biến đếm phía dưới continue trong while",
-            wrongCode: `i = 1\nwhile i < 5:\n    if i == 3:\n        continue  # Treo vô hạn tại i = 3!\n    print(i)\n    i += 1`,
-            rightCode: `i = 0\nwhile i < 5:\n    i += 1\n    if i == 3:\n        continue\n    print(i)`,
-            why: "Khi i == 3, lệnh continue bỏ qua dòng i += 1 bên dưới nên i mãi mãi bằng 3 ở mọi lượt kế tiếp."
+            "mistake": "Đặt biến tăng i += 1 phía dưới continue",
+            "wrongCode": "while i < 5:\n    if i == 3: continue\n    i += 1  # Treo vô hạn!",
+            "rightCode": "while i < 5:\n    i += 1\n    if i == 3: continue",
+            "why": "Khi i == 3, continue bỏ qua i += 1 khiến điều kiện lặp mãi mãi True."
           },
           {
-            mistake: "Tưởng khối else của vòng lặp luôn luôn chạy giống finally",
-            wrongCode: `# Nghĩ rằng cứ hết vòng lặp (kể cả do break) thì else đều chạy`,
-            rightCode: `# Nhớ: else của while/for nghĩa là \"nếu KHÔNG gặp break\"`,
-            why: "Trong Python, else gắn với while/for chỉ chạy khi vòng lặp đi hết điều kiện/phần tử mà không bị break cắt ngang."
-          },
-          {
-            mistake: "Sai lệch 1 lượt (Off-by-one) giữa < và <=",
-            wrongCode: `count = 1\nwhile count < 3: # Chỉ chạy với 1, 2 (2 lần), thiếu 3!\n    print(count)\n    count += 1`,
-            rightCode: `count = 1\nwhile count <= 3: # Chạy với 1, 2, 3 (đủ 3 lần)\n    print(count)\n    count += 1`,
-            why: "Khi bắt đầu từ 1, điều kiện count < 3 dừng ngay khi count vừa lên 3."
+            "mistake": "Tưởng khối else của vòng lặp vẫn chạy sau break",
+            "wrongCode": "# Nghĩ else luôn chạy giống finally",
+            "rightCode": "# else chỉ chạy khi vòng lặp KHÔNG gặp break",
+            "why": "Trong Python, loop-else có nghĩa là \"chạy nếu vòng lặp hoàn thành tự nhiên không bị break\"."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec8-t7-ex1",
-            type: "mcq",
-            question: "Đoạn chương trình sau in ra các giá trị nào?",
-            code: `i = 1\nwhile i < 6:\n    print(i, end=" ")\n    if i == 3:\n        break\n    i += 1`,
-            options: [
-              "1 2",
-              "1 2 3",
-              "1 2 4 5",
-              "1 2 3 4 5"
+            "id": "lec8-t7-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Khởi tạo `n = 0`. Hãy viết vòng lặp `while n < 5:` tăng `n += 1` ở đầu mỗi lượt, dùng `continue` để bỏ qua không in khi `n == 3`, và in các giá trị còn lại (`1, 2, 4, 5`).",
+            "code": "",
+            "starterCode": "n = 0\n# Viết vòng lặp while n < 5 dùng continue để bỏ qua n == 3\n",
+            "checks": [
+              {
+                "label": "Tăng `n` TRƯỚC khi kiểm tra `if n == 3: continue` (tránh treo vòng lặp vô hạn)",
+                "mustMatchAny": [
+                  "while\\s+n\\s*<\\s*5\\s*:[\\s\\S]*(n\\s*\\+=\\s*1|n\\s*=\\s*n\\s*\\+\\s*1)[\\s\\S]*if\\s+n\\s*==\\s*3\\s*:[\\s\\S]*continue"
+                ]
+              },
+              {
+                "label": "Gọi `print(n)` phía sau khối `if`",
+                "mustMatchAny": [
+                  "continue[\\s\\S]*print\\s*\\(\\s*n"
+                ]
+              }
             ],
-            correctIndex: 1,
-            hints: [
-              "Gợi ý 1: Quan sát kỹ thứ tự dòng: `print(i, ...)` nằm TRƯỚC hay SAU `if i == 3: break`?",
-              "Gợi ý 2: Khi `i = 3`, chương trình in `3` ra trước rồi mới kiểm tra `if i == 3:` và `break`."
+            "sampleSolution": "n = 0\nwhile n < 5:\n    n += 1\n    if n == 3:\n        continue\n    print(n)",
+            "hints": [
+              "Gợi ý 1: Luôn đặt `n += 1` ngay dòng đầu tiên trong thân `while` trước câu lệnh `if`.",
+              "Gợi ý 2: Khi `n == 3`, `continue` sẽ nhảy qua dòng `print(n)` để lên lượt kế tiếp."
             ],
-            explanation: "Vì `print(i, end=\" \")` đặt phía trên `if i == 3: break`, khi `i` bằng `3`, số `3` vẫn được in ra trước khi `break` thoát khỏi vòng lặp. Kết quả: `1 2 3`."
+            "explanation": "Nhờ `n += 1` nằm trên `continue`, biến `n` vẫn tiến đều từ `1` tới `5` và chỉ bỏ qua lệnh `print(n)` tại `n = 3`."
           },
           {
-            id: "lec8-t7-ex2",
-            type: "fill",
-            question: "Sau khi đoạn code sau chạy xong, tổng `total` được in ra bằng bao nhiêu?",
-            code: `i = 0\ntotal = 0\nwhile i < 4:\n    i += 1\n    if i % 2 == 0:\n        continue\n    total += i\nprint(total)`,
-            acceptedAnswers: ["4"],
-            hints: [
-              "Gợi ý 1: Lập bảng vết với `i` lần lượt tăng lên 1, 2, 3, 4.",
-              "Gợi ý 2: Khi `i` chẵn (`2`, `4`), `continue` bỏ qua dòng cộng `total += i`; vậy chỉ các số lẻ nào được cộng?"
+            "id": "lec8-t7-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Cho `prices = [12, 25, -1, 40]`, `i = 0`, `total = 0`. Hãy viết vòng lặp `while i < len(prices):` cộng dồn giá vào `total`, nhưng nếu gặp số âm (`prices[i] < 0`) thì thoát vòng lặp ngay bằng `break`. Cuối cùng `print(total)` ở ngoài vòng lặp.",
+            "code": "",
+            "starterCode": "prices = [12, 25, -1, 40]\ni = 0\ntotal = 0\n# Viết vòng while cộng dồn và break ngay khi gặp giá trị âm\n",
+            "checks": [
+              {
+                "label": "Dùng `while i < len(prices):` và `break` khi `prices[i] < 0`",
+                "mustMatchAny": [
+                  "while\\s+i\\s*<\\s*len\\s*\\(\\s*prices\\s*\\)\\s*:[\\s\\S]*prices\\s*\\[\\s*i\\s*\\]\\s*<\\s*0[\\s\\S]*break"
+                ]
+              },
+              {
+                "label": "Cộng dồn `total += prices[i]`, tăng `i += 1` và `print(total)`",
+                "mustMatchAny": [
+                  "total\\s*(\\+=|=\\s*total\\s*\\+)\\s*prices\\s*\\[\\s*i\\s*\\][\\s\\S]*(i\\s*\\+=\\s*1|i\\s*=\\s*i\\s*\\+\\s*1)[\\s\\S]*print\\s*\\(\\s*total\\s*\\)"
+                ]
+              }
             ],
-            explanation: "`i` nhận các giá trị 1, 2, 3, 4. Khi `i = 2` và `i = 4`, `i % 2 == 0` đúng nên bị `continue` bỏ qua. Chỉ `i = 1` và `i = 3` được cộng vào `total`: `1 + 3 = 4`."
+            "sampleSolution": "prices = [12, 25, -1, 40]\ni = 0\ntotal = 0\nwhile i < len(prices):\n    if prices[i] < 0:\n        break\n    total += prices[i]\n    i += 1\nprint(total)",
+            "hints": [
+              "Gợi ý 1: Kiểm tra `if prices[i] < 0: break` TRƯỚC khi cộng `prices[i]` vào `total` để không cộng nhầm `-1`!",
+              "Gợi ý 2: Đừng quên tăng chỉ số `i += 1` ở cuối thân vòng lặp."
+            ],
+            "explanation": "Vòng lặp cộng `12 + 25 = 37`; tới `i = 2` gặp `-1 < 0` nên `break` thoát ngay và in ra `37`."
           }
         ]
       },
       {
-        id: "lec8-t8",
-        title: "8. Vòng lặp for, Vòng lặp lồng nhau, pass & Quy trình 5 bước Trace Code",
-        theoryHtml: `
-          <h4>8.1. Vòng lặp <code>for</code> trên Chuỗi, Danh sách và <code>range()</code></h4>
-          <p>Khác với <code>while</code>, vòng lặp <code>for</code> lấy lần lượt từng phần tử từ một đối tượng khả lặp (<code>list</code>, <code>tuple</code>, <code>str</code>, <code>set</code>, <code>dict</code>, <code>range</code>) mà không cần khởi tạo biến chỉ số thủ công:</p>
-          <ul>
-            <li>Duyệt trực tiếp giá trị: <code>for fruit in fruits:</code> (gọn nhất khi chỉ cần giá trị).</li>
-            <li>Duyệt qua chỉ số vị trí: <code>for i in range(len(fruits)):</code> (dùng khi cần biết hoặc cập nhật theo vị trí <code>i</code>).</li>
-            <li>Duyệt từng ký tự chuỗi: <code>for ch in "CAT":</code> lần lượt lấy <code>'C'</code>, <code>'A'</code>, <code>'T'</code>.</li>
-          </ul>
-          <h4>8.2. Vòng lặp lồng nhau (Nested Loops) &amp; Câu lệnh <code>pass</code></h4>
-          <ul>
-            <li><strong>Nested loops</strong>: Với <em>mỗi 1 lượt</em> của vòng lặp ngoài (outer loop), vòng lặp trong (inner loop) phải <strong>chạy trọn vẹn tất cả các lượt của nó</strong>. Ví dụ ngoài chạy 2 lượt, trong chạy 3 lượt &rarr; thân trong chạy <code>2 &times; 3 = 6</code> lần.</li>
-            <li><strong>Câu lệnh <code>pass</code></strong>: Cú pháp Python không cho phép thân vòng lặp, <code>if</code> hay hàm để trống rỗng. <code>pass</code> là lệnh giữ chỗ (placeholder) không làm gì cả để tránh <code>IndentationError</code> khi chưa viết logic.</li>
-            <li><strong>List Comprehension (Nhận diện trong Lecture 8)</strong>: Cú pháp rút gọn <code>[bieu_thuc for x in iterable]</code>, nhưng lưu ý trong bài nộp Checkpoint Colab nếu đề cấm list comprehension thì phải viết vòng <code>for</code> chuẩn!</li>
-          </ul>
-          <h4>8.3. Quy trình 5 bước Trace Code chuẩn phòng thi (Trang 2 &amp; 31 Study Guide)</h4>
-          <ol>
-            <li><strong>Xác định dữ liệu</strong>: Liệt kê các biến đang có, kiểu dữ liệu và giá trị khởi tạo.</li>
-            <li><strong>Đọc từ trên xuống dưới</strong>: Bám sát luồng điều khiển khi gặp <code>if</code> hoặc vòng lặp.</li>
-            <li><strong>Ghi nhận mọi phép gán mới</strong>: Kẻ bảng vết (Trace Table) gồm cột <em>Lượt/Dòng</em>, <em>Giá trị từng biến</em>, và <em>Output</em>.</li>
-            <li><strong>Canh chuẩn cột thụt lề (Indentation)</strong>: Xác định rõ lệnh nào nằm <em>trong</em> vòng lặp (chạy nhiều lần) và lệnh nào nằm <em>ngoài</em> vòng lặp (chỉ chạy 1 lần sau khi lặp xong!).</li>
-            <li><strong>Kiểm tra biên (Boundaries)</strong>: Index tính từ <code>0</code>; giá trị <code>stop</code> trong <code>range()</code> và <code>slice</code> luôn bị loại trừ.</li>
-          </ol>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Bẫy thụt lề hay gặp nhất trong bài Trace vòng `for`: hãy nhìn kỹ chữ `print(total)` thẳng cột với chữ `for` (chỉ in 1 dòng kết quả cuối cùng) hay thụt vào trong `for` (in ở từng bước cộng dồn)!",
-        examples: [
+        "id": "lec8-t8",
+        "title": "8. Vòng lặp for, Nested Loops, pass & 5 bước Trace Code",
+        "theoryHtml": "<p>Vòng lặp <code>for</code> duyệt lần lượt từng phần tử của <code>list</code>, <code>str</code>, <code>range()</code> mà không cần biến đếm thủ công:</p>\n<ul>\n<li><strong>2 kiểu duyệt</strong>: theo giá trị (<code>for x in lst:</code>) hoặc theo chỉ số (<code>for i in range(len(lst)):</code>). Hỗ trợ <code>for ... else</code> (bỏ qua nếu gặp <code>break</code>).</li>\n<li><strong>Nested loops</strong>: mỗi 1 lượt vòng ngoài chạy trọn toàn bộ vòng trong; <code>break</code> chỉ thoát vòng lặp <strong>gần nhất</strong>.</li>\n<li><strong><code>pass</code></strong>: lệnh giữ chỗ không làm gì cả để tránh lỗi khối rỗng (khác hoàn toàn <code>continue</code>!).</li>\n<li><strong>5 bước Trace Code</strong>: (1) Liệt kê biến &rarr; (2) Đọc từ trên xuống &rarr; (3) Ghi bảng vết mỗi phép gán &rarr; (4) Soi cột thụt lề <code>print</code> trong/ngoài vòng lặp &rarr; (5) Kiểm tra biên <code>0</code> và <code>stop</code> bị bỏ.</li>\n</ul>",
+        "tutorTip": "pass KHÔNG bỏ qua lượt lặp như continue — các lệnh phía sau if...pass trong vòng lặp vẫn chạy bình thường.",
+        "examples": [
           {
-            title: "Trace vòng lặp lồng nhau và for ... else",
-            language: "python",
-            code: `pairs = []\nfor row in range(2):\n    for col in range(3):\n        if col == 2:\n            break\n        pairs.append((row, col))\nprint(len(pairs), pairs)`,
-            predictionPrompt: "Lệnh break bên trong thoát vòng lặp col hay thoát luôn cả vòng lặp row?",
-            expectedOutput: `4 [(0, 0), (0, 1), (1, 0), (1, 1)]`,
-            stepByStep: [
-              "Bước 1: break chỉ thoát khỏi vòng lặp GẦN NHẤT chứa nó (tức vòng lặp trong `for col`).",
-              "Bước 2: Khi row = 0: col = 0 -> thêm (0,0); col = 1 -> thêm (0,1); col = 2 -> break vòng col.",
-              "Bước 3: Vòng ngoài sang row = 1: vòng col chạy lại từ đầu! col = 0 -> thêm (1,0); col = 1 -> thêm (1,1); col = 2 -> break vòng col.",
-              "Bước 4: Kết thúc, pairs có 4 cặp: [(0, 0), (0, 1), (1, 0), (1, 1)]."
-            ]
-          },
-          {
-            title: "So sánh thụt lề print(total) trong và ngoài vòng for",
-            language: "python",
-            code: `total = 0\nfor n in range(1, 4):\n    total += n\nprint(total)`,
-            predictionPrompt: "Chương trình in ra mấy dòng và giá trị là bao nhiêu?",
-            expectedOutput: `6`,
-            stepByStep: [
-              "Bước 1: range(1, 4) sinh ra các số 1, 2, 3 (loại trừ 4).",
-              "Bước 2: Lượt n=1 -> total = 1; lượt n=2 -> total = 3; lượt n=3 -> total = 6.",
-              "Bước 3: Dòng print(total) thẳng cột với chữ for (nằm NGOÀI vòng lặp) nên chỉ in 1 lần duy nhất số 6."
+            "title": "break trong vòng lặp lồng nhau",
+            "language": "python",
+            "code": "pairs = []\nfor r in range(2):\n    for c in range(3):\n        if c == 2:\n            break\n        pairs.append((r, c))\nprint(len(pairs), pairs)",
+            "predictionPrompt": "break thoát vòng trong hay thoát luôn cả hai vòng?",
+            "expectedOutput": "4 [(0, 0), (0, 1), (1, 0), (1, 1)]",
+            "stepByStep": [
+              "break chỉ thoát vòng trong (for c).",
+              "r=0: thêm (0,0), (0,1), gặp c=2 thì break vòng c.",
+              "r=1: vòng c chạy lại, thêm (1,0), (1,1), gặp c=2 thì break -> tổng 4 cặp."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Tưởng break trong vòng lặp trong sẽ thoát toàn bộ các vòng lặp bên ngoài",
-            wrongCode: `# Tưởng rằng gặp break ở vòng col thì vòng row cũng dừng ngay`,
-            rightCode: `# break chỉ thoát vòng lặp gần nhất (inner loop); outer loop vẫn sang lượt kế tiếp`,
-            why: "Theo chuẩn Python, break chỉ kết thúc vòng lặp trực tiếp bao quanh nó."
+            "mistake": "Nhầm pass với continue",
+            "wrongCode": "if x == 2: pass\nprint(x)  # Vẫn in số 2!",
+            "rightCode": "if x == 2: continue\nprint(x)  # Bỏ qua số 2",
+            "why": "pass không làm gì cả nên câu lệnh ngay sau nó vẫn thực thi."
           },
           {
-            mistake: "Nhầm lẫn giữa pass và continue",
-            wrongCode: `for n in [1, 2, 3]:\n    if n == 2:\n        pass\n    print(n) # Vẫn in cả 1, 2, 3!`,
-            rightCode: `for n in [1, 2, 3]:\n    if n == 2:\n        continue\n    print(n) # Chỉ in 1, 3 (bỏ qua 2)`,
-            why: "pass hoàn toàn KHÔNG làm gì cả nên dòng print(n) ngay sau khối if vẫn chạy bình thường; muốn bỏ qua phần còn lại của lượt lặp phải dùng continue."
-          },
-          {
-            mistake: "Để trống thân vòng lặp mà quên viết pass",
-            wrongCode: `for x in range(3):\n# TODO: viết code sau -> Lỗi IndentationError!`,
-            rightCode: `for x in range(3):\n    pass # Hợp lệ`,
-            why: "Bình luận # bị Python bỏ qua nên khối lệnh sau dấu : bị coi là rỗng, gây lỗi cú pháp thụt lề."
+            "mistake": "Đặt print(total) thụt vào trong vòng for khi chỉ cần tổng cuối",
+            "wrongCode": "for n in range(1, 4):\n    total += n\n    print(total)  # In 3 dòng!",
+            "rightCode": "for n in range(1, 4):\n    total += n\nprint(total)      # Chỉ in 6",
+            "why": "Thụt lề quyết định lệnh print chạy mỗi lượt lặp hay chỉ chạy 1 lần sau cùng."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec8-t8-ex1",
-            type: "mcq",
-            question: "Đoạn code sau đây sẽ in ra bao nhiêu dòng output?",
-            code: `for x in ["A", "B"]:\n    for y in [1, 2, 3]:\n        if y == 2:\n            continue\n        print(x, y)\nelse:\n    print("End")`,
-            options: [
-              "4 dòng",
-              "5 dòng",
-              "6 dòng",
-              "7 dòng"
+            "id": "lec8-t8-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Cho `nums = [4, 7, 2, 9, 6]` và `total = 0`. Hãy viết vòng lặp `for` kết hợp `if` (không dùng `sum()` hay list comprehension) để tính tổng các phần tử **lớn hơn 5**, rồi `print(total)` đúng 1 lần sau khi vòng lặp kết thúc.",
+            "code": "",
+            "starterCode": "nums = [4, 7, 2, 9, 6]\ntotal = 0\n# Duyệt nums bằng vòng lặp for và cộng các số > 5 vào total\n",
+            "checks": [
+              {
+                "label": "Duyệt trực tiếp `for ... in nums:` và lọc điều kiện `> 5`",
+                "mustMatchAny": [
+                  "for\\s+(\\w+)\\s+in\\s+nums\\s*:[\\s\\S]*if\\s+\\1\\s*>\\s*5\\s*:"
+                ]
+              },
+              {
+                "label": "Cộng dồn vào `total` và đặt `print(total)` thẳng cột ngoài vòng lặp",
+                "mustMatchAny": [
+                  "total\\s*(\\+=|=\\s*total\\s*\\+)\\s*\\w+[\\s\\S]*^print\\s*\\(\\s*total\\s*\\)"
+                ]
+              }
             ],
-            correctIndex: 1,
-            hints: [
-              "Gợi ý 1: Với mỗi `x` (2 giá trị), `y` chạy qua `[1, 2, 3]` nhưng bỏ qua `y == 2` nên in 2 dòng mỗi lượt `x`.",
-              "Gợi ý 2: Đừng quên khối `else:` gắn với vòng `for x` ngoài cùng — vòng ngoài có bị `break` không?"
+            "sampleSolution": "nums = [4, 7, 2, 9, 6]\ntotal = 0\nfor x in nums:\n    if x > 5:\n        total += x\nprint(total)",
+            "hints": [
+              "Gợi ý 1: Các số lớn hơn 5 trong danh sách là `7`, `9` và `6` (`7 + 9 + 6 = 22`).",
+              "Gợi ý 2: Đặt `print(total)` sát lề trái (không thụt vào trong `for`) để chỉ in kết quả cuối cùng."
             ],
-            explanation: "Với `x=\"A\"` in 2 dòng (`A 1`, `A 3`); với `x=\"B\"` in 2 dòng (`B 1`, `B 3`) -> 4 dòng. Sau đó vòng `for x` kết thúc bình thường (không có `break`) nên khối `else:` chạy thêm 1 dòng `End` -> tổng cộng **5 dòng**."
+            "explanation": "Vòng `for` cộng lần lượt `7`, `9`, `6` vào `total`, kết thúc vòng lặp in ra một dòng duy nhất là `22`."
           },
           {
-            id: "lec8-t8-ex2",
-            type: "fill",
-            question: "Kết quả in ra màn hình của đoạn chương trình sau là số mấy?",
-            code: `nums = [4, 7, 2, 9]\ncount = 0\nfor x in nums:\n    if x > 5:\n        pass\n    count += 1\nprint(count)`,
-            acceptedAnswers: ["4"],
-            hints: [
-              "Gợi ý 1: Nhớ lại tác dụng thực sự của lệnh `pass`!",
-              "Gợi ý 2: `pass` không bỏ qua lượt lặp như `continue`, nên `count += 1` chạy ở mọi phần tử của `nums`."
+            "id": "lec8-t8-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Viết hai vòng lặp `for` lồng nhau với `row in range(2)` và `col in range(3)`. Bên trong, nếu `row == col` thì dùng câu lệnh giữ chỗ `pass`, ngược lại (`else:`) in cặp tọa độ `print(row, col)`.",
+            "code": "",
+            "starterCode": "# Viết 2 vòng lặp for lồng nhau với row in range(2) và col in range(3)\n",
+            "checks": [
+              {
+                "label": "Khai báo đúng vòng lặp lồng nhau `for row in range(2):` và `for col in range(3):`",
+                "mustMatchAny": [
+                  "for\\s+row\\s+in\\s+range\\s*\\(\\s*2\\s*\\)\\s*:[\\s\\S]*for\\s+col\\s+in\\s+range\\s*\\(\\s*3\\s*\\)\\s*:"
+                ]
+              },
+              {
+                "label": "Dùng `pass` trong nhánh `if row == col:` và `print(row, col)` trong nhánh `else:`",
+                "mustMatchAny": [
+                  "if\\s+row\\s*==\\s*col\\s*:[\\s\\S]*\\bpass\\b[\\s\\S]*else\\s*:[\\s\\S]*print\\s*\\(\\s*row\\s*,\\s*col\\s*\\)"
+                ]
+              }
             ],
-            explanation: "Lệnh `pass` không làm gì cả và không nhảy qua lượt lặp. Vì vậy với cả 4 phần tử trong `nums`, dòng `count += 1` đều thực thi, kết quả in ra `4`."
+            "sampleSolution": "for row in range(2):\n    for col in range(3):\n        if row == col:\n            pass\n        else:\n            print(row, col)",
+            "hints": [
+              "Gợi ý 1: Vòng lặp `for col` phải thụt lề vào bên trong vòng lặp `for row`.",
+              "Gợi ý 2: `pass` giữ chỗ hợp lệ cho nhánh `if row == col:` để chương trình chỉ in ở nhánh `else:`."
+            ],
+            "explanation": "Tổng cộng có `2 x 3 = 6` cặp `(row, col)`, trừ đi 2 cặp trên đường chéo `(0, 0)` và `(1, 1)` rơi vào nhánh `pass`, còn 4 cặp được in ra."
           }
         ]
       }
     ]
   },
   {
-    id: "lec9",
-    number: 9,
-    title: "Lecture 9: Range, Functions, Math, NumPy, and Matplotlib",
-    viTitle: "Bài 9: Range, Hàm, Toán học, NumPy & Trực quan hóa Matplotlib",
-    summary: "Tổ chức chương trình chuyên nghiệp và xử lý dữ liệu khoa học: quy tắc Google Colab, dãy số bất biến range(), hàm tái sử dụng (def/return), thư viện math, mảng nhiều chiều NumPy ndarray và các biểu đồ chuẩn trong Matplotlib.",
-    examWeight: "25%",
-    checklist: [
-      "Viết và dự đoán chính xác range() với 1, 2 hoặc 3 đối số (cả step dương và âm), giải thích tại sao stop bị loại trừ.",
-      "Phân biệt rõ tham số (parameter) với đối số (argument), đối số vị trí / từ khóa / mặc định, và return khác print() ở điểm nào.",
-      "Sử dụng đúng các hàm tích hợp min(), max(), abs(), pow() và các hàm/hằng cần import math: sqrt(), ceil(), floor(), pi.",
-      "Nhận diện mảng 0-D, 1-D, 2-D, 3-D qua .ndim, giải thích vì sao NumPy nhanh hơn list (locality of reference) và truy cập phần tử arr[r, c] / arr[d, r, c].",
-      "Phân biệt rạch ròi concatenate (axis=0/1), stack, hstack, vstack và dstack cả về số chiều lẫn hình dạng kết quả.",
-      "Chọn đúng loại biểu đồ Matplotlib (plot, scatter, bar/barh, hist, pie), giải mã chuỗi fmt 'o:r' và dùng đúng subplot(rows, cols, index) đánh số từ 1."
+    "id": "lec9",
+    "number": 9,
+    "title": "Lecture 9: Range, Functions, Math, NumPy, and Matplotlib",
+    "viTitle": "Bài 9: Range, Hàm, Math, NumPy & Matplotlib",
+    "summary": "Thành thạo Colab, range(), hàm (def/return), module math, mảng đa chiều NumPy và trực quan hóa Matplotlib.",
+    "examWeight": "25%",
+    "checklist": [
+      "Viết đúng range(start, stop, step) với cả step dương và âm; nhớ stop bị loại trừ.",
+      "Phân biệt parameter vs argument, positional/keyword/default, và return vs print() (None).",
+      "Phân biệt built-in (min, max, abs, pow) với module math (sqrt trả float, ceil, floor, pi).",
+      "Xác định .ndim (0-D đến 3-D), giải thích locality of reference và truy cập arr[r, c] / arr[d, r, c].",
+      "Phân biệt concatenate(axis=0/1), stack, hstack, vstack và dstack.",
+      "Giải mã fmt (vd: \"o:r\"), chọn đúng plot/scatter/bar/hist/pie và dùng subplot() đánh số từ 1."
     ],
-    topics: [
+    "topics": [
       {
-        id: "lec9-t1",
-        title: "1. Google Colaboratory, Trạng thái Runtime & Quy tắc Checkpoint (ID A–E)",
-        theoryHtml: `
-          <h4>1.1. Cơ chế hoạt động của Google Colab (Notebook Cells)</h4>
-          <p><strong>Google Colaboratory (Colab)</strong> là môi trường Jupyter Notebook chạy trực tiếp trên trình duyệt (không cần cài đặt, miễn phí, chia sẻ dễ dàng). Tài liệu được chia thành các ô văn bản và <strong>ô mã lệnh (code cells)</strong>:</p>
-          <ul>
-            <li>Khi bạn chạy một ô code, các biến và hàm được tạo ra <strong>vẫn tồn tại trong bộ nhớ cho các ô chạy sau</strong> — miễn là phiên làm việc (runtime) chưa bị khởi động lại (reset/disconnect).</li>
-            <li><strong>Hệ quả quan trọng</strong>: Thứ tự kết quả phụ thuộc vào <em>thứ tự bạn bấm chạy ô</em>, không chỉ thứ tự từ trên xuống trên màn hình!</li>
-          </ul>
-          <h4>1.2. Quy tắc nộp bài Checkpoint thực hành trên lớp</h4>
-          <p>Trong notebook Lecture 8 &amp; Lecture 9 của học phần ICT1.001, sinh viên cần nắm quy tắc kiểm tra chuyên cần (Checkpoint rules):</p>
-          <ul>
-            <li><strong>Rule 1 (Khai báo chữ số Mã sinh viên)</strong>: Ngay ở ô đầu tiên, khai báo 5 chữ số cuối của Student ID thành các biến số nguyên <code>A, B, C, D, E</code> (ví dụ ID <code>2674319</code> &rarr; <code>A = 7, B = 4, C = 3, D = 1, E = 9</code>).</li>
-            <li><strong>Rule 2 (Giới hạn cú pháp theo yêu cầu bài nộp)</strong>: Một số bài Checkpoint kiểm tra tư duy vòng lặp cơ bản sẽ yêu cầu <em>chỉ dùng cú pháp đã học tới Lecture 8</em> (không dùng <code>def</code>, không dùng list comprehension, không <code>import</code>). Trong đề thi cuối kỳ (Final Exam), bạn được dùng đầy đủ kiến thức toàn khóa trừ khi câu hỏi ghi rõ ràng buộc riêng!</li>
-          </ul>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Khi làm bài trên Colab hoặc đọc đề cho nhiều ô code liên tiếp, hãy nhớ biến ở ô 1 vẫn sống sang ô 2! Nhưng nếu bạn mở lại notebook sau khi Runtime Reset mà bấm chạy thẳng ô 2 thì sẽ dính lỗi `NameError` ngay vì ô 1 chưa được chạy lại!",
-        examples: [
+        "id": "lec9-t1",
+        "title": "1. Google Colab, Runtime State & Quy tắc Checkpoint (ID A–E)",
+        "theoryHtml": "<p><strong>Google Colab</strong> chạy code Python theo từng ô (cells) dùng chung một bộ nhớ phiên làm việc (runtime):</p>\n<ul>\n<li><strong>Trạng thái runtime</strong>: Biến tạo ở ô trước vẫn giữ nguyên giá trị cho các ô chạy sau cho tới khi runtime bị reset. Chạy lặp lại 1 ô sẽ cập nhật tiếp trên giá trị cũ.</li>\n<li><strong>Rule 1 (Checkpoint ID)</strong>: Khai báo 5 chữ số cuối Student ID thành 5 biến <code>int</code> tên <code>A, B, C, D, E</code> ở ô đầu tiên (vd: <code>2674319</code> &rarr; <code>A=7, B=4, C=3, D=1, E=9</code>).</li>\n<li><strong>Rule 2 (Giới hạn cú pháp)</strong>: Khi đề bài Checkpoint giới hạn cú pháp Lecture 8 (không <code>def</code>, không list comprehension, không <code>import</code>), phải viết vòng <code>for</code> + <code>if</code> thuần.</li>\n</ul>",
+        "tutorTip": "Chạy lại một ô có lệnh x += 5 hai lần trên Colab sẽ cộng 5 tới hai lần vì biến vẫn lưu trong runtime.",
+        "examples": [
           {
-            title: "Trạng thái biến lưu giữ qua nhiều Cell trong Google Colab",
-            language: "python",
-            code: `# --- Cell 1 ---\nStudent_ID = 2674319\nA, B, C, D, E = 7, 4, 3, 1, 9\n\n# --- Cell 2 (chạy sau Cell 1) ---\nA = A + B\nprint("New A:", A, "| Sum C+D+E:", C + D + E)`,
-            predictionPrompt: "Nếu chạy Cell 1 một lần rồi bấm chạy Cell 2 HAI lần liên tiếp, lần thứ hai Cell 2 in ra New A bằng bao nhiêu?",
-            expectedOutput: `Lần 1 chạy Cell 2 -> New A: 11 | Sum C+D+E: 13\nLần 2 chạy Cell 2 -> New A: 15 | Sum C+D+E: 13`,
-            stepByStep: [
-              "Bước 1: Sau Cell 1, trong bộ nhớ runtime có A=7, B=4, C=3, D=1, E=9.",
-              "Bước 2: Chạy Cell 2 lần 1: A = 7 + 4 = 11 -> in New A: 11.",
-              "Bước 3: Chạy lại riêng Cell 2 lần 2 (không chạy lại Cell 1): A đang là 11 nên A = 11 + 4 = 15!"
-            ]
-          },
-          {
-            title: "Viết code tuân thủ quy tắc không dùng list comprehension khi đề yêu cầu",
-            language: "python",
-            code: `digits = [7, 4, 3, 1, 9]\nevens = []\nfor d in digits:\n    if d % 2 == 0:\n        evens.append(d)\nprint(evens)`,
-            predictionPrompt: "Đoạn code trên lọc ra danh sách nào?",
-            expectedOutput: `[4]`,
-            stepByStep: [
-              "Bước 1: Khởi tạo danh sách rỗng evens = [].",
-              "Bước 2: Duyệt từng chữ số d trong digits; chỉ 4 chia hết cho 2 (4 % 2 == 0).",
-              "Bước 3: Kết thúc vòng lặp, evens chứa [4]."
+            "title": "Biến lưu giữ giữa các Cell trên Colab",
+            "language": "python",
+            "code": "# Cell 1:\nA, B, C, D, E = 7, 4, 3, 1, 9\n# Cell 2 (chạy 2 lần liên tiếp):\nA = A + B\nprint(A)",
+            "predictionPrompt": "Lần chạy thứ hai của Cell 2 in ra bao nhiêu?",
+            "expectedOutput": "Lần 1: 11\nLần 2: 15",
+            "stepByStep": [
+              "Sau Cell 1: A = 7, B = 4.",
+              "Chạy Cell 2 lần 1: A = 7 + 4 = 11.",
+              "Chạy lại Cell 2 lần 2: A đang là 11 nên A = 11 + 4 = 15."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Khai báo các chữ số ID dưới dạng chuỗi thay vì số nguyên (int)",
-            wrongCode: `A = "7"\nB = "4"\nprint(A + B) # Ra \"74\" (nối chuỗi) thay vì 11!`,
-            rightCode: `A = 7\nB = 4\nprint(A + B) # 11 (cộng số nguyên)`,
-            why: "Đặt số trong dấu nháy biến chúng thành kiểu str, làm phép + trở thành nối chuỗi thay vì tính toán số học."
+            "mistake": "Khai báo chữ số ID thành chuỗi \"7\" thay vì số nguyên 7",
+            "wrongCode": "A = \"7\"; B = \"4\"; print(A + B)  # Ra \"74\"!",
+            "rightCode": "A = 7; B = 4; print(A + B)      # Ra 11",
+            "why": "Đặt dấu nháy biến thành str làm phép + trở thành nối chuỗi."
           },
           {
-            mistake: "Chạy ô bên dưới trước khi chạy ô khai báo biến/import thư viện ở trên",
-            wrongCode: `# Chạy thẳng ô: arr = np.array([1, 2]) khi chưa chạy ô import numpy as np`,
-            rightCode: `# Luôn chạy các ô theo thứ tự từ trên xuống (Run All) sau khi mở lại Colab`,
-            why: "Sau khi runtime khởi động mới, bộ nhớ trống hoàn toàn nên gọi np sẽ báo NameError: name 'np' is not defined."
-          },
-          {
-            mistake: "Dùng hàm cấm khi đề bài giới hạn rõ phạm vi cú pháp",
-            wrongCode: `# Đề ghi \"Do not use custom functions or list comprehensions\" nhưng vẫn viết [x for x in a]`,
-            rightCode: `# Đọc kỹ yêu cầu ràng buộc của câu tự luận (ví dụ: dùng vòng lặp for và range())`,
-            why: "Trong các bài chấm tự động hoặc tự luận có ràng buộc công cụ, dùng sai cấu trúc yêu cầu sẽ mất điểm quy trình dù kết quả đúng."
+            "mistake": "Chạy ô bên dưới trước khi chạy ô khai báo/import phía trên",
+            "wrongCode": "arr = np.array([1, 2])  # Chưa chạy ô import numpy as np",
+            "rightCode": "import numpy as np\narr = np.array([1, 2])",
+            "why": "Runtime mới chưa có tên biến/thư viện nên lập tức báo NameError."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec9-t1-ex1",
-            type: "mcq",
-            question: "Trong Google Colab, điều gì xảy ra với một biến toàn cục được tạo ở Cell 1 sau khi Cell 1 chạy xong?",
-            code: "",
-            options: [
-              "Biến tự động bị xóa ngay khi Cell 1 kết thúc",
-              "Biến vẫn tồn tại cho các Cell chạy sau miễn là runtime chưa bị reset",
-              "Biến chỉ đọc được ở Cell 2 nhưng không thể gán lại giá trị mới",
-              "Phải dùng từ khóa import để lấy biến từ Cell 1 sang Cell 2"
+            "id": "lec9-t1-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Theo đúng Rule 1 khi nộp Checkpoint trên Google Colab: với mã sinh viên `Student_ID = 2674319`, hãy khai báo 5 biến số nguyên `A, B, C, D, E` tương ứng 5 chữ số cuối (`7, 4, 3, 1, 9`), rồi tính và in tổng `A + B + C + D + E`.",
+            "code": "",
+            "starterCode": "Student_ID = 2674319\n# Khai báo A, B, C, D, E kiểu số nguyên (int) và in tổng của chúng\n",
+            "checks": [
+              {
+                "label": "Khai báo `A, B, C, D, E` là các số nguyên `7, 4, 3, 1, 9` (không đặt trong dấu nháy chuỗi)",
+                "mustMatchAny": [
+                  "A\\s*,\\s*B\\s*,\\s*C\\s*,\\s*D\\s*,\\s*E\\s*=\\s*7\\s*,\\s*4\\s*,\\s*3\\s*,\\s*1\\s*,\\s*9",
+                  "A\\s*=\\s*7[\\s\\S]*B\\s*=\\s*4[\\s\\S]*C\\s*=\\s*3[\\s\\S]*D\\s*=\\s*1[\\s\\S]*E\\s*=\\s*9"
+                ]
+              },
+              {
+                "label": "Tính và in tổng `A + B + C + D + E` bằng `print()`",
+                "mustMatchAny": [
+                  "A\\s*\\+\\s*B\\s*\\+\\s*C\\s*\\+\\s*D\\s*\\+\\s*E[\\s\\S]*print|print\\s*\\([\\s\\S]*A\\s*\\+\\s*B\\s*\\+\\s*C\\s*\\+\\s*D\\s*\\+\\s*E"
+                ]
+              }
             ],
-            correctIndex: 1,
-            hints: [
-              "Gợi ý 1: Tất cả các ô trong cùng một notebook Colab chia sẻ chung một tiến trình Python (runtime).",
-              "Gợi ý 2: Khi nào runtime bị reset hoặc disconnect thì bộ nhớ mới mất."
+            "sampleSolution": "Student_ID = 2674319\nA, B, C, D, E = 7, 4, 3, 1, 9\nprint(A + B + C + D + E)",
+            "hints": [
+              "Gợi ý 1: Có thể gán nhiều biến trên 1 dòng `A, B, C, D, E = 7, 4, 3, 1, 9` hoặc gán từng dòng riêng.",
+              "Gợi ý 2: Đảm bảo không có dấu nháy `\"7\"` để phép `+` là cộng số nguyên (kết quả `24`)."
             ],
-            explanation: "Các ô trong cùng notebook dùng chung bộ nhớ runtime, nên biến tạo ở Cell 1 vẫn dùng được ở các Cell chạy sau cho tới khi runtime bị reset."
+            "explanation": "Các biến `A..E` lưu kiểu `int` trong bộ nhớ runtime của Colab và tổng `7 + 4 + 3 + 1 + 9` in ra `24`."
           },
           {
-            id: "lec9-t1-ex2",
-            type: "fill",
-            question: "Nếu Cell 1 chạy `x = 10`, sau đó bạn bấm chạy Cell 2 có lệnh `x += 5` tổng cộng 2 lần rồi `print(x)`, số in ra là bao nhiêu?",
-            code: `# Cell 1 (chạy 1 lần): x = 10\n# Cell 2 (chạy 2 lần): x += 5\nprint(x)`,
-            acceptedAnswers: ["20"],
-            hints: [
-              "Gợi ý 1: Sau Cell 1, `x` là 10. Chạy Cell 2 lần thứ nhất làm `x` tăng lên bao nhiêu?",
-              "Gợi ý 2: Lần chạy thứ hai của Cell 2 cộng tiếp 5 vào giá trị đang lưu trong bộ nhớ!"
+            "id": "lec9-t1-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Cho `digits = [7, 4, 3, 1, 9]`. Tuân thủ Rule 2 của bài Checkpoint (chỉ dùng cú pháp Lecture 8: vòng `for`, `if` và `.append()`, không dùng list comprehension), hãy lọc các chữ số **lẻ** đưa vào `odds` rồi `print(odds)`.",
+            "code": "",
+            "starterCode": "digits = [7, 4, 3, 1, 9]\nodds = []\n# Dùng vòng lặp for, if và odds.append(...) để lọc các số lẻ\n",
+            "checks": [
+              {
+                "label": "Dùng vòng lặp `for ... in digits:` và kiểm tra số lẻ bằng `% 2 != 0` (hoặc `% 2 == 1`)",
+                "mustMatchAny": [
+                  "for\\s+(\\w+)\\s+in\\s+digits\\s*:[\\s\\S]*\\1\\s*%\\s*2\\s*(!=\\s*0|==\\s*1)"
+                ]
+              },
+              {
+                "label": "Thêm phần tử bằng `odds.append(...)` và `print(odds)`",
+                "mustMatchAny": [
+                  "odds\\.append\\s*\\(\\s*\\w+\\s*\\)[\\s\\S]*print\\s*\\(\\s*odds\\s*\\)"
+                ]
+              }
             ],
-            explanation: "Lần 1 chạy Cell 2: `x = 10 + 5 = 15`. Lần 2 chạy Cell 2: `x = 15 + 5 = 20`."
+            "sampleSolution": "digits = [7, 4, 3, 1, 9]\nodds = []\nfor d in digits:\n    if d % 2 != 0:\n        odds.append(d)\nprint(odds)",
+            "hints": [
+              "Gợi ý 1: Một số nguyên `d` là số lẻ khi chia cho `2` dư `1` (`d % 2 != 0`).",
+              "Gợi ý 2: Mỗi khi thỏa điều kiện, gọi `odds.append(d)` để thêm vào danh sách kết quả."
+            ],
+            "explanation": "Cách viết bằng `for` + `if` + `append` tuân thủ hoàn toàn ràng buộc cú pháp Checkpoint và in ra `[7, 3, 1, 9]`."
           }
         ]
       },
       {
-        id: "lec9-t2",
-        title: "2. Hàm range() Toàn tập (1, 2, 3 đối số, step âm, Slicing, in & len)",
-        theoryHtml: `
-          <h4>2.1. Ba dạng gọi <code>range()</code> &amp; Bản chất kiểu <code>range</code></h4>
-          <p><code>range()</code> trả về một dãy số nguyên <strong>bất biến (immutable)</strong> thuộc kiểu dữ liệu riêng tên là <code>range</code>. Quy tắc số 1: <strong>giá trị <code>stop</code> luôn luôn KHÔNG được tính (excluded)!</strong></p>
-          <table>
-            <thead>
-              <tr>
-                <th>Cú pháp</th>
-                <th>Ý nghĩa các đối số</th>
-                <th>Ví dụ &rarr; <code>list(...)</code></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><code>range(stop)</code></td><td><code>start = 0</code>, <code>step = 1</code>, dừng trước <code>stop</code></td><td><code>range(5)</code> &rarr; <code>[0, 1, 2, 3, 4]</code></td></tr>
-              <tr><td><code>range(start, stop)</code></td><td>Từ <code>start</code>, <code>step = 1</code>, dừng trước <code>stop</code></td><td><code>range(2, 6)</code> &rarr; <code>[2, 3, 4, 5]</code></td></tr>
-              <tr><td><code>range(start, stop, step)</code></td><td>Nhảy mỗi bước <code>step</code> (dương tiến, âm lùi)</td><td><code>range(2, 10, 2)</code> &rarr; <code>[2, 4, 6, 8]</code><br/><code>range(5, 0, -1)</code> &rarr; <code>[5, 4, 3, 2, 1]</code></td></tr>
-            </tbody>
-          </table>
-          <p><strong>Lưu ý đặc biệt</strong>: <code>step = 0</code> không hợp lệ (gây lỗi <code>ValueError</code>). Nếu hướng của <code>step</code> ngược chiều đi từ <code>start</code> tới <code>stop</code> (ví dụ <code>range(5, 1)</code> hoặc <code>range(1, 5, -1)</code>), kết quả là dãy rỗng <code>[]</code> (không báo lỗi!).</p>
-          <h4>2.2. Các phép toán trực tiếp trên đối tượng <code>range</code></h4>
-          <ul>
-            <li><strong>Hiển thị</strong>: <code>print(range(5))</code> chỉ in chữ <code>range(0, 5)</code>; muốn thấy từng số phải ép kiểu <code>print(list(range(5)))</code>.</li>
-            <li><strong>Indexing &amp; Slicing</strong>: <code>r = range(10)</code> cho <code>r[2] == 2</code>, còn <strong>cắt lát <code>r[:3]</code> trả về một đối tượng <code>range(0, 3)</code> mới</strong> (không phải <code>list</code>!).</li>
-            <li><strong>Kiểm tra phần tử &amp; Độ dài</strong>: Hỗ trợ <code>6 in range(0, 10, 2)</code> (<code>True</code>), <code>7 in range(0, 10, 2)</code> (<code>False</code>) và <code>len(range(0, 10, 2))</code> (<code>5</code>).</li>
-          </ul>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Muốn in từ 1 đến 10 thì phải viết `range(1, 11)` chứ KHÔNG phải `range(1, 10)`! Và khi đếm ngược từ `n` về `1`, công thức chuẩn luôn là `range(n, 0, -1)` (dừng trước 0 tức là dừng ở 1)!",
-        examples: [
+        "id": "lec9-t2",
+        "title": "2. Hàm range() (1, 2, 3 đối số, step âm, Slicing, in & len)",
+        "theoryHtml": "<p><code>range()</code> tạo dãy số nguyên <strong>bất biến (immutable)</strong>; <strong><code>stop</code> luôn bị loại trừ</strong>:</p>\n<table><thead><tr><th>Cú pháp</th><th>Kết quả <code>list(...)</code></th></tr></thead><tbody>\n<tr><td><code>range(stop)</code></td><td><code>range(5)</code> &rarr; <code>[0, 1, 2, 3, 4]</code></td></tr>\n<tr><td><code>range(start, stop)</code></td><td><code>range(2, 6)</code> &rarr; <code>[2, 3, 4, 5]</code></td></tr>\n<tr><td><code>range(start, stop, step)</code></td><td><code>range(2, 10, 2)</code> &rarr; <code>[2, 4, 6, 8]</code>; <code>range(5, 0, -1)</code> &rarr; <code>[5, 4, 3, 2, 1]</code></td></tr>\n</tbody></table>\n<ul>\n<li><code>step = 0</code> gây <code>ValueError</code>; <code>step</code> ngược chiều (vd <code>range(1, 5, -1)</code>) trả về dãy rỗng <code>[]</code>.</li>\n<li>Hỗ trợ <code>r[2]</code>, <code>6 in r</code>, <code>len(r)</code>; đặc biệt <strong><code>r[:3]</code> trả về đối tượng <code>range</code> mới</strong> (muốn in danh sách phải bọc <code>list()</code>).</li>\n</ul>",
+        "tutorTip": "Muốn duyệt từ 1 đến 10 phải viết range(1, 11); muốn đếm ngược từ 5 về 1 phải thêm step âm: range(5, 0, -1).",
+        "examples": [
           {
-            title: "Đếm tiến, đếm lùi và bẫy điểm dừng stop",
-            language: "python",
-            code: `print(list(range(2, 9, 2)))\nprint(list(range(5, 0, -2)))\nprint(list(range(1, 5, -1)))`,
-            predictionPrompt: "Dự đoán 3 danh sách được in ra (chú ý dòng thứ 3 khi step bị ngược chiều!).",
-            expectedOutput: `[2, 4, 6, 8]\n[5, 3, 1]\n[]`,
-            stepByStep: [
-              "Bước 1: range(2, 9, 2) bắt đầu từ 2, cộng 2 liên tiếp nhưng nhỏ hơn 9 -> [2, 4, 6, 8].",
-              "Bước 2: range(5, 0, -2) bắt đầu từ 5, trừ 2 liên tiếp nhưng lớn hơn 0 -> [5, 3, 1].",
-              "Bước 3: range(1, 5, -1) bắt đầu ở 1 mà bước nhảy -1 đi lùi nên không thể tiến tới 5 -> trả về list rỗng []."
-            ]
-          },
-          {
-            title: "Thao tác in, len(), indexing và slicing trên đối tượng range",
-            language: "python",
-            code: `r = range(0, 10, 2)\nprint(6 in r, 7 in r)\nprint(len(r), r[-1])\nprint(r[:3])`,
-            predictionPrompt: "Dòng cuối print(r[:3]) in ra [0, 2, 4] hay in ra đối tượng range?",
-            expectedOutput: `True False\n5 8\nrange(0, 6, 2)`,
-            stepByStep: [
-              "Bước 1: r đại diện cho dãy 0, 2, 4, 6, 8 -> 6 có mặt (True), 7 không có mặt (False).",
-              "Bước 2: Dãy có 5 phần tử (len = 5) và phần tử cuối r[-1] là 8.",
-              "Bước 3: Slicing một range trả về một ĐỐI TƯỢNG range mới (range(0, 6, 2)), chỉ khi bọc list(r[:3]) mới ra [0, 2, 4]!"
+            "title": "Đếm tiến, đếm lùi và thao tác trực tiếp trên range",
+            "language": "python",
+            "code": "r = range(0, 10, 2)\nprint(list(range(5, 0, -2)))\nprint(6 in r, len(r))\nprint(r[:3])",
+            "predictionPrompt": "Dòng cuối print(r[:3]) in ra list hay đối tượng range?",
+            "expectedOutput": "[5, 3, 1]\nTrue 5\nrange(0, 6, 2)",
+            "stepByStep": [
+              "range(5, 0, -2) đếm lùi bước -2 lớn hơn 0 -> [5, 3, 1].",
+              "r gồm 0, 2, 4, 6, 8 -> 6 in r là True, len(r) là 5.",
+              "Slicing trên range trả về một range mới: range(0, 6, 2)."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Viết range(1, 10) khi đề yêu cầu duyệt các số từ 1 đến 10",
-            wrongCode: `for i in range(1, 10):\n    print(i) # Chỉ in 1..9, thiếu số 10!`,
-            rightCode: `for i in range(1, 11):\n    print(i) # In đủ 1..10`,
-            why: "Đối số stop luôn bị loại trừ, nên muốn lấy tới số N (tăng dần) phải truyền stop = N + 1."
+            "mistake": "Viết range(1, 10) khi cần in từ 1 đến 10",
+            "wrongCode": "for i in range(1, 10): print(i)  # Thiếu 10!",
+            "rightCode": "for i in range(1, 11): print(i)",
+            "why": "Giá trị stop luôn bị loại trừ nên cần truyền N + 1."
           },
           {
-            mistake: "Cố thay đổi phần tử của range hoặc truyền step = 0",
-            wrongCode: `r = range(5)\nr[0] = 10          # TypeError: 'range' object does not support item assignment\nr2 = range(0, 5, 0) # ValueError: range() arg 3 must not be zero`,
-            rightCode: `lst = list(range(5))\nlst[0] = 10`,
-            why: "Đối tượng range là bất biến (immutable) và bước nhảy bằng 0 sẽ đứng yên mãi mãi nên bị cấm."
-          },
-          {
-            mistake: "Quên step = -1 khi muốn đếm ngược từ lớn về nhỏ",
-            wrongCode: `print(list(range(5, 0))) # Ra [] rỗng vì mặc định step = +1!`,
-            rightCode: `print(list(range(5, 0, -1))) # [5, 4, 3, 2, 1]`,
-            why: "Khi bỏ trống đối số thứ ba, Python luôn mặc định step = 1 (tăng dần)."
+            "mistake": "Quên step = -1 khi đếm ngược từ lớn về nhỏ",
+            "wrongCode": "list(range(5, 0))      # Ra [] rỗng!",
+            "rightCode": "list(range(5, 0, -1))  # [5, 4, 3, 2, 1]",
+            "why": "Mặc định step = +1 nên đi từ 5 đến 0 không có phần tử nào."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec9-t2-ex1",
-            type: "mcq",
-            question: "Lệnh `list(range(10, 2, -3))` tạo ra danh sách nào sau đây?",
-            code: "",
-            options: [
-              "[10, 7, 4]",
-              "[10, 7, 4, 1]",
-              "[10, 7, 4, 2]",
-              "[7, 4]"
+            "id": "lec9-t2-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Hãy viết: (1) vòng lặp `for` kết hợp `range()` để in các số từ `1` đến `5` (lấy cả `5` — Câu 21 Đề mẫu), và (2) lệnh `print(list(range(...)))` để tạo danh sách đếm lùi `[10, 7, 4]`.",
+            "code": "",
+            "starterCode": "# 1. Dùng vòng for và range() in các số từ 1 đến 5\n\n# 2. In danh sách đếm lùi [10, 7, 4] bằng list(range(...))\n",
+            "checks": [
+              {
+                "label": "Sử dụng đúng `range(1, 6)` trong vòng lặp `for` (vì `stop = 6` bị loại trừ)",
+                "mustMatchAny": [
+                  "for\\s+\\w+\\s+in\\s+range\\s*\\(\\s*1\\s*,\\s*6\\s*\\)\\s*:"
+                ]
+              },
+              {
+                "label": "Tạo danh sách đếm lùi `[10, 7, 4]` bằng `list(range(10, 2, -3))` (hoặc `stop` là `1`, `2`, `3`)",
+                "mustMatchAny": [
+                  "list\\s*\\(\\s*range\\s*\\(\\s*10\\s*,\\s*[123]\\s*,\\s*-3\\s*\\)\\s*\\)"
+                ]
+              }
             ],
-            correctIndex: 0,
-            hints: [
-              "Gợi ý 1: Bắt đầu tại `10`, mỗi lần giảm đi `3`: `10 -> 7 -> 4 -> 1`.",
-              "Gợi ý 2: Điểm dừng là `2` (đếm lùi nên chỉ giữ các số LỚN HƠN `2`)."
+            "sampleSolution": "for number in range(1, 6):\n    print(number)\n\nprint(list(range(10, 2, -3)))",
+            "hints": [
+              "Gợi ý 1: Muốn in tới `5` thì đối số `stop` của `range` phải là `6`: `range(1, 6)`.",
+              "Gợi ý 2: Đếm lùi từ `10` mỗi bước giảm `3` nên `step = -3`, và dừng trước `1` (có thể chọn `stop` là `3`, `2`, hoặc `1`)."
             ],
-            explanation: "Bắt đầu ở `10`, trừ `3` được `7`, trừ `3` được `4`. Bước tiếp theo là `1` đã nhỏ hơn `stop = 2` nên dừng lại. Kết quả: `[10, 7, 4]`."
+            "explanation": "`range(1, 6)` sinh `1, 2, 3, 4, 5`; còn `list(range(10, 2, -3))` giảm dần mỗi bước `3` và dừng trước `2` nên thu được `[10, 7, 4]`."
           },
           {
-            id: "lec9-t2-ex2",
-            type: "fill",
-            question: "Giá trị của `len(range(3, 15, 3))` bằng bao nhiêu?",
-            code: `r = range(3, 15, 3)\nprint(len(r))`,
-            acceptedAnswers: ["4"],
-            hints: [
-              "Gợi ý 1: Liệt kê các số bắt đầu từ `3`, cộng thêm `3` mỗi bước: `3, 6, 9, 12, 15...`.",
-              "Gợi ý 2: Nhớ rằng giá trị `stop = 15` KHÔNG được tính!"
+            "id": "lec9-t2-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Tạo đối tượng `r = range(3, 15, 3)`. Hãy viết lệnh in ra: kết quả kiểm tra `9 in r`, tổng số phần tử `len(r)`, và danh sách của 2 phần tử đầu tiên bằng `list(r[:2])`.",
+            "code": "",
+            "starterCode": "r = range(3, 15, 3)\n# In ra: kiểm tra thành viên số 9, độ dài, và 2 phần tử đầu\n",
+            "checks": [
+              {
+                "label": "Kiểm tra thành viên `9 in r` và độ dài `len(r)`",
+                "mustMatchAny": [
+                  "9\\s+in\\s+r[\\s\\S]*len\\s*\\(\\s*r\\s*\\)",
+                  "len\\s*\\(\\s*r\\s*\\)[\\s\\S]*9\\s+in\\s+r"
+                ]
+              },
+              {
+                "label": "Cắt lát `r[:2]` và bọc trong `list(...)` để hiển thị thành danh sách",
+                "mustMatchAny": [
+                  "list\\s*\\(\\s*r\\s*\\[\\s*0?\\s*:\\s*2\\s*\\]\\s*\\)"
+                ]
+              }
             ],
-            explanation: "`range(3, 15, 3)` gồm các số `3, 6, 9, 12` (dừng trước `15`), nên có tổng cộng `4` phần tử."
+            "sampleSolution": "r = range(3, 15, 3)\nprint(9 in r, len(r), list(r[:2]))",
+            "hints": [
+              "Gợi ý 1: `r` đại diện cho dãy `3, 6, 9, 12` (4 phần tử).",
+              "Gợi ý 2: Vì `r[:2]` trả về một đối tượng `range` mới, cần bọc `list(r[:2])` để in ra `[3, 6]`."
+            ],
+            "explanation": "Với `r = range(3, 15, 3)`: `9 in r` là `True`, `len(r)` là `4`, và `list(r[:2])` là `[3, 6]`."
           }
         ]
       },
       {
-        id: "lec9-t3",
-        title: "3. Định nghĩa & Gọi Hàm (def, Parameters vs Arguments, Positional, Keyword & Default)",
-        theoryHtml: `
-          <h4>3.1. Cú pháp định nghĩa (<code>def</code>) và cơ chế gọi hàm</h4>
-          <p>Hàm (function) là khối mã có tên dùng để tránh lặp lại code (ví dụ công thức đổi độ F sang độ C <code>(fahrenheit - 32) * 5 / 9</code>) và tổ chức chương trình mạch lạc:</p>
-          <ul>
-            <li>Khai báo bằng từ khóa <code>def ten_ham(tham_so):</code> và thân hàm bắt buộc thụt lề.</li>
-            <li>Tên hàm tuân theo đúng quy tắc đặt tên biến (bắt đầu bằng chữ cái hoặc <code>_</code>, chỉ gồm chữ, số, <code>_</code>, phân biệt hoa-thường).</li>
-            <li><strong>Hàm KHÔNG tự chạy khi khai báo</strong>; nó chỉ thực thi khi được gọi kèm dấu ngoặc tròn <code>ten_ham(...)</code>.</li>
-          </ul>
-          <h4>3.2. Phân biệt Parameter (Tham số) và Argument (Đối số)</h4>
-          <ul>
-            <li><strong>Parameter (Tham số hình thức)</strong>: Tên biến viết trong dấu ngoặc ở dòng định nghĩa <code>def greet(name):</code>.</li>
-            <li><strong>Argument (Đối số thực sự)</strong>: Giá trị thực tế truyền vào khi gọi hàm <code>greet("Mai")</code>.</li>
-            <li>Nếu hàm yêu cầu 2 tham số bắt buộc mà gọi thiếu hoặc thừa đối số, Python lập tức báo lỗi <strong><code>TypeError</code></strong>.</li>
-          </ul>
-          <h4>3.3. Ba cách truyền đối số: Positional, Keyword và Default</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Loại</th>
-                <th>Ví dụ với <code>def describe(name, animal="cat"):</code></th>
-                <th>Quy tắc cần nhớ</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Positional</strong> (Theo vị trí)</td><td><code>describe("An", "dog")</code></td><td>Khớp theo <strong>đúng thứ tự</strong> khai báo; đảo thứ tự sẽ làm sai nghĩa kết quả!</td></tr>
-              <tr><td><strong>Keyword</strong> (Theo tên khóa)</td><td><code>describe(animal="bird", name="Lan")</code></td><td>Chỉ rõ <code>ten=gia_tri</code> nên <strong>được phép đảo thứ tự</strong> tùy ý.</td></tr>
-              <tr><td><strong>Default</strong> (Giá trị mặc định)</td><td><code>describe("Mai")</code> &rarr; <code>animal</code> tự nhận <code>"cat"</code></td><td>Tham số có mặc định phải đặt <strong>SAU</strong> các tham số không có mặc định khi viết <code>def</code>.</td></tr>
-            </tbody>
-          </table>
-          <p>Khi truyền một kiểu dữ liệu bất kỳ (như <code>list</code> hay <code>dict</code>) vào hàm, kiểu dữ liệu đó được giữ nguyên bên trong thân hàm.</p>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Cách nhớ cực nhanh Parameter vs Argument cho phần tự luận khái niệm (Part A): **P**arameter nằm ở **P**laceholder (chỗ giữ tên trong `def`), còn **A**rgument là **A**ctual value (giá trị thật truyền vào lúc gọi)!",
-        examples: [
+        "id": "lec9-t3",
+        "title": "3. Định nghĩa & Gọi Hàm (def, Parameters vs Arguments)",
+        "theoryHtml": "<p>Hàm khai báo bằng <code>def ten_ham(tham_so):</code> và chỉ thực thi khi được gọi kèm dấu ngoặc <code>()</code>:</p>\n<ul>\n<li><strong>Parameter vs Argument</strong>: <strong>Parameter</strong> là tên biến trong định nghĩa <code>def f(name):</code>; <strong>Argument</strong> là giá trị thực truyền vào khi gọi <code>f(\"Mai\")</code>. Truyền sai số lượng đối số bắt buộc gây <code>TypeError</code>.</li>\n<li><strong>Positional</strong>: khớp theo thứ tự vị trí (đổi chỗ làm sai nghĩa).</li>\n<li><strong>Keyword</strong>: truyền dạng <code>animal=\"bird\", name=\"Lan\"</code> nên đảo thứ tự thoải mái.</li>\n<li><strong>Default</strong>: gán sẵn <code>def f(name, animal=\"cat\"):</code> — tham số có mặc định bắt buộc đặt <strong>sau</strong> tham số bắt buộc.</li>\n</ul>",
+        "tutorTip": "Nhớ mẹo P-A: Parameter nằm ở định nghĩa def (Placeholder), Argument là giá trị thật lúc gọi (Actual value).",
+        "examples": [
           {
-            title: "Kết hợp Default, Positional và Keyword Arguments",
-            language: "python",
-            code: `def describe(name, animal="cat"):\n    print(name, "has a", animal)\n\ndescribe("Mai")\ndescribe("dog", "An")\ndescribe(animal="bird", name="Lan")`,
-            predictionPrompt: "Chú ý dòng gọi thứ 2 describe(\"dog\", \"An\") — kết quả in ra có bị ngược không?",
-            expectedOutput: `Mai has a cat\ndog has a An\nLan has a bird`,
-            stepByStep: [
-              "Bước 1: describe('Mai') thiếu đối số thứ 2 nên dùng mặc định animal='cat' -> 'Mai has a cat'.",
-              "Bước 2: describe('dog', 'An') truyền theo vị trí nên name='dog', animal='An' -> in 'dog has a An' (minh họa rõ thứ tự vị trí quan trọng thế nào!).",
-              "Bước 3: describe(animal='bird', name='Lan') dùng keyword nên dù viết ngược thứ tự vẫn gắn đúng name='Lan', animal='bird'."
-            ]
-          },
-          {
-            title: "Truyền một danh sách (list) vào hàm để xử lý",
-            language: "python",
-            code: `def count_passing(marks, threshold=50):\n    passed = 0\n    for m in marks:\n        if m >= threshold:\n            passed += 1\n    return passed\n\nscores = [45, 78, 50, 90]\nprint(count_passing(scores))\nprint(count_passing(scores, 80))`,
-            predictionPrompt: "Hai lời gọi hàm lần lượt trả về số lượng bao nhiêu?",
-            expectedOutput: `3\n1`,
-            stepByStep: [
-              "Bước 1: Lần gọi đầu dùng threshold mặc định = 50 -> các điểm >= 50 là 78, 50, 90 (3 điểm).",
-              "Bước 2: Lần gọi hai ghi đè threshold = 80 -> chỉ có 90 >= 80 (1 điểm)."
+            "title": "Default, Positional và Keyword Arguments",
+            "language": "python",
+            "code": "def describe(name, animal=\"cat\"):\n    print(name, \"has a\", animal)\n\ndescribe(\"Mai\")\ndescribe(animal=\"bird\", name=\"Lan\")",
+            "predictionPrompt": "Dự đoán 2 dòng output khi gọi bằng default và keyword.",
+            "expectedOutput": "Mai has a cat\nLan has a bird",
+            "stepByStep": [
+              "describe(\"Mai\") dùng giá trị mặc định animal=\"cat\".",
+              "describe(animal=\"bird\", name=\"Lan\") gắn đúng theo tên tham số dù đảo thứ tự."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Đặt tham số có giá trị mặc định đứng TRƯỚC tham số bắt buộc",
-            wrongCode: `def greet(msg="Hello", name): # SyntaxError: non-default argument follows default argument\n    print(msg, name)`,
-            rightCode: `def greet(name, msg="Hello"):\n    print(msg, name)`,
-            why: "Python bắt buộc mọi tham số bắt buộc phải đứng trước các tham số có giá trị mặc định."
+            "mistake": "Đặt tham số mặc định trước tham số bắt buộc",
+            "wrongCode": "def greet(msg=\"Hi\", name):  # SyntaxError",
+            "rightCode": "def greet(name, msg=\"Hi\"):",
+            "why": "Mọi tham số bắt buộc phải đứng trước tham số có giá trị mặc định."
           },
           {
-            mistake: "Truyền đối số vị trí (positional) đứng SAU đối số từ khóa (keyword) lúc gọi hàm",
-            wrongCode: `describe(name="Mai", "dog") # SyntaxError: positional argument follows keyword argument`,
-            rightCode: `describe("Mai", animal="dog")`,
-            why: "Khi gọi hàm, tất cả đối số theo vị trí phải viết trước các đối số có dạng key=value."
-          },
-          {
-            mistake: "Quên dấu ngoặc tròn () khi gọi hàm không có tham số",
-            wrongCode: `def say_hi():\n    print("Hi!")\n\nsay_hi  # Không in ra gì cả!`,
-            rightCode: `say_hi() # Phải có () mới thực thi thân hàm`,
-            why: "Viết tên hàm không kèm () chỉ tham chiếu tới đối tượng hàm chứ không kích hoạt lời gọi."
+            "mistake": "Quên dấu () khi gọi hàm không tham số",
+            "wrongCode": "say_hi    # Không chạy thân hàm",
+            "rightCode": "say_hi()",
+            "why": "Không có () thì Python chỉ tham chiếu đối tượng hàm chứ không gọi thực thi."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec9-t3-ex1",
-            type: "mcq",
-            question: "Trong đoạn code `def calc(x, y=2): return x ** y` và lời gọi `calc(3)`, đâu là parameter và đâu là argument?",
-            code: "",
-            options: [
-              "`3` là parameter; `x` và `y` là arguments",
-              "`x` và `y` là parameters; `3` là argument",
-              "`x` là argument; `y=2` là parameter duy nhất",
-              "Cả `x`, `y` và `3` đều chỉ gọi là arguments"
+            "id": "lec9-t3-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Định nghĩa hàm `describe(name, animal=\"cat\")` in ra `print(name, \"has a\", animal)`. Sau đó gọi hàm 2 lần: (1) truyền `\"Mai\"` để dùng giá trị mặc định, và (2) dùng **keyword arguments** với `animal=\"bird\"` viết trước `name=\"Lan\"`.",
+            "code": "",
+            "starterCode": "# Định nghĩa hàm describe(name, animal=\"cat\") rồi gọi 2 lần theo yêu cầu\n",
+            "checks": [
+              {
+                "label": "Định nghĩa đúng `def describe(name, animal=\"cat\"):` (tham số mặc định đặt sau)",
+                "mustMatchAny": [
+                  "def\\s+describe\\s*\\(\\s*name\\s*,\\s*animal\\s*=\\s*['\"]cat['\"]\\s*\\)\\s*:"
+                ]
+              },
+              {
+                "label": "Gọi `describe(\"Mai\")` và gọi keyword `describe(animal=\"bird\", name=\"Lan\")`",
+                "mustMatchAny": [
+                  "describe\\s*\\(\\s*['\"]Mai['\"]\\s*\\)[\\s\\S]*describe\\s*\\(\\s*animal\\s*=\\s*['\"]bird['\"]\\s*,\\s*name\\s*=\\s*['\"]Lan['\"]\\s*\\)"
+                ]
+              }
             ],
-            correctIndex: 1,
-            hints: [
-              "Gợi ý 1: Nhìn vào dòng `def calc(x, y=2):` — các biến khai báo trong ngoặc ở định nghĩa hàm gọi là gì?",
-              "Gợi ý 2: Giá trị thực tế `3` được truyền vào lúc gọi `calc(3)` gọi là gì?"
+            "sampleSolution": "def describe(name, animal=\"cat\"):\n    print(name, \"has a\", animal)\n\ndescribe(\"Mai\")\ndescribe(animal=\"bird\", name=\"Lan\")",
+            "hints": [
+              "Gợi ý 1: Tham số bắt buộc `name` luôn phải đứng trước tham số có mặc định `animal=\"cat\"`.",
+              "Gợi ý 2: Khi dùng cú pháp `key=value` cho tất cả đối số, bạn có thể viết `animal=\"bird\"` trước `name=\"Lan\"` hoàn toàn hợp lệ."
             ],
-            explanation: "`x` và `y` nằm trong phần định nghĩa hàm `def` nên là **parameters** (tham số); `3` là giá trị thực truyền vào khi gọi hàm nên là **argument** (đối số)."
+            "explanation": "Lần gọi đầu dùng giá trị mặc định in `Mai has a cat`; lần gọi hai gắn theo tên khóa nên vẫn in chuẩn `Lan has a bird`."
           },
           {
-            id: "lec9-t3-ex2",
-            type: "mcq",
-            question: "Kết quả của đoạn code dưới đây là gì?",
-            code: `def Tag(label, bracket="["):\n    return bracket + label\n\nprint(Tag(bracket="<", label="p"), Tag("div"))`,
-            options: [
-              "<p [div",
-              "p< [div",
-              "SyntaxError",
-              "TypeError"
+            "id": "lec9-t3-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Định nghĩa hàm tái sử dụng `fahrenheit_to_celsius(f)` nhận nhiệt độ `f` và **trả về (`return`)** nhiệt độ C theo công thức `(f - 32) * 5 / 9`. Sau đó gọi và in kết quả cho `77` độ F.",
+            "code": "",
+            "starterCode": "# Định nghĩa hàm fahrenheit_to_celsius(f) và in kết quả với f = 77\n",
+            "checks": [
+              {
+                "label": "Định nghĩa `def fahrenheit_to_celsius(...)` và `return` công thức `(f - 32) * 5 / 9`",
+                "mustMatchAny": [
+                  "def\\s+fahrenheit_to_celsius\\s*\\(\\s*(\\w+)\\s*\\)\\s*:[\\s\\S]*return\\s+\\(\\s*\\1\\s*-\\s*32\\s*\\)\\s*\\*\\s*5\\s*/\\s*9"
+                ]
+              },
+              {
+                "label": "Gọi `print(fahrenheit_to_celsius(77))`",
+                "mustMatchAny": [
+                  "fahrenheit_to_celsius\\s*\\(\\s*77\\s*\\)"
+                ]
+              }
             ],
-            correctIndex: 0,
-            hints: [
-              "Gợi ý 1: Lời gọi đầu dùng keyword arguments nên thứ tự đảo ngược vẫn hợp lệ.",
-              "Gợi ý 2: Lời gọi thứ hai bỏ qua `bracket` nên dùng giá trị mặc định `\"[\"`."
+            "sampleSolution": "def fahrenheit_to_celsius(f):\n    return (f - 32) * 5 / 9\n\nprint(fahrenheit_to_celsius(77))",
+            "hints": [
+              "Gợi ý 1: Đừng quên dấu ngoặc tròn bao quanh `(f - 32)` trước khi nhân với `5 / 9`!",
+              "Gợi ý 2: Với `f = 77`, `(77 - 32) * 5 / 9 = 45 * 5 / 9 = 25.0`."
             ],
-            explanation: "`Tag(bracket=\"<\", label=\"p\")` trả về `\"<p\"`; `Tag(\"div\")` dùng mặc định `bracket=\"[\"` trả về `\"[div\"`. Hai chuỗi cách nhau bởi dấu phẩy trong `print()` nên in ra `<p [div`."
+            "explanation": "Nhờ đóng gói công thức vào hàm có `return`, bạn có thể gọi lại cho bất kỳ mức nhiệt độ nào mà không cần viết lặp biểu thức."
           }
         ]
       },
       {
-        id: "lec9-t4",
-        title: "4. Giá trị Trả về: return vs print(), Mặc định None & Giải nén Tuple",
-        theoryHtml: `
-          <h4>4.1. Sự khác nhau cốt tử giữa <code>return</code> và <code>print()</code></h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Tiêu chí</th>
-                <th><code>print(x)</code></th>
-                <th><code>return x</code></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Mục đích</strong></td><td>Chỉ hiển thị văn bản ra màn hình cho con người đọc.</td><td>Gửi giá trị kết quả <strong>trả ngược về nơi đã gọi hàm</strong> để lưu vào biến hoặc tính toán tiếp.</td></tr>
-              <tr><td><strong>Luồng chạy</strong></td><td>In xong hàm vẫn chạy tiếp các dòng dưới.</td><td><strong>Thoát khỏi hàm NGAY LẬP TỨC</strong>; mọi dòng code phía sau <code>return</code> trong khối đó đều bị bỏ qua!</td></tr>
-              <tr><td><strong>Khi thiếu <code>return</code></strong></td><td>Hàm chỉ có <code>print()</code> mà không có <code>return</code> sẽ tự động trả về <strong><code>None</code></strong>!</td><td>Có thể trả về bất kỳ kiểu nào: <code>int</code>, <code>float</code>, <code>str</code>, <code>bool</code>, <code>list</code>, <code>tuple</code>, <code>dict</code>...</td></tr>
-            </tbody>
-          </table>
-          <h4>4.2. Trả về nhiều giá trị bằng Tuple &amp; Unpacking</h4>
-          <p>Một hàm có thể trả về một danh sách <code>return [10, 20, 30]</code> hoặc trả về nhiều giá trị gói trong một <code>tuple</code> để giải nén trực tiếp ra nhiều biến:</p>
-          <pre><code>def coordinates():
-    return (4, 7)
-
-x, y = coordinates()  # x = 4, y = 7</code></pre>
-          <h4>4.3. Checklist 4 bước Trace Hàm trong phòng thi (Trang 24 Study Guide)</h4>
-          <ol>
-            <li>Gắn các đối số lúc gọi vào đúng tên tham số của hàm.</li>
-            <li>Chạy tuần tự các dòng thụt lề bên trong thân hàm.</li>
-            <li><strong>Dừng ngay lập tức</strong> tại câu lệnh <code>return</code> đầu tiên được thực thi.</li>
-            <li>Thay thế toàn bộ biểu thức gọi hàm bằng giá trị vừa <code>return</code> rồi tính tiếp biểu thức bên ngoài (ví dụ <code>double(6) + 1</code> &rarr; <code>12 + 1 = 13</code>).</li>
-          </ol>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Nếu đề bài viết `x = show_sum(3, 4)` mà bên trong `show_sum` chỉ có `print(a + b)` chứ không có chữ `return`, thì màn hình vẫn hiện số `7` lúc gọi hàm, nhưng biến `x` nhận giá trị `None`! Đem `x + 1` là ăn ngay lỗi `TypeError`!",
-        examples: [
+        "id": "lec9-t4",
+        "title": "4. return vs print(), Mặc định None & Tuple Unpacking",
+        "theoryHtml": "<p>Phân biệt <code>print()</code> và <code>return</code> là câu hỏi kinh điển ở mức điểm 8:</p>\n<table><thead><tr><th>Đặc điểm</th><th><code>print(x)</code></th><th><code>return x</code></th></tr></thead><tbody>\n<tr><td><strong>Chức năng</strong></td><td>Chỉ hiển thị ra màn hình.</td><td>Trả giá trị về nơi gọi hàm để lưu biến/tính tiếp.</td></tr>\n<tr><td><strong>Luồng chạy</strong></td><td>Chạy tiếp dòng dưới.</td><td><strong>Thoát hàm ngay lập tức</strong> (code phía dưới bị bỏ qua).</td></tr>\n<tr><td><strong>Mặc định</strong></td><td>Hàm không có <code>return</code> luôn trả về <strong><code>None</code></strong>!</td><td>Trả được số, chuỗi, list, tuple (vd <code>x, y = coords()</code>).</td></tr>\n</tbody></table>",
+        "tutorTip": "Hàm chỉ có print() mà không có return sẽ trả về None — nếu gán res = f() rồi cộng thêm 1 sẽ nổ ngay TypeError!",
+        "examples": [
           {
-            title: "Bẫy hàm chỉ có print() mà không có return",
-            language: "python",
-            code: `def show_double(n):\n    print(n * 2)\n\ndef get_double(n):\n    return n * 2\n\na = show_double(5)\nb = get_double(5) + 1\nprint("a =", a, "| b =", b)`,
-            predictionPrompt: "Màn hình sẽ in ra tổng cộng mấy dòng và giá trị của a, b là gì?",
-            expectedOutput: `10\na = None | b = 11`,
-            stepByStep: [
-              "Bước 1: Gọi show_double(5) -> bên trong hàm chạy print(10) nên dòng đầu tiên in 10.",
-              "Bước 2: Vì show_double không có lệnh return, nó trả về None -> biến a nhận giá trị None.",
-              "Bước 3: Gọi get_double(5) -> trả về số 10 (không tự in), sau đó b = 10 + 1 = 11.",
-              "Bước 4: Lệnh print cuối cùng in ra: a = None | b = 11."
-            ]
-          },
-          {
-            title: "return thoát hàm ngay lập tức bên trong vòng lặp",
-            language: "python",
-            code: `def first_even(nums):\n    for x in nums:\n        if x % 2 == 0:\n            return x\n    return -1\n\nprint(first_even([3, 7, 8, 10]))\nprint(first_even([1, 5, 9]))`,
-            predictionPrompt: "Tại sao first_even([3, 7, 8, 10]) không kiểm tra tiếp số 10?",
-            expectedOutput: `8\n-1`,
-            stepByStep: [
-              "Bước 1: Với [3, 7, 8, 10]: x=3 lẻ, x=7 lẻ, đến x=8 chẵn -> gặp `return 8` lập tức thoát cả vòng lặp lẫn hàm, trả về 8.",
-              "Bước 2: Với [1, 5, 9]: hết cả vòng for không số nào chẵn -> chạy tiếp dòng `return -1` bên ngoài vòng for."
+            "title": "Bẫy hàm chỉ gọi print() trả về None",
+            "language": "python",
+            "code": "def show(n): print(n * 2)\ndef calc(n): return n * 2\n\na = show(5)\nb = calc(5) + 1\nprint(a, b)",
+            "predictionPrompt": "Chương trình in ra mấy dòng và a bằng gì?",
+            "expectedOutput": "10\nNone 11",
+            "stepByStep": [
+              "show(5) in ra 10 nhưng không có return -> a = None.",
+              "calc(5) trả về 10 -> b = 10 + 1 = 11.",
+              "Dòng cuối in: None 11."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Đặt return bên trong nhánh else quá sớm khi duyệt vòng lặp",
-            wrongCode: `def has_even(nums):\n    for x in nums:\n        if x % 2 == 0:\n            return True\n        else:\n            return False # SAI: mới xét phần tử đầu tiên đã thoát hàm!`,
-            rightCode: `def has_even(nums):\n    for x in nums:\n        if x % 2 == 0:\n            return True\n    return False # Chỉ kết luận False sau khi đã kiểm tra HẾT danh sách!`,
-            why: "Vì return thoát hàm ngay lập tức, đặt return False trong else bên trong vòng for sẽ khiến hàm dừng ngay ở phần tử đầu tiên."
+            "mistake": "Dùng print() thay cho return khi đề yêu cầu hàm trả về giá trị",
+            "wrongCode": "def is_even(n): print(n % 2 == 0)",
+            "rightCode": "def is_even(n): return n % 2 == 0",
+            "why": "Hàm không có return sẽ trả về None nên không tái sử dụng kết quả được."
           },
           {
-            mistake: "Viết lệnh tính toán hoặc print ở phía dưới return trong cùng khối",
-            wrongCode: `def square(x):\n    return x * x\n    print("Calculated!") # Không bao giờ được thực thi!`,
-            rightCode: `def square(x):\n    print("Calculating...")\n    return x * x`,
-            why: "Mọi câu lệnh đặt sau return trong cùng một khối điều khiển đều là dead code (mã chết)."
-          },
-          {
-            mistake: "Dùng print() thay cho return khi đề bài yêu cầu 'Write a function that returns...'",
-            wrongCode: `def is_even(number):\n    print(number % 2 == 0) # Sai yêu cầu đề thi!`,
-            rightCode: `def is_even(number):\n    return number % 2 == 0`,
-            why: "Trong câu 19 đề mẫu ICT1.001 ('returns True when the number is even'), chấm bài sẽ gọi print(is_even(8)) hoặc kiểm tra giá trị trả về; dùng print bên trong sẽ trả ra None."
+            "mistake": "Đặt return False trong nhánh else bên trong vòng for",
+            "wrongCode": "for x in nums:\n    if x % 2 == 0: return True\n    else: return False  # Dừng ngay phần tử đầu!",
+            "rightCode": "for x in nums:\n    if x % 2 == 0: return True\nreturn False",
+            "why": "return thoát hàm ngay lập tức nên đặt trong else sẽ không duyệt hết danh sách."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec9-t4-ex1",
-            type: "mcq",
-            question: "Đoạn chương trình dưới đây in ra kết quả nào?",
-            code: `def mystery(a, b):\n    if a > b:\n        return a - b\n    print("Equal or smaller")\n\nres = mystery(3, 5)\nprint(res)`,
-            options: [
-              "Equal or smaller rồi dòng dưới in 0",
-              "Equal or smaller rồi dòng dưới in None",
-              "Chỉ in -2",
-              "Chỉ in Equal or smaller"
+            "id": "lec9-t4-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Chuẩn Câu 19 Đề mẫu ICT1.001: Viết hàm `is_even(number)` **trả về (`return`)** `True` khi `number` là số chẵn và `False` khi lẻ (không dùng `print` trong thân hàm). Bên ngoài hàm, gọi `print(is_even(8), is_even(7))`.",
+            "code": "",
+            "starterCode": "# Viết hàm is_even(number) dùng return rồi kiểm tra với 8 và 7\n",
+            "checks": [
+              {
+                "label": "Định nghĩa `def is_even(number):` dùng `return` kiểm tra chia hết cho 2 (`% 2 == 0`)",
+                "mustMatchAny": [
+                  "def\\s+is_even\\s*\\(\\s*(\\w+)\\s*\\)\\s*:[\\s\\S]*return\\s+\\(?\\s*\\1\\s*%\\s*2\\s*==\\s*0",
+                  "def\\s+is_even\\s*\\(\\s*(\\w+)\\s*\\)\\s*:[\\s\\S]*if\\s+\\1\\s*%\\s*2\\s*==\\s*0\\s*:[\\s\\S]*return\\s+True[\\s\\S]*return\\s+False"
+                ]
+              },
+              {
+                "label": "Gọi kiểm tra `is_even(8)` và `is_even(7)` ở bên ngoài hàm",
+                "mustMatchAny": [
+                  "is_even\\s*\\(\\s*8\\s*\\)[\\s\\S]*is_even\\s*\\(\\s*7\\s*\\)"
+                ]
+              }
             ],
-            correctIndex: 1,
-            hints: [
-              "Gợi ý 1: Với `a=3, b=5`, điều kiện `a > b` là `False` nên hàm bỏ qua `return a - b` và chạy `print(\"Equal or smaller\")`.",
-              "Gợi ý 2: Sau dòng `print` đó hàm kết thúc mà không gặp lệnh `return` nào — vậy `res` nhận giá trị gì?"
+            "sampleSolution": "def is_even(number):\n    return number % 2 == 0\n\nprint(is_even(8), is_even(7))",
+            "hints": [
+              "Gợi ý 1: Biểu thức so sánh `number % 2 == 0` tự thân đã trả về `True` hoặc `False` nên chỉ cần `return number % 2 == 0`.",
+              "Gợi ý 2: Nếu viết dạng `if / else`, vẫn phải dùng `return True` và `return False` chứ không dùng `print()`."
             ],
-            explanation: "Khi `a=3, b=5`, nhánh `if` không chạy. Hàm in ra `Equal or smaller`, sau đó kết thúc không có `return` nên trả mặc định `None` cho `res`. Dòng cuối `print(res)` in ra `None`."
+            "explanation": "`return number % 2 == 0` ngắn gọn, chính xác và trả giá trị `bool` trực tiếp về nơi gọi hàm (`True False`)."
           },
           {
-            id: "lec9-t4-ex2",
-            type: "fill",
-            question: "Giá trị được in ra của đoạn code sau là số mấy?",
-            code: `def calc(n):\n    return (n + 1, n * 3)\n\nx, y = calc(4)\nprint(x + y)`,
-            acceptedAnswers: ["17"],
-            hints: [
-              "Gợi ý 1: `calc(4)` trả về tuple `(5, 12)`.",
-              "Gợi ý 2: Giải nén tuple gán `x = 5` và `y = 12`, sau đó cộng `x + y`."
+            "id": "lec9-t4-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Viết hàm `min_and_max(values)` trả về một `tuple` gồm `(min(values), max(values))`. Sau đó gọi hàm với `[12, 4, 19, 7]`, giải nén (unpack) kết quả vào hai biến `lowest, highest` và `print(lowest, highest)`.",
+            "code": "",
+            "starterCode": "# Định nghĩa min_and_max(values) và giải nén kết quả ra lowest, highest\n",
+            "checks": [
+              {
+                "label": "Định nghĩa `def min_and_max(...)` trả về cặp `min(...)` và `max(...)`",
+                "mustMatchAny": [
+                  "def\\s+min_and_max\\s*\\(\\s*(\\w+)\\s*\\)\\s*:[\\s\\S]*return\\s+\\(?\\s*min\\s*\\(\\s*\\1\\s*\\)\\s*,\\s*max\\s*\\(\\s*\\1\\s*\\)\\s*\\)?"
+                ]
+              },
+              {
+                "label": "Giải nén tuple `lowest, highest = min_and_max(...)` và in ra màn hình",
+                "mustMatchAny": [
+                  "lowest\\s*,\\s*highest\\s*=\\s*min_and_max\\s*\\([\\s\\S]*print\\s*\\("
+                ]
+              }
             ],
-            explanation: "`calc(4)` trả về `(4 + 1, 4 * 3) = (5, 12)`. Giải nén được `x = 5, y = 12`, nên `x + y = 17`."
+            "sampleSolution": "def min_and_max(values):\n    return (min(values), max(values))\n\nlowest, highest = min_and_max([12, 4, 19, 7])\nprint(lowest, highest)",
+            "hints": [
+              "Gợi ý 1: `min()` và `max()` là hàm built-in nên dùng trực tiếp trên danh sách `values` mà không cần `import`.",
+              "Gợi ý 2: Cú pháp giải nén hai giá trị trả về từ tuple là `lowest, highest = min_and_max(...)`."
+            ],
+            "explanation": "Hàm trả về tuple `(4, 19)`, sau đó phép unpacking gán `lowest = 4` và `highest = 19`."
           }
         ]
       },
       {
-        id: "lec9-t5",
-        title: "5. Hàm Toán học Tích hợp sẵn (min, max, abs, pow) & Module math",
-        theoryHtml: `
-          <h4>5.1. Nhóm hàm Built-in (Dùng ngay KHÔNG cần <code>import</code>) vs Module <code>math</code></h4>
-          <p>Đề thi thường kiểm tra xem bạn có phân biệt được hàm nào có sẵn trong Python và hàm/hằng nào bắt buộc phải <code>import math</code> rồi gọi kèm tiền tố <code>math.</code>:</p>
-          <table>
-            <thead>
-              <tr>
-                <th>Hàm / Hằng số</th>
-                <th>Cần <code>import math</code>?</th>
-                <th>Công dụng</th>
-                <th>Ví dụ &amp; Kiểu kết quả</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><code>min(...)</code> / <code>max(...)</code></td><td>Không</td><td>Tìm giá trị nhỏ nhất / lớn nhất</td><td><code>min(5, 10, 25)</code> &rarr; <code>5</code>; <code>max([5, 10, 25])</code> &rarr; <code>25</code></td></tr>
-              <tr><td><code>abs(x)</code></td><td>Không</td><td>Giá trị tuyệt đối (khoảng cách tới 0)</td><td><code>abs(-7.25)</code> &rarr; <code>7.25</code></td></tr>
-              <tr><td><code>pow(x, y)</code></td><td>Không</td><td>Tính lũy thừa \(x^y\)</td><td><code>pow(4, 3)</code> &rarr; <code>64</code> (<code>int</code> khi <code>x, y</code> nguyên dương)</td></tr>
-              <tr><td><code>math.sqrt(x)</code></td><td><strong>Có</strong></td><td>Căn bậc hai của <code>x</code> (\(x \ge 0\))</td><td><code>math.sqrt(64)</code> &rarr; <strong><code>8.0</code> (luôn là <code>float</code>!)</strong></td></tr>
-              <tr><td><code>math.ceil(x)</code></td><td><strong>Có</strong></td><td>Làm tròn <strong>LÊN</strong> số nguyên gần nhất</td><td><code>math.ceil(1.4)</code> &rarr; <code>2</code> (<code>int</code>)</td></tr>
-              <tr><td><code>math.floor(x)</code></td><td><strong>Có</strong></td><td>Làm tròn <strong>XUỐNG</strong> số nguyên gần nhất</td><td><code>math.floor(2.9)</code> &rarr; <code>2</code> (<code>int</code>)</td></tr>
-              <tr><td><code>math.pi</code></td><td><strong>Có</strong></td><td>Hằng số số Pi (\(\pi\))</td><td><code>math.pi</code> &rarr; <code>3.141592653589793</code> (hằng số, không có <code>()</code>!)</td></tr>
-            </tbody>
-          </table>
-          <h4>5.2. So sánh tinh tế: <code>int(x)</code> vs <code>round(x)</code> vs <code>math.floor(x)</code> vs <code>math.ceil(x)</code></h4>
-          <ul>
-            <li>Với số dương <code>2.8</code>: <code>int(2.8) = 2</code> (cắt phần thập phân về 0), <code>math.floor(2.8) = 2</code>, <code>round(2.8) = 3</code>, <code>math.ceil(2.8) = 3</code>.</li>
-            <li>Với số âm <code>-1.4</code>: <code>int(-1.4) = -1</code> (cắt về phía 0), <code>math.ceil(-1.4) = -1</code> (lớn hơn), nhưng <code>math.floor(-1.4) = -2</code> (nhỏ hơn)!</li>
-          </ul>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Nhớ hai bẫy nhỏ lấy điểm 8+: (1) `math.sqrt(81)` ra `9.0` (kiểu `float`), KHÔNG phải `9`; (2) `math.pi` là hằng số nên viết `math.pi`, ai viết `math.pi()` có dấu ngoặc sẽ bị lỗi `TypeError: 'float' object is not callable`!",
-        examples: [
+        "id": "lec9-t5",
+        "title": "5. Hàm Toán học Built-in (min/max/abs/pow) & Module math",
+        "theoryHtml": "<p>Phân biệt hàm tích hợp sẵn (không cần <code>import</code>) với module <code>math</code> (bắt buộc <code>import math</code> và tiền tố <code>math.</code>):</p>\n<table><thead><tr><th>Hàm / Hằng</th><th>Import?</th><th>Kết quả mẫu</th></tr></thead><tbody>\n<tr><td><code>min()</code>, <code>max()</code>, <code>abs()</code>, <code>pow(x, y)</code></td><td>Không</td><td><code>abs(-7.25)=7.25</code>, <code>pow(4, 3)=64</code></td></tr>\n<tr><td><code>math.sqrt(x)</code></td><td><strong>Có</strong></td><td><code>math.sqrt(64)=8.0</code> (<strong>luôn là <code>float</code>!</strong>)</td></tr>\n<tr><td><code>math.ceil(x)</code> / <code>math.floor(x)</code></td><td><strong>Có</strong></td><td><code>ceil(1.4)=2</code> (lên), <code>floor(2.9)=2</code> (xuống)</td></tr>\n<tr><td><code>math.pi</code></td><td><strong>Có</strong></td><td>Hằng số <code>3.14159...</code> (không có <code>()</code>)</td></tr>\n</tbody></table>\n<ul><li>Lưu ý số âm: <code>int(-2.9) = -2</code> (cắt phần lẻ về 0), nhưng <code>math.floor(-2.9) = -3</code> (làm tròn xuống).</li></ul>",
+        "tutorTip": "Nhớ 2 bẫy: math.sqrt(81) trả về float 9.0 (không phải int 9) và math.pi là hằng số nên không có dấu ().",
+        "examples": [
           {
-            title: "Kết hợp hàm toán học tích hợp và module math",
-            language: "python",
-            code: `import math\n\na = abs(-7.5)\nb = math.sqrt(81)\nc = math.ceil(2.1)\nd = math.floor(2.9)\nprint(a, b, c, d)\nprint(pow(2, c) + d)`,
-            predictionPrompt: "Chú ý chữ số thập phân ở kết quả của math.sqrt(81)!",
-            expectedOutput: `7.5 9.0 3 2\n10`,
-            stepByStep: [
-              "Bước 1: abs(-7.5) = 7.5; math.sqrt(81) luôn trả float = 9.0.",
-              "Bước 2: math.ceil(2.1) làm tròn lên = 3; math.floor(2.9) làm tròn xuống = 2.",
-              "Bước 3: pow(2, 3) + 2 = 8 + 2 = 10."
-            ]
-          },
-          {
-            title: "Đối chiếu int(), floor() và ceil() trên cả số dương lẫn số âm",
-            language: "python",
-            code: `import math\n\nprint(int(2.9), math.floor(2.9), math.ceil(2.1))\nprint(int(-2.9), math.floor(-2.9), math.ceil(-2.9))`,
-            predictionPrompt: "Ở dòng số âm -2.9, giá trị nào ra -2 và giá trị nào ra -3?",
-            expectedOutput: `2 2 3\n-2 -3 -2`,
-            stepByStep: [
-              "Bước 1: Với số dương: int(2.9)=2, floor(2.9)=2, ceil(2.1)=3.",
-              "Bước 2: Với -2.9: int(-2.9) vứt bỏ phần .9 về phía 0 -> -2; floor(-2.9) hạ xuống số nguyên nhỏ hơn -> -3; ceil(-2.9) nâng lên số nguyên lớn hơn -> -2."
+            "title": "So sánh int(), floor(), ceil() và sqrt()",
+            "language": "python",
+            "code": "import math\nprint(math.sqrt(81), math.ceil(2.1), math.floor(2.9))\nprint(int(-2.9), math.floor(-2.9))",
+            "predictionPrompt": "Chú ý kiểu float của sqrt(81) và sự khác nhau của int(-2.9) vs floor(-2.9).",
+            "expectedOutput": "9.0 3 2\n-2 -3",
+            "stepByStep": [
+              "math.sqrt(81) -> 9.0 (float); ceil(2.1) -> 3; floor(2.9) -> 2.",
+              "int(-2.9) bỏ phần .9 -> -2; floor(-2.9) hạ xuống số nguyên nhỏ hơn -> -3."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Gọi sqrt(64) mà quên import math hoặc quên tiền tố math.",
-            wrongCode: `import math\nprint(sqrt(64)) # NameError: name 'sqrt' is not defined`,
-            rightCode: `import math\nprint(math.sqrt(64)) # 8.0`,
-            why: "Khi dùng `import math`, mọi hàm và hằng trong module phải truy cập qua không gian tên `math.`."
+            "mistake": "Gọi math.pi() có dấu ngoặc tròn",
+            "wrongCode": "area = math.pi() * 25  # TypeError",
+            "rightCode": "area = math.pi * 25",
+            "why": "math.pi là hằng số kiểu float, không phải hàm."
           },
           {
-            mistake: "Thêm dấu ngoặc tròn () vào sau hằng số math.pi",
-            wrongCode: `import math\narea = math.pi() * 5 ** 2 # TypeError: 'float' object is not callable`,
-            rightCode: `import math\narea = math.pi * 5 ** 2`,
-            why: "math.pi là một biến hằng kiểu float lưu giá trị 3.14159..., không phải hàm."
-          },
-          {
-            mistake: "Nhầm math.sqrt(x) trả về kiểu int khi căn chẵn",
-            wrongCode: `# Tưởng print(math.sqrt(25)) in ra 5`,
-            rightCode: `import math\nprint(math.sqrt(25)) # In ra 5.0 (float)`,
-            why: "Hàm math.sqrt() luôn trả về kiểu float trong mọi trường hợp hợp lệ."
+            "mistake": "Quên tiền tố math. sau khi import math",
+            "wrongCode": "import math\nprint(sqrt(64))  # NameError",
+            "rightCode": "import math\nprint(math.sqrt(64))",
+            "why": "Sau lệnh import math, mọi hàm trong module phải gọi qua math.ten_ham."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec9-t5-ex1",
-            type: "mcq",
-            question: "Hàm nào dưới đây có thể gọi TRỰC TIẾP trong Python mà KHÔNG cần `import math`?",
-            code: "",
-            options: [
-              "sqrt(16)",
-              "ceil(3.2)",
-              "abs(-12)",
-              "floor(4.8)"
+            "id": "lec9-t5-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Hãy `import math`, cho bán kính `r = 5`. Viết code tính diện tích hình tròn `area = math.pi * pow(r, 2)` (nhớ `math.pi` là hằng số không có `()`) và căn bậc hai `root = math.sqrt(81)`, rồi in cả hai giá trị.",
+            "code": "",
+            "starterCode": "r = 5\n# Nạp module math, tính area và root = math.sqrt(81), rồi in kết quả\n",
+            "checks": [
+              {
+                "label": "Nạp `import math` và tính diện tích với hằng số `math.pi` (không gọi `math.pi()`)",
+                "mustMatchAny": [
+                  "import\\s+math[\\s\\S]*math\\.pi\\s*\\*\\s*(pow\\s*\\(\\s*r\\s*,\\s*2\\s*\\)|r\\s*\\*\\*\\s*2|r\\s*\\*\\s*r)"
+                ]
+              },
+              {
+                "label": "Gọi `math.sqrt(81)` và in kết quả bằng `print()`",
+                "mustMatchAny": [
+                  "math\\.sqrt\\s*\\(\\s*81\\s*\\)[\\s\\S]*print|print\\s*\\([\\s\\S]*math\\.sqrt\\s*\\(\\s*81\\s*\\)"
+                ]
+              }
             ],
-            correctIndex: 2,
-            hints: [
-              "Gợi ý 1: Có 4 hàm toán học built-in trong bài học: `min()`, `max()`, `abs()`, `pow()`.",
-              "Gợi ý 2: `sqrt`, `ceil`, `floor` đều nằm trong module `math`."
+            "sampleSolution": "import math\n\nr = 5\narea = math.pi * pow(r, 2)\nroot = math.sqrt(81)\nprint(area, root)",
+            "hints": [
+              "Gợi ý 1: `pow(r, 2)` là hàm tích hợp sẵn tính bình phương, còn `math.pi` và `math.sqrt()` cần dòng `import math`.",
+              "Gợi ý 2: `math.sqrt(81)` sẽ trả về số thực `9.0`."
             ],
-            explanation: "`abs()`, `min()`, `max()`, `pow()` là các hàm tích hợp sẵn (built-in) của Python; còn `sqrt`, `ceil`, `floor` thuộc module `math`."
+            "explanation": "`area` xấp xỉ `78.5398...` và `math.sqrt(81)` trả về `9.0` (`float`)."
           },
           {
-            id: "lec9-t5-ex2",
-            type: "mcq",
-            question: "Đoạn code `import math; print(math.sqrt(16), math.ceil(4.01), math.floor(4.99))` in ra dòng nào?",
-            code: "",
-            options: [
-              "4 5 4",
-              "4.0 5 4",
-              "4.0 4 4",
-              "4 5.0 4.0"
+            "id": "lec9-t5-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Cho `x = -4.3`. Hãy nạp `import math`, dùng hàm tích hợp `abs()` để lấy giá trị dương `pos = abs(x)`, sau đó in ra kết quả làm tròn lên `math.ceil(pos)` và làm tròn xuống `math.floor(pos)`.",
+            "code": "",
+            "starterCode": "x = -4.3\n# Nạp math, lấy pos = abs(x), rồi in math.ceil(pos) và math.floor(pos)\n",
+            "checks": [
+              {
+                "label": "Nạp `import math` và dùng hàm built-in `pos = abs(x)`",
+                "mustMatchAny": [
+                  "import\\s+math[\\s\\S]*pos\\s*=\\s*abs\\s*\\(\\s*x\\s*\\)",
+                  "pos\\s*=\\s*abs\\s*\\(\\s*x\\s*\\)[\\s\\S]*import\\s+math"
+                ]
+              },
+              {
+                "label": "Gọi `math.ceil(pos)` và `math.floor(pos)` trong lệnh `print()`",
+                "mustMatchAny": [
+                  "math\\.ceil\\s*\\(\\s*pos\\s*\\)[\\s\\S]*math\\.floor\\s*\\(\\s*pos\\s*\\)",
+                  "math\\.floor\\s*\\(\\s*pos\\s*\\)[\\s\\S]*math\\.ceil\\s*\\(\\s*pos\\s*\\)"
+                ]
+              }
             ],
-            correctIndex: 1,
-            hints: [
-              "Gợi ý 1: Kiểm tra kiểu dữ liệu trả về của `math.sqrt(16)` (`4` hay `4.0`?).",
-              "Gợi ý 2: `ceil(4.01)` đẩy lên số nguyên kế tiếp là `5`; `floor(4.99)` hạ xuống là `4`."
+            "sampleSolution": "import math\n\nx = -4.3\npos = abs(x)\nprint(math.ceil(pos), math.floor(pos))",
+            "hints": [
+              "Gợi ý 1: `abs(-4.3)` là hàm built-in (không viết `math.abs`), trả về `4.3`.",
+              "Gợi ý 2: Với `pos = 4.3`, `math.ceil(pos)` làm tròn lên thành `5` và `math.floor(pos)` làm tròn xuống thành `4`."
             ],
-            explanation: "`math.sqrt(16)` trả về `4.0` (float); `math.ceil(4.01)` trả về số nguyên `5`; `math.floor(4.99)` trả về số nguyên `4`."
+            "explanation": "`abs(-4.3)` cho `4.3`; `math.ceil(4.3)` bằng `5` và `math.floor(4.3)` bằng `4`."
           }
         ]
       },
       {
-        id: "lec9-t6",
-        title: "6. Thư viện NumPy, Kiến trúc ndarray (Locality of Reference) & Số chiều 0-D đến 3-D",
-        theoryHtml: `
-          <h4>6.1. Bản chất NumPy &amp; Tại sao nhanh gấp ~50 lần Python <code>list</code>?</h4>
-          <ul>
-            <li><strong>NumPy (Numerical Python)</strong> do Travis Oliphant tạo năm 2005, là thư viện mã nguồn mở chuẩn cho tính toán mảng số, đại số tuyến tính, biến đổi Fourier và ma trận (có cả module con <code>numpy.mat</code>).</li>
-            <li><strong>Ngôn ngữ cài đặt</strong>: Viết một phần bằng Python, nhưng hầu hết các lõi tính toán tốc độ cao được viết bằng <strong>C và C++</strong>.</li>
-            <li><strong>Locality of Reference (Tính cục bộ tham chiếu)</strong>: Khác với Python <code>list</code> lưu con trỏ phân tán khắp bộ nhớ, các phần tử của mảng NumPy (<strong><code>ndarray</code></strong>) được lưu tại <strong>một vùng nhớ liên tục duy nhất</strong> và tối ưu cho kiến trúc CPU hiện đại — nhờ đó nhanh hơn tới 50 lần!</li>
-            <li><strong>Quy ước import &amp; Khởi tạo</strong>: <code>import numpy as np</code> (<code>np</code> là bí danh <em>alias</em>). Tạo mảng bằng <code>np.array(...)</code> từ một <code>list</code> hoặc <code>tuple</code>. Khi <code>print(arr)</code>, mảng NumPy hiển thị các phần tử cách nhau bằng khoảng trắng <code>[1 2 3]</code> (không có dấu phẩy như list!), và <code>type(arr)</code> là <code>&lt;class 'numpy.ndarray'&gt;</code>.</li>
-          </ul>
-          <h4>6.2. Cấp độ Số chiều (Dimensions) và Thuộc tính <code>.ndim</code></h4>
-          <p>Một chiều (dimension) là một cấp độ lồng nhau của mảng (nested arrays). Thuộc tính <strong><code>arr.ndim</code></strong> (không có dấu ngoặc <code>()</code>!) trả về số nguyên cho biết mảng có bao nhiêu chiều:</p>
-          <table>
-            <thead>
-              <tr>
-                <th>Số chiều</th>
-                <th>Tên gọi &amp; Hình dung</th>
-                <th>Ví dụ khởi tạo</th>
-                <th><code>.ndim</code></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>0-D</strong></td><td>Scalar (một giá trị vô hướng đơn lẻ)</td><td><code>np.array(42)</code></td><td><code>0</code></td></tr>
-              <tr><td><strong>1-D</strong></td><td>Uni-dimensional (một hàng giá trị)</td><td><code>np.array([1, 2, 3])</code></td><td><code>1</code></td></tr>
-              <tr><td><strong>2-D</strong></td><td>Matrix / Tensor bậc 2 (bảng gồm hàng &amp; cột)</td><td><code>np.array([[1, 2, 3], [4, 5, 6]])</code></td><td><code>2</code></td></tr>
-              <tr><td><strong>3-D</strong></td><td>Tensor bậc 3 (chồng các bảng 2-D)</td><td><code>np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])</code></td><td><code>3</code></td></tr>
-            </tbody>
-          </table>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Mẹo đếm `.ndim` trong 2 giây khi làm trắc nghiệm: nhìn ngay đầu biểu thức `np.array(...)` và đếm số dấu ngoặc vuông mở `[` liên tiếp! Không có `[` nào (`np.array(42)`) -> `0`; `[` -> `1`; `[[` -> `2`; `[[[` -> `3`! Và nhớ `.ndim` là thuộc tính (attribute), KHÔNG viết `.ndim()`!",
-        examples: [
+        "id": "lec9-t6",
+        "title": "6. NumPy ndarray, Locality of Reference & Số chiều (.ndim)",
+        "theoryHtml": "<p><strong>NumPy</strong> (<code>import numpy as np</code>) cung cấp mảng <strong><code>ndarray</code></strong> nhanh hơn Python <code>list</code> tới 50 lần nhờ lưu trữ tại <strong>một vùng nhớ liên tục (locality of reference)</strong> và lõi tính toán viết bằng C/C++.</p>\n<table><thead><tr><th>Số chiều</th><th>Tên gọi</th><th>Ví dụ <code>np.array(...)</code></th><th><code>.ndim</code></th></tr></thead><tbody>\n<tr><td><strong>0-D</strong></td><td>Scalar</td><td><code>np.array(42)</code></td><td><code>0</code></td></tr>\n<tr><td><strong>1-D</strong></td><td>Vector</td><td><code>np.array([1, 2, 3])</code></td><td><code>1</code></td></tr>\n<tr><td><strong>2-D</strong></td><td>Matrix</td><td><code>np.array([[1, 2], [3, 4]])</code></td><td><code>2</code></td></tr>\n<tr><td><strong>3-D</strong></td><td>3D Tensor</td><td><code>np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])</code></td><td><code>3</code></td></tr>\n</tbody></table>\n<ul><li>Tạo từ <code>list</code> hoặc <code>tuple</code>; khi in không có dấu phẩy (<code>[1 2 3]</code>); <code>arr.ndim</code> là thuộc tính (không có <code>()</code>).</li></ul>",
+        "tutorTip": "Đếm nhanh .ndim bằng số dấu ngoặc vuông mở \"[\" liên tiếp ở đầu np.array(...), và không bao giờ viết .ndim()!",
+        "examples": [
           {
-            title: "Kiểm tra .ndim và kiểu dữ liệu từ 0-D đến 3-D",
-            language: "python",
-            code: `import numpy as np\n\na = np.array(42)\nb = np.array((1, 2, 3, 4, 5))\nc = np.array([[1, 2, 3], [4, 5, 6]])\nd = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])\n\nprint(a.ndim, b.ndim, c.ndim, d.ndim)\nprint(b)`,
-            predictionPrompt: "Chú ý biến b được tạo từ một tuple (1, 2, 3, 4, 5) — b.ndim bằng mấy và print(b) hiển thị thế nào?",
-            expectedOutput: `0 1 2 3\n[1 2 3 4 5]`,
-            stepByStep: [
-              "Bước 1: a chứa 1 giá trị vô hướng 42 -> a.ndim = 0.",
-              "Bước 2: np.array((1, 2, 3, 4, 5)) chuyển tuple 1 cấp sang ndarray 1 chiều -> b.ndim = 1.",
-              "Bước 3: c có 2 lớp ngoặc vuông [[...]] -> c.ndim = 2; d có 3 lớp [[[...]]] -> d.ndim = 3.",
-              "Bước 4: print(b) in theo định dạng đặc trưng của ndarray (không có dấu phẩy): [1 2 3 4 5]."
-            ]
-          },
-          {
-            title: "Sự khác nhau khi dùng toán tử + trên Python list và NumPy ndarray",
-            language: "python",
-            code: `import numpy as np\n\nlst = [1, 2, 3]\narr = np.array([1, 2, 3])\nprint(lst + lst)\nprint(arr + arr)`,
-            predictionPrompt: "So sánh phép + giữa hai list với phép + giữa hai mảng NumPy!",
-            expectedOutput: `[1, 2, 3, 1, 2, 3]\n[2 4 6]`,
-            stepByStep: [
-              "Bước 1: Với Python list, toán tử + nối hai danh sách thành danh sách dài gấp đôi: [1, 2, 3, 1, 2, 3].",
-              "Bước 2: Với NumPy ndarray (thiết kế cho tính toán số học), arr + arr cộng từng cặp phần tử tương ứng: [2 4 6]."
+            "title": "Kiểm tra .ndim từ 0-D đến 3-D và phép + trên ndarray",
+            "language": "python",
+            "code": "import numpy as np\na = np.array(42)\nb = np.array([[1, 2], [3, 4]])\nprint(a.ndim, b.ndim)\nprint(np.array([1, 2]) + np.array([3, 4]))",
+            "predictionPrompt": "a.ndim, b.ndim bằng mấy và phép + hai mảng NumPy ra gì?",
+            "expectedOutput": "0 2\n[4 6]",
+            "stepByStep": [
+              "a không có ngoặc vuông -> 0-D; b có 2 cấp ngoặc [[...]] -> 2-D.",
+              "Toán tử + trên ndarray cộng từng phần tử tương ứng -> [4 6] (không nối đuôi như list)."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Gọi arr.ndim() như một phương thức có dấu ngoặc tròn",
-            wrongCode: `arr = np.array([[1, 2], [3, 4]])\nprint(arr.ndim()) # TypeError: 'int' object is not callable`,
-            rightCode: `arr = np.array([[1, 2], [3, 4]])\nprint(arr.ndim)   # 2`,
-            why: "ndim là một thuộc tính (attribute) lưu số nguyên, không phải phương thức (method)."
+            "mistake": "Gọi arr.ndim() như một hàm",
+            "wrongCode": "print(arr.ndim())  # TypeError",
+            "rightCode": "print(arr.ndim)",
+            "why": "ndim là thuộc tính (attribute) lưu số nguyên chứ không phải phương thức."
           },
           {
-            mistake: "Truyền rời rạc nhiều danh sách vào np.array() mà quên bọc trong 1 list ngoài",
-            wrongCode: `arr = np.array([1, 2, 3], [4, 5, 6]) # TypeError!`,
-            rightCode: `arr = np.array([[1, 2, 3], [4, 5, 6]]) # Bọc thành 1 list chứa 2 hàng`,
-            why: "Đối số thứ hai của np.array(object, dtype=...) được hiểu là kiểu dữ liệu dtype chứ không phải hàng thứ hai!"
-          },
-          {
-            mistake: "Nhầm np.array(42) là mảng 1 chiều",
-            wrongCode: `# Nghĩ rằng mọi mảng NumPy ít nhất đều có 1 chiều`,
-            rightCode: `print(np.array(42).ndim)   # 0 (0-D scalar)\nprint(np.array([42]).ndim) # 1 (1-D array có 1 phần tử)`,
-            why: "Không có ngoặc vuông bao quanh thì 42 là mảng vô hướng 0 chiều (0-D); có một cặp [42] mới là 1-D."
+            "mistake": "Truyền rời rạc 2 hàng vào np.array() thiếu ngoặc ngoài",
+            "wrongCode": "np.array([1, 2], [3, 4])  # TypeError",
+            "rightCode": "np.array([[1, 2], [3, 4]])",
+            "why": "Các hàng của mảng 2-D phải bọc chung trong một list ngoài cùng."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec9-t6-ex1",
-            type: "mcq",
-            question: "Khái niệm khoa học máy tính nào giải thích lý do chính giúp mảng NumPy (`ndarray`) truy xuất và tính toán nhanh hơn nhiều so với Python `list`?",
-            code: "",
-            options: [
-              "Dynamic typing (kiểu dữ liệu động)",
-              "Locality of reference (lưu trữ tại một vùng nhớ liên tục)",
-              "Garbage collection (thu gom rác tự động)",
-              "Recursion (đệ quy tự gọi lại)"
+            "id": "lec9-t6-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Nạp thư viện NumPy với bí danh chuẩn `import numpy as np`. Hãy tạo mảng vô hướng 0-D `s = np.array(42)` và ma trận 2-D `m = np.array([[1, 2, 3], [4, 5, 6]])`, rồi in thuộc tính `.ndim` của cả hai mảng.",
+            "code": "",
+            "starterCode": "# Nạp numpy as np, tạo mảng 0-D s, mảng 2-D m và in s.ndim, m.ndim\n",
+            "checks": [
+              {
+                "label": "Nạp `import numpy as np` và khởi tạo đúng `s = np.array(42)` cùng ma trận 2-D `m`",
+                "mustMatchAny": [
+                  "import\\s+numpy\\s+as\\s+np[\\s\\S]*s\\s*=\\s*np\\.array\\s*\\(\\s*42\\s*\\)[\\s\\S]*m\\s*=\\s*np\\.array\\s*\\(\\s*\\[\\s*\\[\\s*1\\s*,\\s*2\\s*,\\s*3\\s*\\]\\s*,\\s*\\[\\s*4\\s*,\\s*5\\s*,\\s*6\\s*\\]\\s*\\]\\s*\\)"
+                ]
+              },
+              {
+                "label": "Truy cập đúng thuộc tính `s.ndim` và `m.ndim` (không có dấu ngoặc `()`)",
+                "mustMatchAny": [
+                  "s\\.ndim(?!\\s*\\()[\\s\\S]*m\\.ndim(?!\\s*\\()"
+                ]
+              }
             ],
-            correctIndex: 1,
-            hints: [
-              "Gợi ý 1: Nhớ lại cách các phần tử của `ndarray` nằm cạnh nhau liên tiếp trong RAM so với `list`.",
-              "Gợi ý 2: Tài liệu Lecture 9 trang 9 gọi hành vi lưu liên tục trong bộ nhớ này là gì?"
+            "sampleSolution": "import numpy as np\n\ns = np.array(42)\nm = np.array([[1, 2, 3], [4, 5, 6]])\nprint(s.ndim, m.ndim)",
+            "hints": [
+              "Gợi ý 1: Mảng 0-D truyền trực tiếp số `42` không có ngoặc vuông; mảng 2-D bọc danh sách các hàng trong một cặp ngoặc vuông ngoài `[[...], [...]]`.",
+              "Gợi ý 2: `.ndim` là thuộc tính số nguyên nên viết `s.ndim`, `m.ndim`."
             ],
-            explanation: "Các phần tử của `ndarray` nằm tại một vùng nhớ liên tục duy nhất — hành vi này gọi là **locality of reference**, kết hợp với lõi viết bằng C/C++ giúp CPU xử lý cực nhanh."
+            "explanation": "`s` là vô hướng 0 chiều (`s.ndim == 0`), còn `m` có 2 hàng 3 cột nên là mảng 2 chiều (`m.ndim == 2`)."
           },
           {
-            id: "lec9-t6-ex2",
-            type: "fill",
-            question: "Cho `arr = np.array([[[10, 20, 30]]])`. Giá trị của `arr.ndim` bằng bao nhiêu?",
-            code: `import numpy as np\narr = np.array([[[10, 20, 30]]])\nprint(arr.ndim)`,
-            acceptedAnswers: ["3"],
-            hints: [
-              "Gợi ý 1: Đếm số lượng dấu ngoặc vuông mở `[` liên tiếp ở đầu dữ liệu truyền vào `np.array(...)`.",
-              "Gợi ý 2: Dù mỗi chiều bên ngoài chỉ có 1 phần tử, `[[[ ... ]]]` vẫn có 3 cấp lồng nhau."
+            "id": "lec9-t6-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Nạp `import numpy as np` và tạo mảng **3 chiều** `tensor` gồm hai bảng 2-D: `[[1, 2], [3, 4]]` và `[[5, 6], [7, 8]]`. In ra `type(tensor)` và `tensor.ndim`.",
+            "code": "",
+            "starterCode": "import numpy as np\n# Tạo mảng 3-D tensor và in type(tensor), tensor.ndim\n",
+            "checks": [
+              {
+                "label": "Khởi tạo đúng mảng 3-D `tensor` với 3 cấp ngoặc vuông `[[[...]]]`",
+                "mustMatchAny": [
+                  "tensor\\s*=\\s*np\\.array\\s*\\(\\s*\\[\\s*\\[\\s*\\[\\s*1\\s*,\\s*2\\s*\\]\\s*,\\s*\\[\\s*3\\s*,\\s*4\\s*\\]\\s*\\]\\s*,\\s*\\[\\s*\\[\\s*5\\s*,\\s*6\\s*\\]\\s*,\\s*\\[\\s*7\\s*,\\s*8\\s*\\]\\s*\\]\\s*\\]\\s*\\)"
+                ]
+              },
+              {
+                "label": "In `type(tensor)` và `tensor.ndim`",
+                "mustMatchAny": [
+                  "type\\s*\\(\\s*tensor\\s*\\)[\\s\\S]*tensor\\.ndim(?!\\s*\\()",
+                  "tensor\\.ndim(?!\\s*\\()[\\s\\S]*type\\s*\\(\\s*tensor\\s*\\)"
+                ]
+              }
             ],
-            explanation: "`[[[10, 20, 30]]]` có 3 cấp danh sách lồng nhau (1 khối chứa 1 hàng gồm 3 cột), nên `arr.ndim` bằng `3`."
+            "sampleSolution": "import numpy as np\n\ntensor = np.array([[[1, 2], [3, 4]], [[5, 6], [7, 8]]])\nprint(type(tensor), tensor.ndim)",
+            "hints": [
+              "Gợi ý 1: Gói hai ma trận 2x2 vào trong một danh sách ngoài cùng `[matrix1, matrix2]` rồi truyền vào `np.array(...)`.",
+              "Gợi ý 2: Đếm ở đầu sẽ thấy 3 dấu ngoặc mở `[[[`, tương ứng `tensor.ndim == 3`."
+            ],
+            "explanation": "`type(tensor)` in ra `<class 'numpy.ndarray'>` và `tensor.ndim` in ra `3`."
           }
         ]
       },
       {
-        id: "lec9-t7",
-        title: "7. Truy cập Phần tử Mảng Đa chiều & Ghép / Xếp chồng Mảng (concatenate vs stack)",
-        theoryHtml: `
-          <h4>7.1. Truy cập phần tử (Array Indexing) từ 1-D đến 3-D</h4>
-          <p>Chỉ số của NumPy bắt đầu từ <code>0</code> (và hỗ trợ chỉ số âm đếm từ cuối giống <code>list</code>), nhưng với mảng nhiều chiều ta dùng <strong>các chỉ số ngăn cách bởi dấu phẩy</strong> trong một cặp ngoặc vuông:</p>
-          <ul>
-            <li><strong>2-D Array</strong>: <code>matrix[row, col]</code> &mdash; chỉ số đầu chọn <em>hàng</em>, chỉ số hai chọn <em>cột</em>. Ví dụ hàng thứ 2, cột thứ 1 là <code>matrix[1, 0]</code>; phần tử cuối cùng của hàng thứ 2 là <code>matrix[1, -1]</code>.</li>
-            <li><strong>3-D Array</strong>: <code>arr[block, row, col]</code> &mdash; đọc bóc tách từng cấp từ ngoài vào trong: chọn <em>bảng 2-D</em> thứ mấy &rarr; chọn <em>hàng</em> trong bảng đó &rarr; chọn <em>phần tử</em> trong hàng.</li>
-          </ul>
-          <h4>7.2. Phân biệt Ghép (<code>concatenate</code>) và Xếp chồng (<code>stack</code>, <code>hstack</code>, <code>vstack</code>, <code>dstack</code>)</h4>
-          <p><strong>Quy tắc sống còn</strong>: Luôn truyền các mảng cần ghép dưới dạng một cặp tuple/sequence như <code>((a, b))</code>!</p>
-          <table>
-            <thead>
-              <tr>
-                <th>Hàm NumPy</th>
-                <th>Cơ chế trục (Axis)</th>
-                <th>Ví dụ với 1-D <code>a = [1, 2, 3], b = [4, 5, 6]</code></th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><code>np.concatenate((a, b), axis=0)</code></td><td>Nối dọc theo <strong>trục ĐÃ CÓ</strong> (mặc định <code>axis=0</code>). Với 2-D: <code>axis=0</code> nối thêm hàng dọc xuống dưới; <code>axis=1</code> ghép ngang thêm cột.</td><td><code>[1 2 3 4 5 6]</code> (giữ nguyên 1-D)</td></tr>
-              <tr><td><code>np.stack((a, b), axis=0)</code></td><td>Xếp chồng dọc theo một <strong>trục MỚI</strong> (tăng <code>.ndim</code> thêm 1!).</td><td><code>[[1 2 3], [4 5 6]]</code> (tạo 2-D shape <code>(2, 3)</code>)</td></tr>
-              <tr><td><code>np.stack((a, b), axis=1)</code></td><td>Ghép cặp tương ứng dọc theo trục mới số 1.</td><td><code>[[1 4], [2 5], [3 6]]</code> (tạo 2-D shape <code>(3, 2)</code>)</td></tr>
-              <tr><td><code>np.hstack((a, b))</code></td><td>Horizontal stack (nối ngang nối tiếp theo hàng).</td><td><code>[1 2 3 4 5 6]</code> (1-D)</td></tr>
-              <tr><td><code>np.vstack((a, b))</code></td><td>Vertical stack (xếp dọc thành các hàng chồng lên nhau).</td><td><code>[[1 2 3], [4 5 6]]</code> (2-D)</td></tr>
-              <tr><td><code>np.dstack((a, b))</code></td><td>Depth stack (xếp theo chiều sâu/cao thứ 3).</td><td><code>[[[1 4], [2 5], [3 6]]]</code> (tạo mảng <strong>3-D</strong>!)</td></tr>
-            </tbody>
-          </table>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Đừng học vẹt `axis=0` với `axis=1`! Với bảng 2-D `(rows, cols)`, trục `0` là hướng đi xuyên qua các HÀNG (nên `axis=0` chồng thêm hàng xuống dưới), còn trục `1` là hướng đi ngang qua các CỘT (nên `axis=1` ghép thêm cột sang bên cạnh)!",
-        examples: [
+        "id": "lec9-t7",
+        "title": "7. Indexing Mảng Đa chiều & Ghép / Xếp chồng (concatenate vs stack)",
+        "theoryHtml": "<p><strong>Indexing</strong> (bắt đầu từ <code>0</code>, hỗ trợ chỉ số âm): 2-D dùng <code>arr[row, col]</code>; 3-D dùng <code>arr[block, row, col]</code> (đọc từng lớp từ ngoài vào trong).</p>\n<table><thead><tr><th>Hàm (nhớ cặp ngoặc <code>((a, b))</code>)</th><th>Cơ chế trục</th><th>Ví dụ 1-D <code>[1,2]</code> &amp; <code>[3,4]</code></th></tr></thead><tbody>\n<tr><td><code>np.concatenate((a, b), axis=0)</code></td><td>Nối dọc <strong>trục có sẵn</strong> (2-D: <code>axis=0</code> thêm hàng, <code>axis=1</code> thêm cột).</td><td><code>[1 2 3 4]</code> (1-D)</td></tr>\n<tr><td><code>np.stack((a, b), axis=0/1)</code></td><td>Xếp dọc <strong>trục MỚI</strong> (tăng <code>.ndim</code> thêm 1).</td><td><code>axis=1</code> &rarr; <code>[[1,3],[2,4]]</code> (2-D)</td></tr>\n<tr><td><code>np.hstack((a, b))</code> / <code>vstack</code></td><td>Nối ngang (1-D) / Xếp dọc thành nhiều hàng (2-D).</td><td><code>hstack</code>: 1-D; <code>vstack</code>: 2-D</td></tr>\n<tr><td><code>np.dstack((a, b))</code></td><td>Xếp theo chiều sâu (tạo mảng <strong>3-D</strong>).</td><td><code>[[[1,3],[2,4]]]</code> (3-D)</td></tr>\n</tbody></table>",
+        "tutorTip": "Với mảng 2-D, axis=0 chồng thêm hàng dọc xuống dưới, còn axis=1 ghép thêm cột ngang sang bên cạnh.",
+        "examples": [
           {
-            title: "Đọc chỉ số mảng 3 chiều từng lớp một (Trang 12 Lecture 9)",
-            language: "python",
-            code: `import numpy as np\n\narr = np.array([\n    [[1, 2, 3], [4, 5, 6]],\n    [[7, 8, 9], [10, 11, 12]]\n])\nprint(arr.ndim)\nprint(arr[0, 1, 2])\nprint(arr[1, 0, -1])`,
-            predictionPrompt: "Áp dụng quy tắc 3 bước (khối -> hàng -> cột) để tìm arr[0, 1, 2] và arr[1, 0, -1].",
-            expectedOutput: `3\n6\n9`,
-            stepByStep: [
-              "Bước 1: arr gồm 2 khối 2-D nên arr.ndim = 3.",
-              "Bước 2: Tính arr[0, 1, 2]: chỉ số 0 chọn khối đầu [[1,2,3],[4,5,6]] -> chỉ số 1 chọn hàng thứ hai [4,5,6] -> chỉ số 2 chọn phần tử thứ ba là 6.",
-              "Bước 3: Tính arr[1, 0, -1]: chỉ số 1 chọn khối hai [[7,8,9],[10,11,12]] -> chỉ số 0 chọn hàng đầu [7,8,9] -> chỉ số -1 chọn phần tử cuối là 9."
-            ]
-          },
-          {
-            title: "Đối chiếu concatenate(axis=1) trên mảng 2-D và stack(axis=1) trên mảng 1-D",
-            language: "python",
-            code: `import numpy as np\n\nm1 = np.array([[1, 2], [3, 4]])\nm2 = np.array([[5, 6], [7, 8]])\nprint("concat axis=1:\\n", np.concatenate((m1, m2), axis=1))\n\nv1 = np.array([1, 2, 3])\nv2 = np.array([4, 5, 6])\nprint("stack axis=1:\\n", np.stack((v1, v2), axis=1))`,
-            predictionPrompt: "Hình dung số hàng và số cột của kết quả ở mỗi phép ghép!",
-            expectedOutput: `concat axis=1:\n [[1 2 5 6]\n [3 4 7 8]]\nstack axis=1:\n [[1 4]\n [2 5]\n [3 6]]`,
-            stepByStep: [
-              "Bước 1: m1 và m2 đều là ma trận 2x2. concatenate(..., axis=1) ghép ngang cạnh nhau theo cột -> ma trận 2 hàng 4 cột: hàng đầu [1 2 5 6], hàng hai [3 4 7 8].",
-              "Bước 2: v1 và v2 là mảng 1-D dài 3. np.stack((v1, v2), axis=1) tạo trục mới để ghép từng cặp phần tử cùng vị trí -> 3 hàng 2 cột: [1,4], [2,5], [3,6]."
+            "title": "Indexing 3-D và concatenate(axis=1) vs stack(axis=1)",
+            "language": "python",
+            "code": "import numpy as np\narr = np.array([[[1, 2, 3], [4, 5, 6]], [[7, 8, 9], [10, 11, 12]]])\nprint(arr[0, 1, 2])\na, b = np.array([1, 2]), np.array([3, 4])\nprint(np.vstack((a, b)).ndim, np.dstack((a, b)).ndim)",
+            "predictionPrompt": "Tìm giá trị arr[0, 1, 2] và số chiều của vstack vs dstack.",
+            "expectedOutput": "6\n2 3",
+            "stepByStep": [
+              "arr[0, 1, 2]: khối 0 -> hàng 1 ([4,5,6]) -> phần tử 2 là 6.",
+              "vstack xếp 2 mảng 1-D thành ma trận 2-D (ndim=2).",
+              "dstack xếp theo chiều sâu tạo mảng 3-D (ndim=3)."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Nhầm thứ tự 'hàng thứ 2, cột thứ 1' thành arr[2, 1] thay vì arr[1, 0]",
-            wrongCode: `arr = np.array([[1, 2], [3, 4]])\n# Đề hỏi: second row, first column -> viết nhầm arr[2, 1] (IndexError!)`,
-            rightCode: `arr = np.array([[1, 2], [3, 4]])\nprint(arr[1, 0]) # Hàng thứ 2 có index 1, cột thứ 1 có index 0 -> kết quả 3`,
-            why: "Giống list, cả chỉ số hàng lẫn chỉ số cột trong NumPy đều bắt đầu từ 0 (Câu 22 đề mẫu ICT1.001!)."
+            "mistake": "Quên cặp ngoặc tuple bao quanh (a, b) trong concatenate/vstack",
+            "wrongCode": "np.concatenate(a, b)  # TypeError",
+            "rightCode": "np.concatenate((a, b))",
+            "why": "Đối số đầu tiên của concatenate/stack phải là một tuple chứa các mảng."
           },
           {
-            mistake: "Quên cặp ngoặc bao danh sách mảng trong concatenate / vstack / hstack",
-            wrongCode: `np.concatenate(a, b) # TypeError: 'ndarray' object cannot be interpreted as an integer`,
-            rightCode: `np.concatenate((a, b))`,
-            why: "Đối số thứ hai của np.concatenate(arrays, axis=0) là trục `axis`, nên `a` và `b` bắt buộc phải gói chung thành một tuple `(a, b)` ở đối số đầu tiên."
-          },
-          {
-            mistake: "Nhầm hstack và vstack trên hai mảng 1-D",
-            wrongCode: `# Tưởng hstack((a, b)) tạo bảng 2 hàng`,
-            rightCode: `np.hstack((a, b)) # Nối ngang thành 1 hàng [1 2 3 4 5 6] (1-D)\nnp.vstack((a, b)) # Xếp dọc thành 2 hàng [[1 2 3], [4 5 6]] (2-D)`,
-            why: "v trong vstack là vertical (xếp chồng dọc thành nhiều hàng), còn h trong hstack là horizontal (nối đuôi nhau trên một hàng ngang)."
+            "mistake": "Đếm hàng/cột từ 1 thay vì 0 (hàng 2 cột 1 viết arr[2, 1])",
+            "wrongCode": "arr[2, 1]  # IndexError trên mảng 2x2!",
+            "rightCode": "arr[1, 0]  # Hàng thứ 2 (1), cột thứ 1 (0)",
+            "why": "Mọi chiều của NumPy đều đánh chỉ số bắt đầu từ 0."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec9-t7-ex1",
-            type: "mcq",
-            question: "Cho `a = np.array([1, 2])` và `b = np.array([3, 4])`. Hàm nào dưới đây tạo ra một mảng **3 chiều** (`ndim == 3`)?",
-            code: "",
-            options: [
-              "np.concatenate((a, b))",
-              "np.hstack((a, b))",
-              "np.vstack((a, b))",
-              "np.dstack((a, b))"
+            "id": "lec9-t7-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Chuẩn Câu 22 Đề mẫu ICT1.001: Nạp `import numpy as np`, tạo mảng 2-D `arr` gồm hai hàng `[1, 2]` và `[3, 4]`. Hãy in ra giá trị ở **hàng thứ hai, cột thứ nhất** bằng cú pháp `[row, col]`, và giá trị **cuối cùng của hàng thứ nhất** bằng chỉ số âm.",
+            "code": "",
+            "starterCode": "import numpy as np\n# Tạo mảng 2-D arr, rồi in phần tử (hàng 2, cột 1) và phần tử cuối của hàng 1\n",
+            "checks": [
+              {
+                "label": "Tạo đúng mảng 2-D `arr = np.array([[1, 2], [3, 4]])`",
+                "mustMatchAny": [
+                  "arr\\s*=\\s*np\\.array\\s*\\(\\s*\\[\\s*\\[\\s*1\\s*,\\s*2\\s*\\]\\s*,\\s*\\[\\s*3\\s*,\\s*4\\s*\\]\\s*\\]\\s*\\)"
+                ]
+              },
+              {
+                "label": "Truy cập đúng `arr[1, 0]` (hàng 2, cột 1) và `arr[0, -1]` (cuối hàng 1)",
+                "mustMatchAny": [
+                  "arr\\s*\\[\\s*1\\s*,\\s*0\\s*\\][\\s\\S]*arr\\s*\\[\\s*0\\s*,\\s*-1\\s*\\]"
+                ]
+              }
             ],
-            correctIndex: 3,
-            hints: [
-              "Gợi ý 1: `concatenate` và `hstack` giữ nguyên mảng 1-D; `vstack` tạo mảng 2-D.",
-              "Gợi ý 2: Chữ `d` trong `dstack` viết tắt cho *depth* (chiều sâu — chiều thứ 3)."
+            "sampleSolution": "import numpy as np\n\narr = np.array([[1, 2], [3, 4]])\nprint(arr[1, 0])\nprint(arr[0, -1])",
+            "hints": [
+              "Gợi ý 1: Vì chỉ số bắt đầu từ `0`, hàng thứ hai có `row = 1` và cột thứ nhất có `col = 0` -> `arr[1, 0]`.",
+              "Gợi ý 2: Hàng thứ nhất có `row = 0`, phần tử cuối cùng dùng chỉ số cột âm `-1` -> `arr[0, -1]`."
             ],
-            explanation: "`np.dstack((a, b))` xếp chồng theo chiều sâu (chiều thứ 3), tạo ra mảng `[[[1, 3], [2, 4]]]` có `ndim == 3`."
+            "explanation": "`arr[1, 0]` lấy phần tử `3` (hàng 2, cột 1), còn `arr[0, -1]` lấy phần tử `2` (cuối hàng 1)."
           },
           {
-            id: "lec9-t7-ex2",
-            type: "fill",
-            question: "Cho `m = np.array([[10, 20, 30], [40, 50, 60]])`. Lệnh `print(m[1, -2])` in ra số nào?",
-            code: `import numpy as np\nm = np.array([[10, 20, 30], [40, 50, 60]])\nprint(m[1, -2])`,
-            acceptedAnswers: ["50"],
-            hints: [
-              "Gợi ý 1: Chỉ số hàng `1` chọn hàng thứ hai `[40, 50, 60]`.",
-              "Gợi ý 2: Trong hàng `[40, 50, 60]`, chỉ số `-1` là `60`, vậy `-2` là phần tử kế cuối!"
+            "id": "lec9-t7-ex2",
+            "type": "code",
+            "language": "python",
+            "question": "Cho hai mảng 1-D `a = np.array([1, 2, 3])` và `b = np.array([4, 5, 6])`. Hãy: (1) xếp dọc `a` và `b` thành ma trận 2 hàng `mat` bằng `np.vstack(...)`, và (2) ghép hai ma trận `mat` cạnh nhau theo chiều cột bằng `np.concatenate(..., axis=1)` rồi in kết quả.",
+            "code": "",
+            "starterCode": "import numpy as np\na = np.array([1, 2, 3])\nb = np.array([4, 5, 6])\n# 1. Tạo mat bằng np.vstack  2. Ghép ngang 2 ma trận mat theo axis=1 và in ra\n",
+            "checks": [
+              {
+                "label": "Xếp dọc thành ma trận 2-D bằng `mat = np.vstack((a, b))` (đúng cặp ngoặc tuple)",
+                "mustMatchAny": [
+                  "mat\\s*=\\s*np\\.vstack\\s*\\(\\s*[\\[(]\\s*a\\s*,\\s*b\\s*[\\])]\\s*\\)"
+                ]
+              },
+              {
+                "label": "Ghép ngang theo cột bằng `np.concatenate((mat, mat), axis=1)` và in ra",
+                "mustMatchAny": [
+                  "np\\.concatenate\\s*\\(\\s*[\\[(]\\s*mat\\s*,\\s*mat\\s*[\\])]\\s*,\\s*axis\\s*=\\s*1\\s*\\)"
+                ]
+              }
             ],
-            explanation: "Hàng index `1` là `[40, 50, 60]`, cột index `-2` (kế cuối) trong hàng đó là `50`."
+            "sampleSolution": "import numpy as np\n\na = np.array([1, 2, 3])\nb = np.array([4, 5, 6])\nmat = np.vstack((a, b))\nwide = np.concatenate((mat, mat), axis=1)\nprint(wide)",
+            "hints": [
+              "Gợi ý 1: Cả `vstack` lẫn `concatenate` đều nhận đối số đầu tiên là một tuple chứa các mảng: `((a, b))` và `((mat, mat))`.",
+              "Gợi ý 2: Với mảng 2-D, `axis=1` ghép thêm cột sang bên cạnh tạo ma trận `2 x 6`."
+            ],
+            "explanation": "`np.vstack((a, b))` tạo ma trận `2 x 3` `[[1, 2, 3], [4, 5, 6]]`; sau đó `np.concatenate((mat, mat), axis=1)` nối ngang theo cột thành ma trận `2 x 6`."
           }
         ]
       },
       {
-        id: "lec9-t8",
-        title: "8. Trực quan hóa Dữ liệu với Matplotlib (plot, fmt, scatter, bar/barh, hist, pie, subplot)",
-        theoryHtml: `
-          <h4>8.1. Giao diện <code>pyplot</code>, Đường biểu diễn <code>plot()</code> &amp; Chuỗi định dạng <code>fmt</code></h4>
-          <p>Matplotlib (do John D. Hunter sáng lập) thường được nạp qua module con <code>pyplot</code> với bí danh chuẩn <code>import matplotlib.pyplot as plt</code> và kết thúc bằng <code>plt.show()</code> để hiển thị hình:</p>
-          <ul>
-            <li><code>plt.plot(x, y)</code>: Vẽ đường nối qua các điểm có tọa độ tương ứng từ hai mảng cùng độ dài. Nếu <strong>chỉ truyền 1 mảng</strong> <code>plt.plot(ypoints)</code>, trục <code>x</code> tự động mặc định là <code>0, 1, 2, ...</code>!</li>
-            <li><strong>Markers &amp; Kích thước</strong>: Tham số <code>marker='o'</code> (tròn), <code>'*'</code> (sao), <code>'.'</code> (chấm), <code>'x'</code>/<code>'X'</code>, <code>'+'</code>/<code>'P'</code>, <code>'s'</code> (vuông), <code>'D'</code>/<code>'d'</code> (thoi), <code>'^'</code>/<code>'v'</code>/<code>'&lt;'</code>/<code>'&gt;'</code> (tam giác). Đổi cỡ điểm bằng <code>markersize=20</code> hoặc viết tắt <strong><code>ms=20</code></strong>.</li>
-            <li><strong>Chuỗi viết tắt <code>fmt</code> theo cú pháp <code>'marker|line|color'</code></strong>: Ví dụ <code>plt.plot(y, 'o:r')</code> vẽ điểm tròn (<code>o</code>), đường chấm (<code>:</code>), màu đỏ (<code>r</code>).
-              <ul>
-                <li><strong>4 mã kiểu đường (line)</strong>: <code>'-'</code> (nét liền - solid), <code>':'</code> (chấm - dotted), <code>'--'</code> (nét đứt - dashed), <code>'-.'</code> (gạch chấm - dash-dot).</li>
-                <li><strong>8 mã màu ngắn (color)</strong>: <code>'r'</code> (đỏ), <code>'g'</code> (lục), <code>'b'</code> (lam), <code>'c'</code> (cyan), <code>'m'</code> (magenta), <code>'y'</code> (vàng), <strong><code>'k'</code> (đen - black!)</strong>, <code>'w'</code> (trắng).</li>
-              </ul>
-            </li>
-          </ul>
-          <h4>8.2. Chọn đúng loại Biểu đồ cho câu hỏi tình huống (Trọng tâm đề thi!)</h4>
-          <table>
-            <thead>
-              <tr>
-                <th>Loại biểu đồ</th>
-                <th>Hàm gọi chính</th>
-                <th>Khi nào sử dụng tốt nhất?</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr><td><strong>Line plot</strong></td><td><code>plt.plot(x, y)</code></td><td>Thể hiện sự thay đổi hoặc <strong>xu hướng (trend)</strong> theo trục x có thứ tự (như thời gian).</td></tr>
-              <tr><td><strong>Scatter plot</strong></td><td><code>plt.scatter(x, y, color=...)</code></td><td>Kiểm tra <strong>mối tương quan / quan hệ</strong> giữa hai biến số (mỗi quan sát là 1 chấm).</td></tr>
-              <tr><td><strong>Bar / Horizontal bar</strong></td><td><code>plt.bar(cat, val, width=...)</code><br/><code>plt.barh(cat, val)</code></td><td>So sánh giá trị giữa các <strong>nhóm / danh mục rời rạc</strong> (categories A, B, C...).</td></tr>
-              <tr><td><strong>Histogram</strong></td><td><code>plt.hist(scores)</code></td><td>Hiển thị <strong>phân phối tần suất (frequency distribution)</strong> của 1 mảng số chia theo các khoảng (bins).</td></tr>
-              <tr><td><strong>Pie chart</strong></td><td><code>plt.pie(values, labels=...)</code></td><td>Thể hiện <strong>tỷ trọng từng phần trong một tổng thể</strong> khi số nhóm ít.</td></tr>
-            </tbody>
-          </table>
-          <h4>8.3. Chia lưới nhiều biểu đồ bằng <code>plt.subplot(rows, columns, index)</code></h4>
-          <p><code>plt.subplot(rows, cols, index)</code> chia một hình lớn (figure) thành lưới <code>rows &times; cols</code> và chọn ô thứ <code>index</code> cho lệnh vẽ ngay bên dưới nó:</p>
-          <ul>
-            <li><strong>CẢNH BÁO BẪY SỐ 1</strong>: Khác với index <code>0</code> của Python, <strong><code>index</code> trong <code>subplot()</code> BẮT ĐẦU TỪ <code>1</code>!</strong></li>
-            <li><code>plt.subplot(1, 2, 1)</code> và <code>plt.subplot(1, 2, 2)</code>: 1 hàng, 2 cột &rarr; 2 biểu đồ nằm <strong>cạnh nhau ngang hàng (side-by-side)</strong>.</li>
-            <li><code>plt.subplot(2, 1, 1)</code> và <code>plt.subplot(2, 1, 2)</code>: 2 hàng, 1 cột &rarr; 2 biểu đồ nằm <strong>chồng lên nhau theo chiều dọc (on top of each other)</strong>.</li>
-          </ul>
-        `,
-        tutorTip: "Mẹo Gia sư 1-1: Đề thi cực hay hỏi phân biệt `hist()` và `bar()`! Hãy nhớ: có chữ A, B, C (danh mục rời rạc, 2 mảng tên & giá trị) -> dùng `plt.bar(categories, values)`; còn chỉ có 1 mảng điểm số liên tục muốn xem phổ điểm rơi vào khoảng nào nhiều nhất -> dùng `plt.hist(scores)`! Và nhớ mã màu Đen là `'k'` (blacK) vì `'b'` đã dành cho Blue!",
-        examples: [
+        "id": "lec9-t8",
+        "title": "8. Matplotlib (plot, fmt, scatter, bar, hist, pie & subplot)",
+        "theoryHtml": "<p>Nạp chuẩn <code>import matplotlib.pyplot as plt</code> và hiển thị bằng <code>plt.show()</code>. Nếu <code>plt.plot(y)</code> chỉ có 1 mảng, trục <code>x</code> mặc định là <code>0, 1, 2...</code>. Chuỗi tắt <code>fmt = 'marker|line|color'</code> (vd <code>'o:r'</code> = tròn, chấm, đỏ; đường <code>- : -- -.</code>; màu <code>r g b c m y k w</code> — <strong><code>'k'</code> là đen</strong>; cỡ điểm <code>ms=20</code>).</p>\n<table><thead><tr><th>Hàm vẽ</th><th>Mục đích sử dụng chuẩn đề thi</th></tr></thead><tbody>\n<tr><td><code>plt.plot(x, y)</code></td><td>Xu hướng (trend) theo trục x có thứ tự (thời gian).</td></tr>\n<tr><td><code>plt.scatter(x, y)</code></td><td>Mối tương quan giữa <strong>2 biến số</strong> (cùng độ dài).</td></tr>\n<tr><td><code>plt.bar()</code> / <code>barh()</code></td><td>So sánh giữa các <strong>danh mục rời rạc</strong> (A, B, C).</td></tr>\n<tr><td><code>plt.hist(scores)</code></td><td><strong>Phân phối tần suất</strong> của 1 mảng số theo khoảng (bins).</td></tr>\n<tr><td><code>plt.pie(y, labels=...)</code></td><td>Tỷ trọng các phần trong một tổng thể.</td></tr>\n</tbody></table>\n<ul><li><strong><code>plt.subplot(rows, cols, index)</code></strong>: chia lưới nhiều hình — <strong><code>index</code> BẮT ĐẦU TỪ <code>1</code></strong> (<code>(1,2,1)</code> xếp ngang, <code>(2,1,1)</code> xếp dọc).</li></ul>",
+        "tutorTip": "Phân biệt nhanh: bar() so sánh danh mục A/B/C (2 mảng), hist() đo tần suất khoảng số (1 mảng), và subplot() đánh số từ 1!",
+        "examples": [
           {
-            title: "Giải mã fmt 's--k' và vẽ 2 biểu đồ chồng lên nhau bằng subplot()",
-            language: "python",
-            code: `import matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.array([0, 1, 2, 3])\ny1 = np.array([3, 8, 1, 10])\ny2 = np.array([10, 20, 30, 40])\n\nplt.subplot(2, 1, 1)\nplt.plot(x, y1, 's--k', ms=8)\n\nplt.subplot(2, 1, 2)\nplt.bar(["A", "B", "C", "D"], y2, color="red", width=0.4)\n\nplt.show()`,
-            predictionPrompt: "Hãy mô tả bố cục 2 biểu đồ (ngang hay dọc?) và kiểu dáng đường vẽ ở ô thứ nhất!",
-            expectedOutput: `Hình gồm 2 hàng, 1 cột (2 biểu đồ xếp chồng theo chiều dọc):\n- Ô trên (subplot 2,1,1): Đường gấp khúc nét đứt (--), màu đen (k), đánh dấu điểm hình vuông (s) cỡ 8.\n- Ô dưới (subplot 2,1,2): Biểu đồ cột đứng màu đỏ cho 4 nhóm A, B, C, D với độ rộng cột 0.4.`,
-            stepByStep: [
-              "Bước 1: plt.subplot(2, 1, 1) chia lưới 2 hàng x 1 cột và chọn ô số 1 (phía trên).",
-              "Bước 2: Chuỗi fmt 's--k' tách thành: marker 's' (square - vuông), line '--' (dashed - nét đứt), color 'k' (black - đen); ms=8 đặt kích thước điểm.",
-              "Bước 3: plt.subplot(2, 1, 2) chọn ô số 2 (phía dưới) và vẽ biểu đồ cột đứng plt.bar().",
-              "Bước 4: plt.show() xuất toàn bộ figure gồm cả 2 biểu đồ ra màn hình."
-            ]
-          },
-          {
-            title: "Phân biệt Histogram (1 mảng dữ liệu số) và Pie Chart (có labels)",
-            language: "python",
-            code: `import matplotlib.pyplot as plt\nimport numpy as np\n\nscores = np.array([55, 60, 62, 70, 71, 72, 80, 85, 90])\nplt.hist(scores)\nplt.show()\n\nshares = np.array([35, 25, 25, 15])\nnames = ["Apples", "Bananas", "Cherries", "Dates"]\nplt.pie(shares, labels=names)\nplt.show()`,
-            predictionPrompt: "Vì sao plt.hist(scores) chỉ nhận 1 mảng trong khi plt.pie() dùng thêm tham số labels?",
-            expectedOutput: `- plt.hist(scores) tự chia miền giá trị số của scores thành các khoảng (bins) và đếm tần suất xuất hiện trong mỗi khoảng.\n- plt.pie(shares, labels=names) chia hình tròn theo tỷ lệ phần trăm từng giá trị trong shares và gắn tên tương ứng từ names.`,
-            stepByStep: [
-              "Bước 1: Histogram đo phân phối tần suất của một biến số liên tục nên chỉ cần truyền mảng số `scores`.",
-              "Bước 2: Pie chart biểu diễn tỷ trọng các phần của một tổng thể, với `labels=names` cung cấp đúng 1 nhãn cho mỗi miếng bánh."
+            "title": "Giải mã fmt và chia lưới subplot(2, 1, index)",
+            "language": "python",
+            "code": "import matplotlib.pyplot as plt\nimport numpy as np\nx = np.array([1, 2, 3])\nplt.subplot(2, 1, 1)\nplt.plot(x, [2, 5, 3], \"s--k\", ms=8)\nplt.subplot(2, 1, 2)\nplt.bar([\"A\", \"B\", \"C\"], [2, 5, 3], color=\"red\")\nplt.show()",
+            "predictionPrompt": "Mô tả bố cục 2 hình (ngang/dọc) và kiểu đường \"s--k\".",
+            "expectedOutput": "2 hàng x 1 cột (xếp dọc):\n- Ô trên (1): điểm vuông (s), nét đứt (--), màu đen (k), cỡ 8.\n- Ô dưới (2): biểu đồ cột đứng màu đỏ cho A, B, C.",
+            "stepByStep": [
+              "subplot(2, 1, 1) chia 2 hàng 1 cột và vẽ ô trên cùng (index 1).",
+              "\"s--k\" = marker vuông s, đường nét đứt --, màu đen k; ms=8 đặt cỡ điểm.",
+              "subplot(2, 1, 2) chọn ô dưới vẽ plt.bar(), rồi plt.show() hiển thị."
             ]
           }
         ],
-        commonMistakes: [
+        "commonMistakes": [
           {
-            mistake: "Truyền chỉ số thứ 3 bằng 0 trong plt.subplot(1, 2, 0)",
-            wrongCode: `plt.subplot(1, 2, 0) # ValueError: num must be an integer with 1 <= num <= 2, not 0`,
-            rightCode: `plt.subplot(1, 2, 1) # Ô đầu tiên bắt đầu từ 1!`,
-            why: "Quy ước của subplot(rows, cols, index) kế thừa từ MATLAB nên index luôn đếm từ 1 đến rows * cols."
+            "mistake": "Truyền index = 0 vào plt.subplot(1, 2, 0)",
+            "wrongCode": "plt.subplot(1, 2, 0)  # ValueError!",
+            "rightCode": "plt.subplot(1, 2, 1)",
+            "why": "Khác với Python indexing, subplot() bắt đầu đếm từ 1."
           },
           {
-            mistake: "Nhầm lẫn giữa plt.hist() và plt.bar() hoặc nhầm mã màu đen 'b' vs 'k'",
-            wrongCode: `# Muốn vẽ biểu đồ cột cho danh mục A, B, C lại gọi plt.hist([\"A\",\"B\",\"C\"], [2,5,3])\n# Hoặc muốn màu đen lại viết 'o-b' (ra màu xanh dương Blue!)`,
-            rightCode: `plt.bar([\"A\", \"B\", \"C\"], [2, 5, 3])\nplt.plot(x, y, 'o-k') # 'k' mới là màu đen (Black)`,
-            why: "bar() so sánh giá trị giữa các danh mục rời rạc, còn hist() thống kê tần suất theo khoảng số; mã 'b' là blue, 'k' mới là black."
-          },
-          {
-            mistake: "Truyền hai mảng x và y có độ dài lệch nhau vào plot() hoặc scatter()",
-            wrongCode: `x = np.array([1, 2, 3])\ny = np.array([4, 5])\nplt.scatter(x, y) # ValueError: x and y must be the same size`,
-            rightCode: `x = np.array([1, 2, 3])\ny = np.array([4, 5, 6])\nplt.scatter(x, y)`,
-            why: "Mỗi điểm trên mặt phẳng Oxy cần đủ 1 hoành độ x và 1 tung độ y tương ứng, nên hai mảng bắt buộc có cùng số phần tử."
+            "mistake": "Nhầm plt.hist() với plt.bar() hoặc mã màu đen \"b\" với \"k\"",
+            "wrongCode": "plt.hist([\"A\", \"B\"], [4, 7])  # Sai loại biểu đồ!",
+            "rightCode": "plt.bar([\"A\", \"B\"], [4, 7])   # Danh mục dùng bar; màu đen là \"k\"",
+            "why": "bar() so sánh nhóm rời rạc còn hist() thống kê tần suất 1 mảng số; \"b\" là blue, \"k\" mới là black."
           }
         ],
-        miniExercises: [
+        "miniExercises": [
           {
-            id: "lec9-t8-ex1",
-            type: "mcq",
-            question: "Lệnh `plt.plot(x, y, '*:g', ms=12)` sẽ vẽ đường biểu diễn như thế nào?",
-            code: "",
-            options: [
-              "Điểm đánh dấu hình ngôi sao, đường chấm (dotted), màu xanh lá, kích thước điểm 12",
-              "Điểm đánh dấu hình tròn, đường nét đứt (dashed), màu xám, kích thước điểm 12",
-              "Điểm đánh dấu hình ngôi sao, đường nét đứt (dashed), màu xanh dương, kích thước 12",
-              "Báo lỗi vì không được dùng đồng thời chuỗi fmt và tham số ms"
+            "id": "lec9-t8-ex1",
+            "type": "code",
+            "language": "python",
+            "question": "Cho `x = np.array([1, 2, 3, 4])` và `y = np.array([2, 5, 3, 8])`. Hãy gọi `plt.plot(...)` với chuỗi định dạng tắt `fmt` cho **điểm đánh dấu hình tròn, đường chấm (dotted), màu đỏ (`'o:r'`)** cùng kích thước điểm `ms=10`, rồi gọi `plt.show()`.",
+            "code": "",
+            "starterCode": "import matplotlib.pyplot as plt\nimport numpy as np\nx = np.array([1, 2, 3, 4])\ny = np.array([2, 5, 3, 8])\n# Vẽ đường biểu diễn với fmt 'o:r', ms=10 và hiển thị biểu đồ\n",
+            "checks": [
+              {
+                "label": "Gọi `plt.plot(x, y, 'o:r', ms=10)` (hoặc `markersize=10`)",
+                "mustMatchAny": [
+                  "plt\\.plot\\s*\\(\\s*x\\s*,\\s*y\\s*,\\s*['\"]o:r['\"]\\s*,\\s*(ms|markersize)\\s*=\\s*10\\s*\\)"
+                ]
+              },
+              {
+                "label": "Gọi `plt.show()` ở cuối để hiển thị biểu đồ",
+                "mustMatchAny": [
+                  "plt\\.show\\s*\\(\\s*\\)"
+                ]
+              }
             ],
-            correctIndex: 0,
-            hints: [
-              "Gợi ý 1: Tách chuỗi `fmt` `'*:g'` theo cấu trúc `marker | line | color`.",
-              "Gợi ý 2: `'*'` là star, `':'` là dotted line (đường chấm), `'g'` là green, và `ms` là viết tắt của `markersize`."
+            "sampleSolution": "import matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.array([1, 2, 3, 4])\ny = np.array([2, 5, 3, 8])\nplt.plot(x, y, 'o:r', ms=10)\nplt.show()",
+            "hints": [
+              "Gợi ý 1: Cấu trúc chuỗi `fmt` là `marker|line|color`: tròn là `o`, đường chấm là `:`, màu đỏ là `r` -> `'o:r'`.",
+              "Gợi ý 2: Thêm tham số `ms=10` vào `plt.plot(...)` rồi kết thúc bằng `plt.show()`."
             ],
-            explanation: "Trong `'*:g'`: `'*'` chọn marker ngôi sao, `':'` chọn đường chấm (dotted), `'g'` chọn màu xanh lá (green), và `ms=12` đặt kích thước marker bằng 12."
+            "explanation": "Chuỗi `fmt` `'o:r'` giúp khai báo gọn cả kiểu marker tròn, nét chấm và màu đỏ trong một đối số duy nhất."
           },
           {
-            id: "lec9-t8-ex2",
-            type: "mcq",
-            question: "Để khảo sát xem **tuổi của 50 chiếc ô tô** và **tốc độ chạy của chúng** có mối liên hệ với nhau hay không, loại biểu đồ Matplotlib nào phù hợp nhất?",
-            code: "",
-            options: [
-              "plt.pie()",
-              "plt.hist()",
-              "plt.scatter()",
-              "plt.barh()"
+            "id": "lec9-t8-ex3",
+            "type": "code",
+            "language": "python",
+            "question": "Cho sẵn các mảng `x`, `y` và `scores`. Hãy dùng `plt.subplot(rows, cols, index)` để chia figure thành **1 hàng, 2 cột**: ở ô bên trái (`index = 1`) vẽ biểu đồ phân tán `plt.scatter(x, y)`, ở ô bên phải (`index = 2`) vẽ biểu đồ tần suất `plt.hist(scores)`, rồi gọi `plt.show()`.",
+            "code": "",
+            "starterCode": "import matplotlib.pyplot as plt\nimport numpy as np\nx = np.array([1, 2, 3])\ny = np.array([4, 5, 6])\nscores = np.array([60, 70, 72, 85, 90])\n# Dùng plt.subplot(1, 2, ...) để vẽ scatter ở ô 1, hist ở ô 2, rồi plt.show()\n",
+            "checks": [
+              {
+                "label": "Chọn ô đầu tiên bằng `plt.subplot(1, 2, 1)` (đánh số từ 1!) và vẽ `plt.scatter(x, y)`",
+                "mustMatchAny": [
+                  "plt\\.subplot\\s*\\(\\s*1\\s*,\\s*2\\s*,\\s*1\\s*\\)[\\s\\S]*plt\\.scatter\\s*\\(\\s*x\\s*,\\s*y\\s*\\)"
+                ]
+              },
+              {
+                "label": "Chọn ô thứ hai bằng `plt.subplot(1, 2, 2)`, vẽ `plt.hist(scores)` và gọi `plt.show()`",
+                "mustMatchAny": [
+                  "plt\\.subplot\\s*\\(\\s*1\\s*,\\s*2\\s*,\\s*2\\s*\\)[\\s\\S]*plt\\.hist\\s*\\(\\s*scores\\s*\\)[\\s\\S]*plt\\.show\\s*\\(\\s*\\)"
+                ]
+              }
             ],
-            correctIndex: 2,
-            hints: [
-              "Gợi ý 1: Đây là bài toán kiểm tra mối quan hệ giữa HAI biến số định lượng (tuổi xe và tốc độ).",
-              "Gợi ý 2: Nhớ lại ví dụ 13 chiếc xe đi ngang qua trong Lecture 9!"
+            "sampleSolution": "import matplotlib.pyplot as plt\nimport numpy as np\n\nx = np.array([1, 2, 3])\ny = np.array([4, 5, 6])\nscores = np.array([60, 70, 72, 85, 90])\n\nplt.subplot(1, 2, 1)\nplt.scatter(x, y)\n\nplt.subplot(1, 2, 2)\nplt.hist(scores)\n\nplt.show()",
+            "hints": [
+              "Gợi ý 1: Lưới 1 hàng, 2 cột có 2 vị trí chỉ số là `1` và `2` (tuyệt đối không truyền `0`!).",
+              "Gợi ý 2: Gọi `plt.subplot(1, 2, 1)` ngay trước `plt.scatter(x, y)` và `plt.subplot(1, 2, 2)` ngay trước `plt.hist(scores)`."
             ],
-            explanation: "`plt.scatter(x, y)` biểu diễn mỗi quan sát bằng một dấu chấm tọa độ `(x, y)`, là công cụ chuẩn xác nhất để quan sát mối liên hệ giữa hai biến số."
-          },
-          {
-            id: "lec9-t8-ex3",
-            type: "fill",
-            question: "Khi muốn chia figure thành 1 hàng, 3 cột và chọn vẽ vào ô biểu đồ **cuối cùng bên phải**, đối số thứ ba `index` trong `plt.subplot(1, 3, index)` phải bằng mấy?",
-            code: `plt.subplot(1, 3, ___)`,
-            acceptedAnswers: ["3"],
-            hints: [
-              "Gợi ý 1: Lưới 1 hàng x 3 cột có tổng cộng 3 ô.",
-              "Gợi ý 2: Nhớ rằng chỉ số `index` của `subplot()` bắt đầu từ `1` chứ không phải `0`!"
-            ],
-            explanation: "Vì `subplot` đánh số từ `1`, ba ô trong lưới `1 x 3` lần lượt có chỉ số `1`, `2`, `3`. Ô cuối cùng bên phải có `index = 3`."
+            "explanation": "`plt.subplot(1, 2, 1)` và `plt.subplot(1, 2, 2)` đặt hai biểu đồ nằm cạnh nhau trên cùng một figure trước khi `plt.show()` hiển thị tất cả."
           }
         ]
       }

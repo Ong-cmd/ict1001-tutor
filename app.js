@@ -170,12 +170,23 @@
         }) : [];
 
         const miniExercises = Array.isArray(t && t.miniExercises) ? t.miniExercises.map(function (mx, mxIdx) {
-          const exType = (mx && mx.type === 'fill') ? 'fill' : 'mcq';
+          const exType = String((mx && mx.type) || 'code').toLowerCase();
+          const lang = String((mx && mx.language) || (lecId === 'lec6' ? 'latex' : 'python')).toLowerCase();
+          const checks = Array.isArray(mx && mx.checks) ? mx.checks.map(function (chk, chkIdx) {
+            return {
+              label: String((chk && chk.label) || ('Tiêu chí ' + (chkIdx + 1))),
+              mustMatchAny: Array.isArray(chk && chk.mustMatchAny) ? chk.mustMatchAny.map(String) : []
+            };
+          }) : [];
           return {
             id: String((mx && mx.id) || (topicId + '-ex' + (mxIdx + 1))),
             type: exType,
+            language: lang,
             question: String((mx && mx.question) || ''),
             code: String((mx && mx.code) || ''),
+            starterCode: String((mx && mx.starterCode) || ''),
+            checks: checks,
+            sampleSolution: String((mx && mx.sampleSolution) || ''),
             options: Array.isArray(mx && mx.options) ? mx.options.map(String) : [],
             correctIndex: typeof (mx && mx.correctIndex) === 'number' ? mx.correctIndex : 0,
             acceptedAnswers: Array.isArray(mx && mx.acceptedAnswers) ? mx.acceptedAnswers.map(String) : [],
@@ -1314,54 +1325,83 @@
       '<div class="hero-stats-row">' +
         '<div class="hero-kpis">' +
           '<span class="hero-stat-pill">📘 Đã nắm vững: <strong>' + mastered + '/' + totalTopics + '</strong> chuyên đề</span>' +
-          '<span class="hero-stat-pill">✍️ Bài tập nhỏ: <strong>' + miniSolved + '/' + miniTotal + '</strong> câu đúng</span>' +
+          '<span class="hero-stat-pill">💻 Thực hành Code: <strong>' + miniSolved + '/' + miniTotal + '</strong> bài hoàn thành</span>' +
           '<span class="hero-stat-pill">✅ Checklist ôn nhanh: <strong>' + checkDone + '/' + lec.checklist.length + '</strong></span>' +
         '</div>' +
       '</div>';
   }
 
-  function renderMiniExerciseCard(mx) {
-    const exState = STATE.miniExercises[mx.id] || {
-      solved: false,
-      attempts: 0,
-      selectedIndex: null,
-      textAnswer: '',
-      checked: false,
-      lastCorrect: false,
-      hintsShown: 0
-    };
+  function getSafeMiniExState(mx) {
+    const raw = STATE.miniExercises && STATE.miniExercises[mx.id];
+    const base = (raw && typeof raw === 'object') ? raw : {};
+    const hasEdited = !!base.edited;
+    const textVal = (typeof base.textAnswer === 'string' && (hasEdited || base.textAnswer.length > 0))
+      ? base.textAnswer
+      : (mx.starterCode || '');
 
+    return {
+      solved: !!base.solved,
+      attempts: Number(base.attempts) || 0,
+      textAnswer: textVal,
+      edited: hasEdited,
+      checked: !!base.checked,
+      lastCorrect: !!base.lastCorrect,
+      showSolution: !!base.showSolution,
+      hintsShown: Number(base.hintsShown) || 0
+    };
+  }
+
+  function evaluateMiniCodeChecks(mx, answerText) {
+    const checks = Array.isArray(mx.checks) ? mx.checks : [];
+    if (!checks.length) {
+      const trimmed = String(answerText || '').trim().toLowerCase();
+      const fallbackOk = trimmed.length > 0 && (
+        mx.acceptedAnswers.length === 0 ||
+        mx.acceptedAnswers.some(function (acc) { return String(acc).trim().toLowerCase() === trimmed; })
+      );
+      return {
+        allPassed: fallbackOk,
+        results: []
+      };
+    }
+
+    const results = checks.map(function (chk) {
+      const passed = testRubricCriterionAuto(answerText, chk);
+      return {
+        label: chk.label,
+        passed: passed
+      };
+    });
+
+    const allPassed = results.every(function (r) { return r.passed; });
+    return {
+      allPassed: allPassed,
+      results: results
+    };
+  }
+
+  function renderMiniExerciseCard(mx) {
+    const exState = getSafeMiniExState(mx);
     const totalHints = mx.hints.length;
     const shownHintsCount = Math.min(exState.hintsShown || 0, totalHints);
-    const typeBadge = mx.type === 'fill' ? 'Điền đáp án nhanh' : 'Trắc nghiệm vận dụng';
+    const isLatex = mx.language === 'latex';
+    const typeBadge = isLatex ? '📝 Thực hành gõ LaTeX' : '💻 Thực hành viết Code';
+    const editorHint = isLatex
+      ? '⌨️ Khung soạn lệnh LaTeX (Hỗ trợ phím Tab &amp; thanh chèn nhanh)'
+      : '⌨️ Khung soạn Code Python (Hỗ trợ phím Tab thụt lề 4 dấu cách)';
+    const placeholderText = isLatex
+      ? 'Gõ câu lệnh / môi trường LaTeX của bạn tại đây...'
+      : 'Viết đoạn code Python của bạn tại đây...';
 
-    let interactionHtml = '';
-    if (mx.type === 'mcq') {
-      const letters = ['A', 'B', 'C', 'D'];
-      interactionHtml = '<div class="mcq-options-list">' +
-        mx.options.map(function (opt, optIdx) {
-          let cls = 'mcq-option-btn';
-          if (exState.checked) {
-            if (optIdx === mx.correctIndex) cls += ' is-correct';
-            else if (exState.selectedIndex === optIdx) cls += ' is-wrong';
-          } else if (exState.selectedIndex === optIdx) {
-            cls += ' is-selected';
-          }
-          return (
-            '<button type="button" class="' + cls + '" data-action="select-mini-mcq" data-ex-id="' + escapeHtml(mx.id) + '" data-opt-idx="' + optIdx + '">' +
-              '<span class="opt-letter">' + (letters[optIdx] || (optIdx + 1)) + '</span>' +
-              '<span>' + escapeHtml(stripOptionPrefix(opt)) + '</span>' +
-            '</button>'
-          );
-        }).join('') +
+    const interactionHtml =
+      '<div class="mini-code-editor-wrap">' +
+        '<div class="mini-code-toolbar">' +
+          '<span>' + editorHint + '</span>' +
+          '<span class="lang-badge">' + escapeHtml(mx.language || 'python') + '</span>' +
+        '</div>' +
+        renderQuickInsertBar('mini-code', mx.id, false) +
+        '<textarea class="mini-code-textarea" rows="5" spellcheck="false" data-mini-code-input="' + escapeHtml(mx.id) + '" placeholder="' + escapeHtml(placeholderText) + '">' + escapeHtml(exState.textAnswer) + '</textarea>' +
       '</div>';
-    } else {
-      interactionHtml =
-        renderQuickInsertBar('fill', mx.id, true) +
-        '<div class="fill-input-row">' +
-          '<input type="text" class="fill-answer-input" data-mini-fill-input="' + escapeHtml(mx.id) + '" placeholder="Nhập câu trả lời của bạn (không phân biệt hoa/thường)..." value="' + escapeHtml(exState.textAnswer || '') + '" />' +
-        '</div>';
-    }
 
     let hintsHtml = '';
     if (shownHintsCount > 0) {
@@ -1373,18 +1413,35 @@
     }
 
     let feedbackHtml = '';
+    let solutionHtml = '';
     if (exState.checked) {
-      const ok = !!exState.lastCorrect;
-      let answerReveal = '';
-      if (!ok && mx.type === 'fill' && mx.acceptedAnswers.length) {
-        answerReveal = '<div style="margin-top:0.3rem;"><strong>Đáp án chuẩn:</strong> <code>' + escapeHtml(mx.acceptedAnswers[0]) + '</code></div>';
-      }
+      const checkEval = evaluateMiniCodeChecks(mx, exState.textAnswer);
+      const ok = checkEval.allPassed;
+      const checksListHtml = checkEval.results.length
+        ? '<div class="mini-checks-list">' +
+            checkEval.results.map(function (r) {
+              return r.passed
+                ? '<div class="mini-check-row is-passed">✅ Đạt: ' + escapeHtml(r.label) + '</div>'
+                : '<div class="mini-check-row is-missed">❌ Cần bổ sung: ' + escapeHtml(r.label) + '</div>';
+            }).join('') +
+          '</div>'
+        : '';
+
       feedbackHtml =
         '<div class="ex-feedback-box ' + (ok ? 'is-correct' : 'is-wrong') + '">' +
-          '<div><strong>' + (ok ? '🎉 Chính xác! Bạn đã hiểu đúng bản chất.' : '⚠️ Chưa chính xác — Hãy xem giải thích từ Gia sư 1-1:') + '</strong></div>' +
-          answerReveal +
-          (mx.explanation ? '<div style="margin-top:0.35rem;">' + escapeHtml(mx.explanation) + '</div>' : '') +
+          '<div><strong>' + (ok ? '🎉 Chính xác! Code của bạn đã vượt qua toàn bộ tiêu chí kiểm tra.' : '⚠️ Chưa đạt đủ tiêu chí — Hãy kiểm tra các mục cần bổ sung bên dưới:') + '</strong></div>' +
+          checksListHtml +
+          (ok && mx.explanation ? '<div style="margin-top:0.5rem;">' + escapeHtml(mx.explanation) + '</div>' : '') +
         '</div>';
+
+      if (exState.showSolution && (mx.sampleSolution || mx.explanation)) {
+        solutionHtml =
+          '<div class="mini-solution-panel" data-mini-solution-panel="' + escapeHtml(mx.id) + '">' +
+            '<div><strong>✅ Code mẫu chuẩn (Sample Solution):</strong></div>' +
+            (mx.sampleSolution ? '<pre class="compare-code"><code>' + escapeHtml(mx.sampleSolution) + '</code></pre>' : '') +
+            (mx.explanation ? '<div><strong>🧭 Giải thích từ Gia sư 1-1:</strong> ' + escapeHtml(mx.explanation) + '</div>' : '') +
+          '</div>';
+      }
     }
 
     const hintBtnLabel = totalHints > 0
@@ -1395,22 +1452,26 @@
       '<div class="mini-ex-card ' + (exState.solved ? 'is-solved' : '') + '" data-mini-ex-card="' + escapeHtml(mx.id) + '">' +
         '<div class="mini-ex-head">' +
           '<span class="pill-tag pill-tag-brand">' + typeBadge + '</span>' +
-          (exState.solved ? '<span class="pill-tag" style="background:var(--success-bg);color:var(--success-text);">Đã giải đúng ✓</span>' : '') +
+          (exState.solved ? '<span class="pill-tag" style="background:var(--success-bg);color:var(--success-text);">Đã hoàn thành ✓</span>' : '') +
         '</div>' +
         '<div class="mini-ex-question">' + escapeHtml(mx.question) + '</div>' +
         (mx.code ? '<pre class="code-block"><code>' + escapeHtml(mx.code) + '</code></pre>' : '') +
         interactionHtml +
         '<div class="ex-actions-row">' +
-          '<button type="button" class="btn btn-sm btn-primary" data-action="check-mini-ex" data-ex-id="' + escapeHtml(mx.id) + '">Kiểm tra đáp án</button>' +
+          '<button type="button" class="btn btn-sm btn-primary" data-action="check-mini-ex" data-ex-id="' + escapeHtml(mx.id) + '">▶ Chạy kiểm tra Code</button>' +
           (totalHints > 0
             ? '<button type="button" class="btn btn-sm btn-outline" data-action="hint-mini-ex" data-ex-id="' + escapeHtml(mx.id) + '" ' + (shownHintsCount >= totalHints ? 'disabled' : '') + '>' + hintBtnLabel + '</button>'
             : '') +
           (exState.checked
-            ? '<button type="button" class="btn btn-sm btn-link-subtle" data-action="reset-mini-ex" data-ex-id="' + escapeHtml(mx.id) + '">Làm lại</button>'
+            ? '<button type="button" class="btn btn-sm btn-secondary" data-action="toggle-mini-solution" data-ex-id="' + escapeHtml(mx.id) + '">' + (exState.showSolution ? '🙈 Ẩn code mẫu' : '👁️ Xem / Ẩn code mẫu') + '</button>'
+            : '') +
+          ((exState.checked || exState.edited)
+            ? '<button type="button" class="btn btn-sm btn-link-subtle" data-action="reset-mini-ex" data-ex-id="' + escapeHtml(mx.id) + '">↺ Làm lại</button>'
             : '') +
         '</div>' +
         hintsHtml +
         feedbackHtml +
+        solutionHtml +
       '</div>'
     );
   }
@@ -1521,9 +1582,9 @@
             '<div class="mistakes-grid">' + mistakesHtml + '</div>' +
           '</div>' +
 
-          '<!-- d) Bài tập vận dụng ngay -->' +
+          '<!-- d) Bài tập thực hành viết Code -->' +
           '<div class="topic-section-block">' +
-            '<h3 class="block-heading"><span class="block-badge block-badge-practice">Phần D</span> Bài tập vận dụng ngay</h3>' +
+            '<h3 class="block-heading"><span class="block-badge block-badge-practice">Phần D</span> Bài tập thực hành viết Code</h3>' +
             '<div class="exercises-grid">' + exercisesHtml + '</div>' +
           '</div>' +
         '</div>' +
@@ -2920,14 +2981,15 @@
         return;
       }
 
-      const fillInput = e.target.closest('[data-mini-fill-input]');
-      if (fillInput) {
-        const exId = fillInput.getAttribute('data-mini-fill-input');
-        STATE.miniExercises[exId] = Object.assign(
-          { solved: false, attempts: 0, hintsShown: 0 },
-          STATE.miniExercises[exId] || {},
-          { textAnswer: fillInput.value, checked: false }
-        );
+      const miniCodeInput = e.target.closest('[data-mini-code-input]');
+      if (miniCodeInput) {
+        const exId = miniCodeInput.getAttribute('data-mini-code-input');
+        const found = findMiniExerciseById(exId);
+        const prev = found ? getSafeMiniExState(found.exercise) : {};
+        STATE.miniExercises[exId] = Object.assign({}, prev, {
+          textAnswer: miniCodeInput.value,
+          edited: true
+        });
         saveState();
         return;
       }
@@ -2947,19 +3009,19 @@
     });
 
     document.addEventListener('keydown', function (e) {
-      // Enter key submits fill-in-the-blank mini-exercise
-      if (e.key === 'Enter') {
-        const fillInput = e.target.closest('[data-mini-fill-input]');
-        if (fillInput) {
+      // Ctrl+Enter / Cmd+Enter runs code check inside mini-exercise editor
+      if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) {
+        const miniTa = e.target.closest('[data-mini-code-input]');
+        if (miniTa) {
           e.preventDefault();
-          handleCheckMiniExercise(fillInput.getAttribute('data-mini-fill-input'));
+          handleCheckMiniExercise(miniTa.getAttribute('data-mini-code-input'));
           return;
         }
       }
 
-      // Tab / Shift+Tab indentation inside Essay <textarea>
+      // Tab / Shift+Tab indentation inside Essay or Mini-Exercise <textarea>
       if (e.key === 'Tab') {
-        const ta = e.target.closest('[data-essay-input]');
+        const ta = e.target.closest('[data-essay-input], [data-mini-code-input]');
         if (!ta) return;
         e.preventDefault();
         const start = ta.selectionStart;
@@ -2982,10 +3044,21 @@
           ta.selectionStart = ta.selectionEnd = start + 4;
         }
 
-        const qId = ta.getAttribute('data-essay-input');
-        STATE.examSession.essayAnswers[qId] = ta.value;
-        STATE.examSession.essayEdited[qId] = true;
-        saveState();
+        const essayId = ta.getAttribute('data-essay-input');
+        const miniExId = ta.getAttribute('data-mini-code-input');
+        if (essayId) {
+          STATE.examSession.essayAnswers[essayId] = ta.value;
+          STATE.examSession.essayEdited[essayId] = true;
+          saveState();
+        } else if (miniExId) {
+          const found = findMiniExerciseById(miniExId);
+          const prev = found ? getSafeMiniExState(found.exercise) : {};
+          STATE.miniExercises[miniExId] = Object.assign({}, prev, {
+            textAnswer: ta.value,
+            edited: true
+          });
+          saveState();
+        }
       }
     });
 
@@ -3106,19 +3179,6 @@
           break;
         }
 
-        case 'select-mini-mcq': {
-          const exId = actionEl.getAttribute('data-ex-id');
-          const optIdx = Number(actionEl.getAttribute('data-opt-idx'));
-          const prev = STATE.miniExercises[exId] || { solved: false, attempts: 0, hintsShown: 0 };
-          STATE.miniExercises[exId] = Object.assign({}, prev, {
-            selectedIndex: optIdx,
-            checked: false
-          });
-          saveState();
-          refreshSingleMiniExerciseDom(exId);
-          break;
-        }
-
         case 'check-mini-ex': {
           handleCheckMiniExercise(actionEl.getAttribute('data-ex-id'));
           break;
@@ -3126,9 +3186,36 @@
 
         case 'hint-mini-ex': {
           const exId = actionEl.getAttribute('data-ex-id');
-          const prev = STATE.miniExercises[exId] || { solved: false, attempts: 0, hintsShown: 0 };
+          const found = findMiniExerciseById(exId);
+          if (!found) break;
+          const prev = getSafeMiniExState(found.exercise);
+          let liveVal = prev.textAnswer;
+          if (DOM && DOM.topicsContainer) {
+            const taEl = DOM.topicsContainer.querySelector('[data-mini-code-input="' + cssEscape(exId) + '"]');
+            if (taEl) liveVal = taEl.value;
+          }
           STATE.miniExercises[exId] = Object.assign({}, prev, {
+            textAnswer: liveVal,
             hintsShown: (prev.hintsShown || 0) + 1
+          });
+          saveState();
+          refreshSingleMiniExerciseDom(exId);
+          break;
+        }
+
+        case 'toggle-mini-solution': {
+          const exId = actionEl.getAttribute('data-ex-id');
+          const found = findMiniExerciseById(exId);
+          if (!found) break;
+          const prev = getSafeMiniExState(found.exercise);
+          let liveVal = prev.textAnswer;
+          if (DOM && DOM.topicsContainer) {
+            const taEl = DOM.topicsContainer.querySelector('[data-mini-code-input="' + cssEscape(exId) + '"]');
+            if (taEl) liveVal = taEl.value;
+          }
+          STATE.miniExercises[exId] = Object.assign({}, prev, {
+            textAnswer: liveVal,
+            showSolution: !prev.showSolution
           });
           saveState();
           refreshSingleMiniExerciseDom(exId);
@@ -3137,14 +3224,17 @@
 
         case 'reset-mini-ex': {
           const exId = actionEl.getAttribute('data-ex-id');
-          const prev = STATE.miniExercises[exId] || {};
+          const found = findMiniExerciseById(exId);
+          const starter = found ? (found.exercise.starterCode || '') : '';
+          const prev = found ? getSafeMiniExState(found.exercise) : {};
           STATE.miniExercises[exId] = {
             solved: !!prev.solved,
             attempts: prev.attempts || 0,
-            selectedIndex: null,
-            textAnswer: '',
+            textAnswer: starter,
+            edited: false,
             checked: false,
             lastCorrect: false,
+            showSolution: false,
             hintsShown: 0
           };
           saveState();
@@ -3269,8 +3359,8 @@
     let field = null;
     if (kind === 'essay' && DOM.examQuestionsContainer) {
       field = DOM.examQuestionsContainer.querySelector('[data-essay-input="' + cssEscape(targetId) + '"]');
-    } else if (kind === 'fill' && DOM.topicsContainer) {
-      field = DOM.topicsContainer.querySelector('[data-mini-fill-input="' + cssEscape(targetId) + '"]');
+    } else if (kind === 'mini-code' && DOM.topicsContainer) {
+      field = DOM.topicsContainer.querySelector('[data-mini-code-input="' + cssEscape(targetId) + '"]');
     }
     if (!field) return;
 
@@ -3295,12 +3385,13 @@
         DOM.examAnsweredSummary.textContent = 'Đã làm: ' + evalSummary.answeredCount + ' / ' + evalSummary.totalQuestions + ' câu';
       }
       renderExamNavigator();
-    } else if (kind === 'fill') {
-      STATE.miniExercises[targetId] = Object.assign(
-        { solved: false, attempts: 0, hintsShown: 0 },
-        STATE.miniExercises[targetId] || {},
-        { textAnswer: field.value, checked: false }
-      );
+    } else if (kind === 'mini-code') {
+      const found = findMiniExerciseById(targetId);
+      const prev = found ? getSafeMiniExState(found.exercise) : {};
+      STATE.miniExercises[targetId] = Object.assign({}, prev, {
+        textAnswer: field.value,
+        edited: true
+      });
       saveState();
     }
   }
@@ -3433,33 +3524,23 @@
     const found = findMiniExerciseById(exId);
     if (!found) return;
     const mx = found.exercise;
-    const prev = STATE.miniExercises[exId] || { solved: false, attempts: 0, hintsShown: 0 };
+    const prev = getSafeMiniExState(mx);
 
-    let isCorrect = false;
-    if (mx.type === 'mcq') {
-      if (typeof prev.selectedIndex !== 'number') {
-        showToast('Hãy chọn 1 đáp án trước khi kiểm tra!');
-        return;
-      }
-      isCorrect = prev.selectedIndex === mx.correctIndex;
-    } else {
-      let liveVal = prev.textAnswer || '';
-      if (DOM && DOM.topicsContainer) {
-        const inputEl = DOM.topicsContainer.querySelector('[data-mini-fill-input="' + cssEscape(exId) + '"]');
-        if (inputEl) liveVal = inputEl.value;
-      }
-      prev.textAnswer = liveVal;
-      const userAns = String(liveVal).trim().toLowerCase();
-      if (!userAns) {
-        showToast('Hãy nhập câu trả lời của bạn trước khi kiểm tra!');
-        return;
-      }
-      isCorrect = mx.acceptedAnswers.some(function (acc) {
-        return String(acc).trim().toLowerCase() === userAns;
-      });
+    let liveVal = prev.textAnswer;
+    if (DOM && DOM.topicsContainer) {
+      const taEl = DOM.topicsContainer.querySelector('[data-mini-code-input="' + cssEscape(exId) + '"]');
+      if (taEl) liveVal = taEl.value;
+    }
+
+    const evalRes = evaluateMiniCodeChecks(mx, liveVal);
+    const isCorrect = evalRes.allPassed;
+    if (!String(liveVal || '').trim()) {
+      showToast('Hãy viết code / lệnh LaTeX vào khung soạn thảo để kiểm tra từng tiêu chí!');
     }
 
     STATE.miniExercises[exId] = Object.assign({}, prev, {
+      textAnswer: liveVal,
+      edited: prev.edited || (liveVal !== (mx.starterCode || '')),
       attempts: (prev.attempts || 0) + 1,
       checked: true,
       lastCorrect: isCorrect,
